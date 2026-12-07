@@ -42,6 +42,12 @@ figcaption::before{inset:-32px 0 0;background:linear-gradient(transparent,#0b0e0
   figure figcaption{padding-inline:16px}
 }
 </style>
+<style>
+@media (min-width:1440px) and (min-height:800px){
+  body{--wide-capture:min(780px,calc((100svh - 200px)*.88))}
+  header,figure{width:min(100%,var(--wide-capture));margin-inline:auto}
+}
+</style>
 </head>
 <body>
 <header><h1>Paul Maxey</h1></header>
