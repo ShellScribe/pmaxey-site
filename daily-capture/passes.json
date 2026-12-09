@@ -2,20 +2,20 @@
   "passes": [
     {
       "capture_date": "2026-12-09",
-      "coverage": "partial",
+      "coverage": "full",
       "image": {
-        "height": 672,
-        "src": "images/2026-12-09-m2-3-03ba69c9dbfa749af96b7b36.png",
+        "height": 567,
+        "src": "images/2026-12-09-m2-4-1a5e682047d38811dc31a2b5.png",
         "width": 800
       },
       "pass_summary": {
         "peak_elevation_band_deg": [
-          60,
-          69
+          70,
+          79
         ],
-        "sector": "west"
+        "sector": "east"
       },
-      "satellite": "Meteor M2-3"
+      "satellite": "Meteor M2-4"
     },
     {
       "capture_date": "2026-12-08",
