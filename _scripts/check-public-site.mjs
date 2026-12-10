@@ -48,12 +48,23 @@ for (const pass of manifest.passes) {
   assert.match(pass.image.src, /^images\/[a-z0-9-]+\.png$/);
   assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
 }
+const recent = manifest.passes.slice(0, 4);
 for (const entry of ['index.html', 'daily-capture/index.html']) {
   const html = await readFile(join(root, entry), 'utf8');
-  assert.ok(html.includes(manifest.passes[0].image.src), 'Current capture missing from ' + entry);
+  const nested = entry.startsWith('daily-capture/');
+  const prefix = nested ? '' : 'daily-capture/';
   assert.doesNotMatch(html, /\b\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|MST)\b|\b(?:rise|set|peak)_utc\b|Calculated pass times and azimuths/i);
-  assert.deepEqual([...html.matchAll(/<time datetime="([^"]+)"/g)].map(m => m[1]), [manifest.passes[0].capture_date]);
+  assert.deepEqual([...html.matchAll(/<time[^>]* datetime="([^"]+)"/g)].map(m => m[1]),
+    recent.map(pass => pass.capture_date), 'Only dates from the public archive may appear');
+  assert.deepEqual([...html.matchAll(/<img[^>]* src="([^"]+)"/g)].map(m => m[1]),
+    recent.map(pass => prefix + pass.image.src), 'Use only existing public captures');
+  assert.deepEqual([...html.matchAll(/<a[^>]* href="([^"]+)"/g)].map(m => m[1]),
+    recent.slice(1).map(pass => prefix + pass.image.src), 'Open the matching archived images');
+  assert.deepEqual([...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(m => m[1]),
+    [(nested ? '../' : '') + 'assets/skycatcher-gallery.js']);
+  assert.doesNotMatch(html, /https?:\/\/|data:image|pandastor\.com/i, 'No remote or private asset references');
 }
+assert.ok((await stat(join(root, 'assets/skycatcher-gallery.js'))).isFile());
 const notFound = await readFile(join(root, '404.html'), 'utf8');
 assert.match(notFound, /name="robots" content="noindex"/);
 assert.doesNotMatch(notFound, /data-contact-url|href="\/(about|experience|projects|skills|contact)(?:\/|")/);
