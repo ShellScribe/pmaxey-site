@@ -17,6 +17,7 @@
       </span>
       <span>{{ site.title }}</span>
     </a>
+    {% if site.header_pages.size > 0 %}
     <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-site-nav-toggle>
       <span class="visually-hidden" data-site-nav-toggle-label>Open primary navigation</span>
       <span class="site-nav-toggle__icon" aria-hidden="true"></span>
@@ -29,5 +30,6 @@
         {% endif %}
       {% endfor %}
     </nav>
+    {% endif %}
   </div>
 </header>

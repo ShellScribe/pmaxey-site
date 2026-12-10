@@ -19,12 +19,7 @@ kramdown:
 turnstile_sitekey: "0x4AAAAAAFcgq2yp5O0hmmUg"
 turnstile_action: "contact"
 
-header_pages:
-  - about.md
-  - experience.md
-  - projects.md
-  - skills.md
-  - contact.md
+header_pages: []
 
 exclude:
   - AGENTS.md

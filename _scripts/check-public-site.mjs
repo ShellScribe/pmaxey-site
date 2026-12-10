@@ -21,21 +21,26 @@ await scan(root);
 for (const name of ['_worker', '_scripts', '_dev', 'docs', '.dev.vars', 'package.json']) {
   await assert.rejects(stat(join(root, name)), { code: 'ENOENT' });
 }
-const contact = await readFile(join(root, 'contact/index.html'), 'utf8');
-assert.match(contact, /data-contact-gate/);
-assert.match(contact, /role="status"/);
-assert.match(contact, /<noscript>/);
-assert.match(contact, /https:\/\/www.linkedin.com\/in\/paul-maxey/);
-assert.match(contact, /https:\/\/github.com\/shellscribe/);
-for (const page of ['index.html', 'contact/index.html', 'about/index.html', 'experience/index.html', 'projects/index.html', 'skills/index.html']) {
-  const html = await readFile(join(root, page), 'utf8');
-  assert.match(html, /class="crawler-traps" hidden inert aria-hidden="true"/);
-  const traps = [...html.matchAll(/<a href="[^"]*\/_crawler\/(?:archive|export|contacts)" rel="nofollow" tabindex="-1">/g)];
-  assert.equal(traps.length, 3, 'Trap semantics in ' + page);
-  for (const src of [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1])) {
-    assert.ok(!src.startsWith('http'), 'Unexpected remote script in ' + page);
-    // Also works for a separately built /pmaxey-site baseurl preview.
-    await stat(join(root, src.replace(/^\/pmaxey-site\//, '/')));
-  }
+const retired = ['about', 'experience', 'projects', 'skills', 'contact', 'work', 'me'];
+for (const page of retired) {
+  await assert.rejects(stat(join(root, page)), { code: 'ENOENT' });
+  await assert.rejects(stat(join(root, page + '.html')), { code: 'ENOENT' });
 }
-console.info('Public asset and navigation checks passed (' + checked + ' text assets).');
+await assert.rejects(stat(join(root, 'sitemap.xml')), { code: 'ENOENT' });
+assert.doesNotMatch(await readFile(join(root, 'robots.txt'), 'utf8'), /^sitemap:/im);
+
+const manifest = JSON.parse(await readFile(join(root, 'daily-capture/passes.json'), 'utf8'));
+assert.equal(manifest.schema, 1);
+assert.ok(manifest.passes.length > 0);
+for (const pass of manifest.passes) {
+  assert.match(pass.image.src, /^images\/[a-z0-9-]+\.png$/);
+  assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
+}
+for (const entry of ['index.html', 'daily-capture/index.html']) {
+  const html = await readFile(join(root, entry), 'utf8');
+  assert.ok(html.includes(manifest.passes[0].image.src), 'Current capture missing from ' + entry);
+}
+const notFound = await readFile(join(root, '404.html'), 'utf8');
+assert.match(notFound, /name="robots" content="noindex"/);
+assert.doesNotMatch(notFound, /data-contact-url|href="\/(about|experience|projects|skills|contact)(?:\/|")/);
+console.info('Capture, retired routes, and public asset checks passed (' + checked + ' text assets).');
