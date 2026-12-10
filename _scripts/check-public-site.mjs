@@ -30,15 +30,29 @@ await assert.rejects(stat(join(root, 'sitemap.xml')), { code: 'ENOENT' });
 assert.doesNotMatch(await readFile(join(root, 'robots.txt'), 'utf8'), /^sitemap:/im);
 
 const manifest = JSON.parse(await readFile(join(root, 'daily-capture/passes.json'), 'utf8'));
-assert.equal(manifest.schema, 1);
+assert.deepEqual(Object.keys(manifest).sort(), ["passes", "schema"]);
+assert.equal(manifest.schema, 2);
 assert.ok(manifest.passes.length > 0);
 for (const pass of manifest.passes) {
+  assert.deepEqual(Object.keys(pass).sort(), ['capture_date', 'coverage', 'image', 'pass_summary', 'satellite']);
+  assert.match(pass.capture_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(pass.satellite, /^Meteor M2-[34]$/);
+  assert.ok(['full', 'partial'].includes(pass.coverage));
+  assert.deepEqual(Object.keys(pass.image).sort(), ['height', 'src', 'width']);
+  assert.deepEqual(Object.keys(pass.pass_summary).sort(), ['peak_elevation_band_deg', 'sector']);
+  assert.ok(['east', 'west'].includes(pass.pass_summary.sector));
+  const band = pass.pass_summary.peak_elevation_band_deg;
+  assert.ok(Array.isArray(band) && band.length === 2 && Number.isInteger(band[0]) &&
+    band[0] >= 0 && band[0] <= 80 && band[0] % 10 === 0 &&
+    band[1] === band[0] + (band[0] === 80 ? 10 : 9));
   assert.match(pass.image.src, /^images\/[a-z0-9-]+\.png$/);
   assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
 }
 for (const entry of ['index.html', 'daily-capture/index.html']) {
   const html = await readFile(join(root, entry), 'utf8');
   assert.ok(html.includes(manifest.passes[0].image.src), 'Current capture missing from ' + entry);
+  assert.doesNotMatch(html, /\b\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|MST)\b|\b(?:rise|set|peak)_utc\b|Calculated pass times and azimuths/i);
+  assert.deepEqual([...html.matchAll(/<time datetime="([^"]+)"/g)].map(m => m[1]), [manifest.passes[0].capture_date]);
 }
 const notFound = await readFile(join(root, '404.html'), 'utf8');
 assert.match(notFound, /name="robots" content="noindex"/);
