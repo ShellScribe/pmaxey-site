@@ -39,12 +39,15 @@ for (const pass of manifest.passes) {
   assert.match(pass.satellite, /^Meteor M2-[34]$/);
   assert.ok(['full', 'partial'].includes(pass.coverage));
   assert.deepEqual(Object.keys(pass.image).sort(), ['height', 'src', 'width']);
-  assert.deepEqual(Object.keys(pass.pass_summary).sort(), ['peak_elevation_band_deg', 'sector']);
-  assert.ok(['east', 'west'].includes(pass.pass_summary.sector));
-  const band = pass.pass_summary.peak_elevation_band_deg;
-  assert.ok(Array.isArray(band) && band.length === 2 && Number.isInteger(band[0]) &&
-    band[0] >= 0 && band[0] <= 80 && band[0] % 10 === 0 &&
-    band[1] === band[0] + (band[0] === 80 ? 10 : 9));
+  // Image-only captures deliberately omit unverified pass geometry.
+  if (pass.pass_summary !== null) {
+    assert.deepEqual(Object.keys(pass.pass_summary).sort(), ['peak_elevation_band_deg', 'sector']);
+    assert.ok(['east', 'west'].includes(pass.pass_summary.sector));
+    const band = pass.pass_summary.peak_elevation_band_deg;
+    assert.ok(Array.isArray(band) && band.length === 2 && Number.isInteger(band[0]) &&
+      band[0] >= 0 && band[0] <= 80 && band[0] % 10 === 0 &&
+      band[1] === band[0] + (band[0] === 80 ? 10 : 9));
+  }
   assert.match(pass.image.src, /^images\/[a-z0-9-]+\.png$/);
   assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
 }
