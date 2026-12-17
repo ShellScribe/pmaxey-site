@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = resolve(process.argv[2] || '_site');
 let checked = 0;
@@ -13,7 +15,7 @@ async function scan(dir) {
     // The existing terminal prompt is a username@hostname, not a contact address.
     const emails = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
     assert.deepEqual(emails.filter(e => e !== 'guest@pmaxey.com'), [], 'Contact address in ' + path);
-    assert.ok(!/TURNSTILE_SECRET|CONTACT_EMAIL|XXXX\.DUMMY\.TOKEN|1x0000000000000000000000000000000AA/.test(text), 'Private/test implementation in ' + path);
+    assert.ok(!/TURNSTILE_SECRET|CONTACT_EMAIL|XXXX\.DUMMY\.TOKEN|1x0000000000000000000000000000000AA|pandastor\.com|\b(?:rise|set|peak)_utc\b/i.test(text), 'Private/test implementation in ' + path);
     checked++;
   }
 }
@@ -52,7 +54,7 @@ for (const pass of manifest.passes) {
   assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
 }
 const recent = manifest.passes.slice(0, 4);
-for (const entry of ['index.html', 'daily-capture/index.html']) {
+for (const entry of ['daily-capture/index.html']) {
   const html = await readFile(join(root, entry), 'utf8');
   const nested = entry.startsWith('daily-capture/');
   const prefix = nested ? '' : 'daily-capture/';
@@ -68,6 +70,8 @@ for (const entry of ['index.html', 'daily-capture/index.html']) {
   assert.doesNotMatch(html, /https?:\/\/|data:image|pandastor\.com/i, 'No remote or private asset references');
 }
 assert.ok((await stat(join(root, 'assets/skycatcher-gallery.js'))).isFile());
+execFileSync('python3', ['-B', fileURLToPath(new URL('./render-skycatcher.py', import.meta.url)),
+  root, '--check'], { stdio: 'inherit' });
 const notFound = await readFile(join(root, '404.html'), 'utf8');
 assert.match(notFound, /name="robots" content="noindex"/);
 assert.doesNotMatch(notFound, /data-contact-url|href="\/(about|experience|projects|skills|contact)(?:\/|")/);

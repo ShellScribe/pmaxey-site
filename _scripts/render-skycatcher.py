@@ -1,0 +1,264 @@
+"""Render only from already-public projections. No external sources or runtime dependencies."""
+import argparse
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+import re
+import struct
+from zlib import crc32
+
+SSTV_EMPTY = 'No SSTV captures have been published yet.'
+WEATHER_BLURB = ('Meteor satellites beam down images of Earth as they pass overhead. '
+                 'Low Rate Picture Transmission (LRPT) is the digital radio format used for these captures.')
+SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur radio as audio tones. '
+              'A decoder turns those tones back into an image, one line at a time.')
+PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
+SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+RETURN_NOTE = 'Back to Skycatcher'
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def plain(root, rel):
+    p = root
+    for part in Path(rel).parts:
+        require(part not in ('..', '/') and not (p / part).is_symlink(), 'Unsafe site path')
+        p /= part
+    require(p.is_file(), f'Missing site file: {rel}')
+    return p
+
+
+def strict_json(path):
+    require(path.stat().st_size <= 65536, 'Manifest too large')
+    def pairs(items):
+        out = dict(items)
+        require(len(items) == len(out), 'Duplicate manifest key')
+        return out
+    return json.loads(path.read_text(), object_pairs_hook=pairs)
+
+
+def png_size(path, max_side=4096):
+    require(path.stat().st_size <= 1_000_000, 'PNG too large')
+    data = path.read_bytes()
+    require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG')
+    i, w, h, saw_data = 8, None, None, False
+    while i + 12 <= len(data):
+        n, tag = struct.unpack_from('>I4s', data, i)
+        end = i + 12 + n
+        require(end <= len(data) and tag in PNG_TYPES, 'Unexpected PNG metadata or structure')
+        require(crc32(data[i+4:end-4]) == struct.unpack_from('>I', data, end-4)[0], 'PNG CRC mismatch')
+        if i == 8:
+            require(tag == b'IHDR' and n == 13, 'Missing PNG header')
+            w, h = struct.unpack_from('>II', data, i+8)
+            require(1 <= w <= max_side and 1 <= h <= max_side and w*h <= 8_000_000, 'Unsafe PNG dimensions')
+        elif tag == b'IHDR':
+            raise ValueError('Repeated PNG header')
+        if tag == b'IDAT':
+            saw_data = True
+        if tag == b'IEND':
+            require(n == 0 and saw_data and end == len(data), 'Unexpected end of PNG')
+            return w, h
+        i = end
+    raise ValueError('Incomplete PNG')
+
+
+def check_baja(path):
+    require(path.stat().st_size < 1_000_000, 'Hero JPEG too large')
+    data = path.read_bytes()
+    require(data.startswith(b'\xff\xd8') and data.endswith(b'\xff\xd9'), 'Invalid hero JPEG')
+    i = 2
+    while i + 4 <= len(data):
+        require(data[i] == 255, 'Invalid JPEG marker')
+        tag, size = data[i+1], int.from_bytes(data[i+2:i+4], 'big')
+        require(size >= 2 and i+2+size <= len(data), 'Invalid JPEG segment')
+        require(tag not in range(225, 240) and tag != 254, 'Unexpected hero JPEG metadata')
+        if tag == 218:
+            return
+        i += 2+size
+    raise ValueError('Missing JPEG scan')
+
+
+def check_legacy_icon(root):
+    # The legacy weather HTML stays byte-for-byte compatible, but browsers
+    # discover the same artwork here via their conventional fallback route.
+    icon = plain(root, 'favicon.ico')
+    require(icon.stat().st_size <= 32768, 'Fallback icon too large')
+    data = icon.read_bytes()
+    require(len(data) >= 38 and struct.unpack_from('<HHH', data) == (0,1,2),
+            'Expected a two-resolution fallback ICO')
+    offset = 38
+    for i,n in enumerate((16,32)):
+        width,height,colors,reserved,planes,bpp,count,start = struct.unpack_from('<BBBBHHII',data,6+16*i)
+        frame = plain(root,f'assets/skycatcher/favicon-{n}.png').read_bytes()
+        require((width,height,colors,reserved,planes,bpp,count,start) ==
+                (n,n,0,0,1,32,len(frame),offset)
+                and data[start:start+count] == frame, 'Fallback icon differs from approved PNG')
+        offset += count
+    require(offset == len(data), 'Unexpected fallback icon bytes')
+
+
+def capture_date(value):
+    require(isinstance(value, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', value) is not None,
+            'Expected ISO calendar date')
+    return date.fromisoformat(value)
+
+
+def sstv_rows(root):
+    m = strict_json(plain(root, 'sstv/captures.json'))
+    require(type(m) is dict and set(m) == {'schema','captures','hero_overlay'} and
+            type(m['schema']) is int and m['schema'] == 1 and type(m['captures']) is list and
+            len(m['captures']) <= 100, 'Invalid SSTV manifest')
+    seen = {}
+    for c in m['captures']:
+        require(type(c) is dict and set(c) == {'id','title','capture_date','mode'}, 'Unexpected SSTV fields')
+        identifier, title, mode = c['id'], c['title'], c['mode']
+        require(isinstance(identifier, str) and len(identifier) <= 48 and SAFE_ID.fullmatch(identifier)
+                and identifier not in seen, 'Invalid or duplicate SSTV ID')
+        require(isinstance(title, str) and title == title.strip() and 0 < len(title) <= 90 and
+                all(ch.isprintable() for ch in title), 'Invalid SSTV title')
+        require(mode in ('Robot 36','Robot 72','Martin M1','Martin M2','Scottie S1','Scottie S2',
+                         'PD 120','PD 180','PD 240'), 'Unsupported SSTV mode label')
+        src = 'sstv/images/' + identifier + '.png'
+        width, height = png_size(plain(root, src))
+        seen[identifier] = dict(id=identifier, title=title, date=capture_date(c['capture_date']),
+                                mode=mode, group='SSTV', src='/' + src, width=width, height=height)
+    images = root / 'sstv/images'
+    if images.exists() or images.is_symlink():
+        require(not images.is_symlink() and images.is_dir() and
+                {p.name for p in images.iterdir()} == {i+'.png' for i in seen}, 'Unlisted SSTV image')
+    overlay = m['hero_overlay']
+    require(overlay is None or isinstance(overlay, str) and overlay in seen, 'Unknown SSTV hero image')
+    return list(seen.values()), seen.get(overlay)
+
+
+def weather_rows(root):
+    m = strict_json(plain(root, 'daily-capture/passes.json'))
+    require(type(m) is dict and set(m) == {'schema','passes'} and type(m['schema']) is int and
+            m['schema'] == 2 and isinstance(m['passes'], list) and 1 <= len(m['passes']) <= 7,
+            'Invalid public weather manifest')
+    out = []
+    for c in m['passes']:
+        require(type(c) is dict and set(c) == {'satellite','capture_date','pass_summary','coverage','image'},
+                'Unexpected public weather fields')
+        day = capture_date(c['capture_date'])
+        title = c['satellite']
+        require(title in ('Meteor M2-3','Meteor M2-4'), 'Invalid weather label')
+        im = c['image']
+        require(type(im) is dict and set(im) == {'src','width','height'}, 'Invalid weather image')
+        src = im['src']
+        require(isinstance(src, str) and bool(re.fullmatch(
+                    re.escape(f'images/{day}-{title[7:].lower()}-') + r'[0-9a-f]{24}\.png', src)),
+                'Unexpected weather image path')
+        width, height = png_size(plain(root, 'daily-capture/' + src), max_side=8192)
+        require(type(im['width']) is int and type(im['height']) is int and
+                (width,height) == (im['width'],im['height']), 'Weather image size mismatch')
+        out.append(dict(id=src, title=title, date=day, mode='137 MHz LRPT', group='Weather',
+                        src='/daily-capture/' + src, width=width, height=height))
+    require([c['date'] for c in out] == sorted({c['date'] for c in out}, reverse=True),
+            'Weather capture dates must be unique and newest first')
+    return out
+
+
+def sorted_captures(rows):
+    # The public feeds intentionally do not give exact capture times. For ties, put
+    # manually curated captures first within a day, then break ties by stable ID.
+    return sorted(rows, key=lambda c: (-c['date'].toordinal(), c['group'] != 'SSTV', c['id']))
+
+
+def card(c):
+    title, src, mode = (escape(c[k], quote=True) for k in ('title','src','mode'))
+    stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
+    tag = 'Amateur · SSTV' if c['group'] == 'SSTV' else 'Weather · LRPT'
+    # Direct link still opens the image when JS fails or is disabled.
+    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}">'
+            f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="" loading="lazy"></a>'
+            f'<div class="caption"><span class="capture-tag">{tag}</span><strong>{title}</strong>'
+            f'<div class="meta"><time datetime="{c["date"]}">{stamp}</time> · {mode}</div></div></article>')
+
+
+def cards(rows):
+    return '<div class="grid gallery-grid">' + '\n'.join(map(card, rows)) + '</div>'
+
+
+def hero(overlay):
+    layer = (f'<img class="collage-sstv" src="{escape(overlay["src"],quote=True)}" alt="">'
+             if overlay else '')
+    show_overlay = " has-sstv" if overlay else ""
+    return (f'<section class="intro" aria-labelledby="station"><div class="collage{show_overlay}">'
+            '<img class="collage-img" src="/assets/skycatcher/baja.jpg" alt="" width="1440" height="987">'
+            + layer + '<div class="collage-copy"><h1 id="station">Skycatcher</h1>'
+            '<p>A home-grown satellite receiving station</p></div></div></section>')
+
+
+def page(name, content, fixture):
+    title = {'home':'Skycatcher', 'weather':'Weather archive', 'sstv':'SSTV archive'}[name]
+    nav = ''.join(f'<a href="/{slug}/"' + (' aria-current="page"' if name == slug else '') +
+                  f'>{label}</a>' for slug,label in [('weather','Weather archive'),('sstv','SSTV archive')])
+    robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
+    return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="color-scheme" content="dark">'
+            f'<title>{title} · Paul Maxey</title>'
+            '<link rel="stylesheet" href="/assets/skycatcher/gallery.css">'
+            '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
+            '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
+            '<script defer src="/assets/skycatcher/gallery.js"></script></head><body>'
+            '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
+            f'<nav aria-label="Capture archives">{nav}</nav></div></header><main class="wrap">{content}'
+            '<footer>Powered by Skycatcher API</footer></main>'
+            '<dialog id="capture-viewer" aria-label="Full capture"><figure><img alt=""><figcaption></figcaption></figure>'
+            '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
+
+
+def render(root, *, fixture=False):
+    check_baja(plain(root, 'assets/skycatcher/baja.jpg'))
+    for n in (16,32):
+        require(png_size(plain(root,f'assets/skycatcher/favicon-{n}.png')) == (n,n),
+                'Unexpected favicon dimensions')
+    check_legacy_icon(root)
+    for asset in ('gallery.css','gallery.js'):
+        plain(root, f'assets/skycatcher/{asset}')
+    weather = weather_rows(root)
+    sstv, overlay = sstv_rows(root)
+    recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
+    recent += cards(sorted_captures(sstv + weather)[:4]) + '</section>'
+    def archive(title, blurb, rows, empty=''):
+        return (f'<section class="archive-page"><a class="back" href="/">‹ {RETURN_NOTE}</a>'
+                f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
+                + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
+    return {
+        'index.html': page('home', recent, fixture),
+        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture),
+        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture),
+    }
+
+
+def verify(root, *, fixture=False):
+    for rel, html in render(root, fixture=fixture).items():
+        require(plain(root, rel).read_bytes() == html, f'Stale or unexpected generated HTML: {rel}')
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('root', type=Path)
+    flags = p.add_mutually_exclusive_group(required=True)
+    flags.add_argument('--write', action='store_true')
+    flags.add_argument('--check', action='store_true')
+    p.add_argument('--fixture-noindex', action='store_true')
+    args = p.parse_args()
+    if args.check:
+        verify(args.root, fixture=args.fixture_noindex)
+    else:
+        for rel, data in render(args.root, fixture=args.fixture_noindex).items():
+            path = args.root / rel
+            require(not path.is_symlink() and not path.parent.is_symlink(), 'Unsafe generated file')
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(data)
+
+
+if __name__ == '__main__':
+    main()

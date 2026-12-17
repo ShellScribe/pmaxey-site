@@ -37,6 +37,8 @@ jobs:
         run: bundle exec jekyll build --source . --destination ./_site
       - name: Optimize JavaScript artifacts
         run: npm run optimize:js
+      - name: Verify public content
+        run: npm run test:site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
