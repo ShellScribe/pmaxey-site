@@ -28,8 +28,31 @@ for (const page of retired) {
   await assert.rejects(stat(join(root, page)), { code: 'ENOENT' });
   await assert.rejects(stat(join(root, page + '.html')), { code: 'ENOENT' });
 }
-await assert.rejects(stat(join(root, 'sitemap.xml')), { code: 'ENOENT' });
-assert.doesNotMatch(await readFile(join(root, 'robots.txt'), 'utf8'), /^sitemap:/im);
+const canonicalPages = {
+  'index.html': 'https://pmaxey.com/',
+  'weather/index.html': 'https://pmaxey.com/weather/',
+  'sstv/index.html': 'https://pmaxey.com/sstv/',
+};
+const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
+assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), Object.values(canonicalPages));
+assert.match(await readFile(join(root, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/pmaxey\.com\/sitemap\.xml$/m);
+const titles = new Set();
+const descriptions = new Set();
+for (const [entry, url] of Object.entries(canonicalPages)) {
+  const html = await readFile(join(root, entry), 'utf8');
+  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m => m[1]), [url]);
+  assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
+  assert.match(html, /<meta property="og:image" content="https:\/\/pmaxey\.com\/assets\/skycatcher\/baja\.jpg">/);
+  assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
+  titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1]);
+  descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)?.[1]);
+  for (const tag of html.matchAll(/<img [^>]*loading="lazy">/g)) {
+    assert.match(tag[0], /alt="[^"]+"/, 'Capture thumbnails need meaningful alt text');
+  }
+}
+assert.ok(!titles.has(undefined) && titles.size === 3);
+assert.ok(!descriptions.has(undefined) && descriptions.size === 3);
 
 const manifest = JSON.parse(await readFile(join(root, 'daily-capture/passes.json'), 'utf8'));
 assert.deepEqual(Object.keys(manifest).sort(), ["passes", "schema"]);

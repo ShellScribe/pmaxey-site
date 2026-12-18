@@ -16,6 +16,17 @@ SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur rad
 PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
 SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 RETURN_NOTE = 'Back to Skycatcher'
+SITE_URL = 'https://pmaxey.com'
+SOCIAL_IMAGE = '/assets/skycatcher/baja.jpg'
+PAGE_METADATA = {
+    'home': ('/', 'Skycatcher | Amateur Radio Satellite Images',
+             'Skycatcher is a home-grown satellite receiving station. Browse recent weather satellite images and amateur radio slow-scan television captures.'),
+    'weather': ('/weather/', 'Weather Satellite Image Archive | Skycatcher',
+                'Browse weather satellite images received from Meteor satellites, including 137 MHz LRPT and higher-resolution HRPT captures.'),
+    'sstv': ('/sstv/', 'Amateur Radio SSTV Archive | Skycatcher',
+             'Browse slow-scan television images received over amateur radio, with capture dates and decoding modes.'),
+}
+
 
 
 def require(ok, why):
@@ -213,9 +224,17 @@ def card(c):
     title, src, mode = (escape(c[k], quote=True) for k in ('title','src','mode'))
     stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
     tag = {'SSTV': 'Amateur · SSTV', 'HRPT': 'Weather · HRPT', 'Weather': 'Weather · LRPT'}[c['group']]
+    if c['group'] == 'SSTV':
+        alt = f'{title}, received as a slow-scan television image'
+    elif c['id'] == '2026-12-18-meteor-m2-3-baja':
+        alt = 'False-color satellite image of Baja California and the Gulf of California'
+    elif c['group'] == 'HRPT':
+        alt = f'High-resolution weather satellite image from {title}'
+    else:
+        alt = f'Weather satellite image from {title} received via LRPT'
     # Direct link still opens the image when JS fails or is disabled.
     return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}">'
-            f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="" loading="lazy"></a>'
+            f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy"></a>'
             f'<div class="caption"><span class="capture-tag">{tag}</span><strong>{title}</strong>'
             f'<div class="meta"><time datetime="{c["date"]}">{stamp}</time> · {mode}</div></div></article>')
 
@@ -235,14 +254,26 @@ def hero(overlay):
 
 
 def page(name, content, fixture):
-    title = {'home':'Skycatcher', 'weather':'Weather archive', 'sstv':'SSTV archive'}[name]
+    route, title, description = PAGE_METADATA[name]
+    url = SITE_URL + route
+    metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
+    if not fixture:
+        metadata += f'<link rel="canonical" href="{url}">'
+        for key, value in (
+            ('og:type', 'website'), ('og:site_name', 'Skycatcher'),
+            ('og:title', title), ('og:description', description), ('og:url', url),
+            ('og:image', SITE_URL + SOCIAL_IMAGE),
+            ('og:image:alt', 'Weather satellite capture of Baja California'),
+        ):
+            metadata += f'<meta property="{key}" content="{escape(value, quote=True)}">'
+        metadata += '<meta name="twitter:card" content="summary_large_image">'
     nav = ''.join(f'<a href="/{slug}/"' + (' aria-current="page"' if name == slug else '') +
                   f'>{label}</a>' for slug,label in [('weather','Weather archive'),('sstv','SSTV archive')])
     robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="dark">'
-            f'<title>{title} · Paul Maxey</title>'
+            f'<title>{escape(title)}</title>{metadata}'
             '<link rel="stylesheet" href="/assets/skycatcher/gallery.css">'
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
