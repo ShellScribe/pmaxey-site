@@ -9,8 +9,8 @@ import struct
 from zlib import crc32
 
 SSTV_EMPTY = 'No SSTV captures have been published yet.'
-WEATHER_BLURB = ('Meteor satellites beam down images of Earth as they pass overhead. '
-                 'Low Rate Picture Transmission (LRPT) is the digital radio format used for these captures.')
+WEATHER_BLURB = ('Meteor satellites send images as they pass overhead. '
+                 'HRPT carries higher-resolution imagery than LRPT.')
 SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur radio as audio tones. '
               'A decoder turns those tones back into an image, one line at a time.')
 PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
@@ -70,14 +70,19 @@ def check_baja(path):
     require(path.stat().st_size < 1_000_000, 'Hero JPEG too large')
     data = path.read_bytes()
     require(data.startswith(b'\xff\xd8') and data.endswith(b'\xff\xd9'), 'Invalid hero JPEG')
-    i = 2
+    i, dimensions = 2, None
     while i + 4 <= len(data):
         require(data[i] == 255, 'Invalid JPEG marker')
         tag, size = data[i+1], int.from_bytes(data[i+2:i+4], 'big')
         require(size >= 2 and i+2+size <= len(data), 'Invalid JPEG segment')
         require(tag not in range(225, 240) and tag != 254, 'Unexpected hero JPEG metadata')
+        if tag in (192, 193, 194):
+            require(size >= 8 and dimensions is None, 'Invalid JPEG dimensions')
+            height, width = struct.unpack_from('>HH', data, i+5)
+            dimensions = (width, height)
         if tag == 218:
-            return
+            require(dimensions is not None, 'Missing JPEG dimensions')
+            return dimensions
         i += 2+size
     raise ValueError('Missing JPEG scan')
 
@@ -163,16 +168,51 @@ def weather_rows(root):
     return out
 
 
+def hrpt_rows(root):
+    """Manually approved weather images, separate from the automatic feed."""
+    manifest = strict_json(plain(root, 'weather/hrpt.json'))
+    require(type(manifest) is dict and set(manifest) == {'schema', 'captures'} and
+            type(manifest['schema']) is int and manifest['schema'] == 1 and
+            type(manifest['captures']) is list and len(manifest['captures']) <= 100,
+            'Invalid HRPT manifest')
+    out = {}
+    for c in manifest['captures']:
+        require(type(c) is dict and set(c) == {'id', 'satellite', 'capture_date', 'width', 'height'},
+                'Unexpected public HRPT fields')
+        identifier, title = c['id'], c['satellite']
+        require(type(identifier) is str and len(identifier) <= 64 and
+                SAFE_ID.fullmatch(identifier) and identifier not in out,
+                'Invalid or duplicate HRPT ID')
+        require(title in ('Meteor M2-3', 'Meteor M2-4'), 'Invalid HRPT label')
+        day = capture_date(c['capture_date'])
+        src = 'weather/hrpt/' + identifier + '.jpg'
+        image = plain(root, src)
+        dimensions = check_baja(image)
+        width, height = c['width'], c['height']
+        require(type(width) is int and type(height) is int and
+                1 <= width <= 4096 and 1 <= height <= 4096 and
+                width * height <= 8_000_000 and dimensions == (width, height),
+                'HRPT image size mismatch')
+        out[identifier] = dict(id=identifier, title=title, date=day, mode='L-band · HRPT',
+                               group='HRPT', src='/' + src, width=width, height=height)
+    images = root / 'weather/hrpt'
+    if images.exists() or images.is_symlink():
+        require(not images.is_symlink() and images.is_dir() and
+                {p.name for p in images.iterdir()} == {i + '.jpg' for i in out},
+                'Unlisted HRPT image')
+    return list(out.values())
+
+
 def sorted_captures(rows):
     # The public feeds intentionally do not give exact capture times. For ties, put
     # manually curated captures first within a day, then break ties by stable ID.
-    return sorted(rows, key=lambda c: (-c['date'].toordinal(), c['group'] != 'SSTV', c['id']))
+    return sorted(rows, key=lambda c: (-c['date'].toordinal(), {'HRPT': 0, 'SSTV': 1, 'Weather': 2}[c['group']], c['id']))
 
 
 def card(c):
     title, src, mode = (escape(c[k], quote=True) for k in ('title','src','mode'))
     stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
-    tag = 'Amateur · SSTV' if c['group'] == 'SSTV' else 'Weather · LRPT'
+    tag = {'SSTV': 'Amateur · SSTV', 'HRPT': 'Weather · HRPT', 'Weather': 'Weather · LRPT'}[c['group']]
     # Direct link still opens the image when JS fails or is disabled.
     return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}">'
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="" loading="lazy"></a>'
@@ -222,7 +262,7 @@ def render(root, *, fixture=False):
     check_legacy_icon(root)
     for asset in ('gallery.css','gallery.js'):
         plain(root, f'assets/skycatcher/{asset}')
-    weather = weather_rows(root)
+    weather = weather_rows(root) + hrpt_rows(root)
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent += cards(sorted_captures(sstv + weather)[:4]) + '</section>'
