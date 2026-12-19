@@ -2,6 +2,7 @@
   "schema": 1,
   "captures": [
     {"id": "2026-12-18-meteor-m2-3-baja", "satellite": "Meteor M2-3", "capture_date": "2026-12-18", "width": 1500, "height": 773},
-    {"id": "2026-12-18-meteor-m2-4-baja", "satellite": "Meteor M2-4", "capture_date": "2026-12-18", "width": 1372, "height": 1500}
+    {"id": "2026-12-18-meteor-m2-4-baja", "satellite": "Meteor M2-4", "capture_date": "2026-12-18", "width": 1372, "height": 1500},
+    {"id": "2026-12-18-meteor-m2-3-evening-ir", "satellite": "Meteor M2-3", "capture_date": "2026-12-18", "width": 1500, "height": 826}
   ]
 }
