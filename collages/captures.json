@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "collages": [
+    {
+      "id": "2026-12-20-meteor-124",
+      "date": "2026-12-20",
+      "title": "Two Meteor passes over North America",
+      "detail": "Meteor M2-3 and M2-4, blended in an equirectangular projection using AVHRR 124 false color.",
+      "views": [
+        {
+          "kind": "full",
+          "label": "Full mosaic",
+          "alt": "Two false-color satellite swaths over the Pacific, western and central North America, and Mexico",
+          "width": 1250,
+          "height": 687
+        },
+        {
+          "kind": "us",
+          "label": "U.S.-focused view",
+          "alt": "A closer view of the U.S. portion of the same false-color mosaic, with gaps where the swaths did not reach",
+          "width": 1250,
+          "height": 706
+        }
+      ],
+      "sources": [
+        "2026-12-20-meteor-m2-3-124-uncorrected",
+        "2026-12-20-meteor-m2-4-124-uncorrected"
+      ]
+    }
+  ]
+}

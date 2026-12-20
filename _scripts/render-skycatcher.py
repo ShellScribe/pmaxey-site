@@ -18,7 +18,10 @@ SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 RETURN_NOTE = 'Back to Skycatcher'
 SITE_URL = 'https://pmaxey.com'
 SOCIAL_IMAGE = '/assets/skycatcher/baja.jpg'
+COLLAGE_SOCIAL_IMAGE = '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
 PAGE_METADATA = {
+    'collages': ('/collages/', 'Satellite Image Collages | Skycatcher',
+                 'Explore false-color satellite mosaics made by blending overlapping weather satellite passes.'),
     'home': ('/', 'Skycatcher | Amateur Radio Satellite Images',
              'Skycatcher is a home-grown satellite receiving station. Browse recent weather satellite images and amateur radio slow-scan television captures.'),
     'weather': ('/weather/', 'Weather Satellite Image Archive | Skycatcher',
@@ -188,7 +191,7 @@ def hrpt_rows(root):
             'Invalid HRPT manifest')
     out = {}
     for c in manifest['captures']:
-        require(type(c) is dict and set(c) == {'id', 'satellite', 'capture_date', 'width', 'height'},
+        require(type(c) is dict and set(c)-{'product'} == {'id', 'satellite', 'capture_date', 'width', 'height'},
                 'Unexpected public HRPT fields')
         identifier, title = c['id'], c['satellite']
         require(type(identifier) is str and len(identifier) <= 64 and
@@ -204,8 +207,10 @@ def hrpt_rows(root):
                 1 <= width <= 4096 and 1 <= height <= 4096 and
                 width * height <= 8_000_000 and dimensions == (width, height),
                 'HRPT image size mismatch')
-        out[identifier] = dict(id=identifier, title=title, date=day, mode='L-band · HRPT',
-                               group='HRPT', src='/' + src, width=width, height=height)
+        product = c.get('product')
+        require(product in (None, 'AVHRR 124 false color · uncorrected'), 'Invalid HRPT product label')
+        out[identifier] = dict(id=identifier, title=title, date=day, mode='L-band · HRPT' + (' · ' + product if product else ''),
+                               group='HRPT', src='/' + src, width=width, height=height, product=product)
     images = root / 'weather/hrpt'
     if images.exists() or images.is_symlink():
         require(not images.is_symlink() and images.is_dir() and
@@ -232,8 +237,9 @@ def card(c):
         alt = f'High-resolution weather satellite image from {title}'
     else:
         alt = f'Weather satellite image from {title} received via LRPT'
+    suffix = ' · ' + escape(c['product'],quote=True) if c.get('product') else ''
     # Direct link still opens the image when JS fails or is disabled.
-    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}">'
+    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}{suffix}">'
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy"></a>'
             f'<div class="caption"><span class="capture-tag">{tag}</span><strong>{title}</strong>'
             f'<div class="meta"><time datetime="{c["date"]}">{stamp}</time> · {mode}</div></div></article>')
@@ -253,7 +259,7 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-def page(name, content, fixture):
+def page(name, content, fixture, has_collages=False):
     route, title, description = PAGE_METADATA[name]
     url = SITE_URL + route
     metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
@@ -262,13 +268,16 @@ def page(name, content, fixture):
         for key, value in (
             ('og:type', 'website'), ('og:site_name', 'Skycatcher'),
             ('og:title', title), ('og:description', description), ('og:url', url),
-            ('og:image', SITE_URL + SOCIAL_IMAGE),
-            ('og:image:alt', 'Weather satellite capture of Baja California'),
+            ('og:image', SITE_URL + (COLLAGE_SOCIAL_IMAGE if name == 'collages' else SOCIAL_IMAGE)),
+            ('og:image:alt', 'False-color mosaic from two Meteor passes' if name == 'collages' else 'Weather satellite capture of Baja California'),
         ):
             metadata += f'<meta property="{key}" content="{escape(value, quote=True)}">'
         metadata += '<meta name="twitter:card" content="summary_large_image">'
+    links = [('weather', 'Weather archive'), ('sstv', 'SSTV archive')]
+    if has_collages:
+        links.append(('collages', 'Collages'))
     nav = ''.join(f'<a href="/{slug}/"' + (' aria-current="page"' if name == slug else '') +
-                  f'>{label}</a>' for slug,label in [('weather','Weather archive'),('sstv','SSTV archive')])
+                  f'>{label}</a>' for slug,label in links)
     robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -285,6 +294,54 @@ def page(name, content, fixture):
             '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
 
 
+def collage_content(root, singles):
+    manifest = root / 'collages/captures.json'
+    if not manifest.exists():
+        return None
+    data = strict_json(plain(root, 'collages/captures.json'))
+    require(set(data) == {'schema', 'collages'} and data['schema'] == 1
+            and isinstance(data['collages'], list) and data['collages'], 'Invalid collage catalog')
+    sections = []
+    ids = set()
+    singles = {row['id']: row for row in singles}
+    for row in data['collages']:
+        require(set(row) == {'id', 'date', 'title', 'detail', 'views', 'sources'}, 'Invalid collage entry')
+        ident = row['id']
+        require(isinstance(ident, str) and SAFE_ID.fullmatch(ident) and ident not in ids, 'Invalid collage ID')
+        ids.add(ident)
+        day = capture_date(row['date'])
+        require(all(isinstance(row[k], str) and 0 < len(row[k]) < 250 for k in ('title', 'detail')),
+                'Invalid collage description')
+        require([view.get('kind') for view in row['views']] == ['full', 'us'], 'Invalid collage views')
+        images = []
+        for v in row['views']:
+            require(set(v) == {'kind', 'label', 'alt', 'width', 'height'}, 'Invalid collage view')
+            require(all(type(v[n]) is int and 0 < v[n] <= 4096 for n in ('width','height')), 'Invalid collage size')
+            require(all(isinstance(v[n],str) and 0 < len(v[n]) < 250 for n in ('label','alt')), 'Invalid collage label')
+            base = f'collages/images/{ident}-{v["kind"]}'
+            full = plain(root, base + '.webp')
+            thumb = plain(root, base + '-preview.jpg')
+            require(0 < full.stat().st_size < 24_000_000 and 0 < thumb.stat().st_size < 2_000_000,
+                    'Collage file exceeds its size limit')
+            label, alt = escape(v['label'],quote=True), escape(v['alt'],quote=True)
+            images.append(f'<figure class="mosaic-view"><a class="frame" href="/{base}.webp" aria-label="View {alt}">'
+                          f'<img src="/{base}-preview.jpg" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy"></a>'
+                          f'<figcaption class="caption">{label} · <a href="/{base}.webp">Full resolution</a></figcaption></figure>')
+        require(isinstance(row['sources'], list) and len(row['sources'])==2 and
+                all(isinstance(i,str) and i in singles for i in row['sources']), 'Invalid collage sources')
+        links = ' · '.join(f'<a href="{escape(singles[i]["src"],quote=True)}">{escape(singles[i]["title"])}</a>'
+                           for i in row['sources'])
+        source_links = '<p class="meta">Individual uncorrected passes: ' + links + '</p>'
+        sections.append((day, f'<article class="mosaic" id="{ident}"><h2>{escape(row["title"])}</h2>'
+                         f'<p class="meta"><time datetime="{day.isoformat()}">{day.strftime("%b %d, %Y")}</time>'
+                         f' · AVHRR 124 false color</p><p class="archive-blurb">{escape(row["detail"])}</p>'
+                         + ''.join(images) + source_links + '</article>'))
+    return ('<section class="archive-page"><a class="back" href="/">‹ Back to Skycatcher</a>'
+            '<h1>Collages</h1><p class="archive-blurb">Overlapping satellite passes, combined into a single map. '
+            'Dark areas are outside the received swaths.</p>'
+            + ''.join(html for _,html in sorted(sections, reverse=True)) + '</section>')
+
+
 def render(root, *, fixture=False):
     check_baja(plain(root, 'assets/skycatcher/baja.jpg'))
     for n in (16,32):
@@ -293,7 +350,8 @@ def render(root, *, fixture=False):
     check_legacy_icon(root)
     for asset in ('gallery.css','gallery.js'):
         plain(root, f'assets/skycatcher/{asset}')
-    weather = weather_rows(root) + hrpt_rows(root)
+    singles = hrpt_rows(root)
+    weather = weather_rows(root) + singles
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent += cards(sorted_captures(sstv + weather)[:4]) + '</section>'
@@ -301,11 +359,15 @@ def render(root, *, fixture=False):
         return (f'<section class="archive-page"><a class="back" href="/">‹ {RETURN_NOTE}</a>'
                 f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
-    return {
-        'index.html': page('home', recent, fixture),
-        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture),
-        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture),
+    collages = collage_content(root, singles)
+    pages = {
+        'index.html': page('home', recent, fixture, collages is not None),
+        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture, collages is not None),
+        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None),
     }
+    if collages is not None:
+        pages['collages/index.html'] = page('collages', collages, fixture, True)
+    return pages
 
 
 def verify(root, *, fixture=False):

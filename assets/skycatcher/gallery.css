@@ -63,3 +63,10 @@ mask-image:linear-gradient(109deg,transparent 4%,#0005 16%,#000 34%);
 @media(max-width:420px){header .wrap{gap:.5rem}nav{gap:.55rem;font-size:.73rem}header strong{font-size:.78rem}}
 .collage:not(.has-sstv) .collage-img{width:100%}
 nav [aria-current=page]{text-decoration-thickness:2px}
+
+nav{flex-wrap:wrap;justify-content:flex-end}
+.mosaic{padding-top:1rem;border-top:1px solid var(--rule)}
+.mosaic h2{font-size:1.15rem;margin:0 0 .35rem}
+.mosaic-view{margin:1.1rem 0 1.35rem}
+.mosaic-view .frame{display:block;aspect-ratio:auto}
+.mosaic-view .frame img{width:100%;height:auto}
