@@ -3,6 +3,12 @@
   "hero_overlay": "buran",
   "captures": [
     {
+      "id": "2026-12-19-umka-1",
+      "title": "UmKA-1 SSTV",
+      "capture_date": "2026-12-19",
+      "mode": "Robot 36"
+    },
+    {
       "id": "anniversary",
       "title": "SO-50 anniversary card",
       "capture_date": "2026-12-16",
