@@ -17,3 +17,18 @@ if (typeof viewer?.showModal === 'function') {
     opener?.focus();
   });
 }
+
+// A broken thumbnail is a website state, not a partial satellite reception.
+for (const image of document.querySelectorAll('.frame img')) {
+  const unavailable = () => {
+    const frame = image.closest('.frame');
+    if (frame.querySelector('.image-unavailable')) return;
+    const note = document.createElement('span');
+    note.className = 'image-unavailable';
+    note.textContent = 'Image unavailable';
+    image.hidden = true;
+    frame.append(note);
+  };
+  image.addEventListener('error', unavailable, { once: true });
+  if (image.complete && image.naturalWidth === 0) unavailable();
+}
