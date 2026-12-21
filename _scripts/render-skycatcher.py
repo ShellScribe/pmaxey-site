@@ -2,6 +2,7 @@
 import argparse
 from datetime import date
 from html import escape
+from itertools import groupby
 import json
 from pathlib import Path
 import re
@@ -15,7 +16,6 @@ SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur rad
               'A decoder turns those tones back into an image, one line at a time.')
 PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
 SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-RETURN_NOTE = 'Back to Skycatcher'
 SITE_URL = 'https://pmaxey.com'
 SOCIAL_IMAGE = '/assets/skycatcher/baja.jpg'
 COLLAGE_SOCIAL_IMAGE = '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
@@ -225,10 +225,35 @@ def sorted_captures(rows):
     return sorted(rows, key=lambda c: (-c['date'].toordinal(), {'HRPT': 0, 'SSTV': 1, 'Weather': 2}[c['group']], c['id']))
 
 
-def card(c):
-    title, src, mode = (escape(c[k], quote=True) for k in ('title','src','mode'))
+def capture_mode(c, *, home=False):
+    # Descriptive variants are already present in the approved HRPT file IDs.
+    # The public LRPT mode and capture classification remain untouched.
+    mode = c['mode']
+    if home and c['group'] == 'HRPT':
+        mode = mode.replace(' · HRPT', '', 1)
+    if c['group'] == 'HRPT' and not c.get('product'):
+        variants = (
+            ('morning-221', 'AVHRR 221 · morning'),
+            ('morning-543b-ir', '543B IR · morning'),
+            ('afternoon-221', 'AVHRR 221 · afternoon'),
+            ('afternoon-3a21', '3A21 · afternoon'),
+            ('evening-ir', 'IR · evening'),
+            ('high-pass-ir', 'IR · high pass'),
+            ('-baja', 'Baja'),
+        )
+        for fragment, label in variants:
+            if fragment in c['id']:
+                mode += ' · ' + label
+                break
+    return mode
+
+
+def card(c, *, home=False):
+    title, src = (escape(c[k], quote=True) for k in ('title','src'))
+    mode = escape(capture_mode(c, home=home), quote=True)
     stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
     tag = {'SSTV': 'Amateur · SSTV', 'HRPT': 'Weather · HRPT', 'Weather': 'Weather · LRPT'}[c['group']]
+    tag_markup = f'<span class="capture-tag">{tag}</span>' if home else ''
     if c['group'] == 'SSTV':
         alt = f'{title}, received as a slow-scan television image'
     elif c['id'] == '2026-12-18-meteor-m2-3-baja':
@@ -237,16 +262,28 @@ def card(c):
         alt = f'High-resolution weather satellite image from {title}'
     else:
         alt = f'Weather satellite image from {title} received via LRPT'
-    suffix = ' · ' + escape(c['product'],quote=True) if c.get('product') else ''
+    detail = escape(capture_mode(c), quote=True)
     # Direct link still opens the image when JS fails or is disabled.
-    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp}{suffix}">'
+    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp} · {detail}">'
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy"></a>'
-            f'<div class="caption"><span class="capture-tag">{tag}</span><strong>{title}</strong>'
-            f'<div class="meta"><time datetime="{c["date"]}">{stamp}</time> · {mode}</div></div></article>')
+            f'<div class="caption">{tag_markup}<strong>{title}</strong>'
+            f'<div class="meta">{mode}</div>'
+            f'<a class="full-resolution" href="{src}" aria-label="Full resolution: {title}, {stamp}, {detail}">'
+            'Full resolution</a></div></article>')
 
 
-def cards(rows):
-    return '<div class="grid gallery-grid">' + '\n'.join(map(card, rows)) + '</div>'
+def cards(rows, *, home=False):
+    # A date heading represents precisely the captures in that group. Sort
+    # order and the four-entry homepage limit are applied by the caller.
+    heading = 'h3' if home else 'h2'
+    groups = []
+    for day, entries in groupby(rows, key=lambda row: row['date']):
+        stamp = day.strftime('%b %d, %Y').replace(' 0', ' ')
+        groups.append(f'<section class="capture-day" aria-labelledby="day-{day}">'
+                      f'<{heading} class="date-heading" id="day-{day}"><time datetime="{day}">'
+                      f'{stamp}</time></{heading}><div class="gallery-grid">\n'
+                      + '\n'.join(card(row, home=home) for row in entries) + '\n</div></section>')
+    return '\n'.join(groups)
 
 
 def hero(overlay):
@@ -273,11 +310,18 @@ def page(name, content, fixture, has_collages=False):
         ):
             metadata += f'<meta property="{key}" content="{escape(value, quote=True)}">'
         metadata += '<meta name="twitter:card" content="summary_large_image">'
-    links = [('weather', 'Weather archive'), ('sstv', 'SSTV archive')]
+    links = [('home', '/', 'Home', None), ('weather', '/weather/', 'Weather archive', 'Weather'),
+             ('sstv', '/sstv/', 'SSTV archive', 'SSTV')]
     if has_collages:
-        links.append(('collages', 'Collages'))
-    nav = ''.join(f'<a href="/{slug}/"' + (' aria-current="page"' if name == slug else '') +
-                  f'>{label}</a>' for slug,label in links)
+        links.append(('collages', '/collages/', 'Collages', None))
+    nav_links = []
+    for slug, href, label, short in links:
+        accessible = f'aria-label="{label}" ' if short else ''
+        active = ' aria-current="page"' if name == slug else ''
+        text = (f'<span class="nav-full">{label}</span><span class="nav-short" aria-hidden="true">{short}</span>'
+                if short else label)
+        nav_links.append(f'<a {accessible}href="{href}"{active}>{text}</a>')
+    nav = ''.join(nav_links)
     robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -286,9 +330,9 @@ def page(name, content, fixture, has_collages=False):
             '<link rel="stylesheet" href="/assets/skycatcher/gallery.css">'
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
-            '<script defer src="/assets/skycatcher/gallery.js"></script></head><body>'
+            f'<script defer src="/assets/skycatcher/gallery.js"></script></head><body class="site {name}">'
             '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
-            f'<nav aria-label="Capture archives">{nav}</nav></div></header><main class="wrap">{content}'
+            f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><img alt=""><figcaption></figcaption></figure>'
             '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
@@ -336,7 +380,7 @@ def collage_content(root, singles):
                          f'<p class="meta"><time datetime="{day.isoformat()}">{day.strftime("%b %d, %Y")}</time>'
                          f' · AVHRR 124 false color</p><p class="archive-blurb">{escape(row["detail"])}</p>'
                          + ''.join(images) + source_links + '</article>'))
-    return ('<section class="archive-page"><a class="back" href="/">‹ Back to Skycatcher</a>'
+    return ('<section class="archive-page">'
             '<h1>Collages</h1><p class="archive-blurb">Overlapping satellite passes, combined into a single map. '
             'Dark areas are outside the received swaths.</p>'
             + ''.join(html for _,html in sorted(sections, reverse=True)) + '</section>')
@@ -354,9 +398,9 @@ def render(root, *, fixture=False):
     weather = weather_rows(root) + singles
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
-    recent += cards(sorted_captures(sstv + weather)[:4]) + '</section>'
+    recent += cards(sorted_captures(sstv + weather)[:4], home=True) + '</section>'
     def archive(title, blurb, rows, empty=''):
-        return (f'<section class="archive-page"><a class="back" href="/">‹ {RETURN_NOTE}</a>'
+        return (f'<section class="archive-page">'
                 f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
     collages = collage_content(root, singles)
