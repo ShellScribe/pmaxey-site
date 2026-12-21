@@ -209,7 +209,10 @@ def hrpt_rows(root):
                 width * height <= 8_000_000 and dimensions == (width, height),
                 'HRPT image size mismatch')
         product = c.get('product')
-        require(product in (None, 'AVHRR 124 false color · uncorrected'), 'Invalid HRPT product label')
+        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected'),
+                'Invalid HRPT product label')
+        if product:
+            product = 'AVHRR 124 false color'
         out[identifier] = dict(id=identifier, title=title, date=day, mode='L-band · HRPT' + (' · ' + product if product else ''),
                                group='HRPT', src='/' + src, width=width, height=height, product=product)
     images = root / 'weather/hrpt'
@@ -234,11 +237,11 @@ def capture_mode(c, *, home=False):
         mode = mode.replace(' · HRPT', '', 1)
     if c['group'] == 'HRPT' and not c.get('product'):
         variants = (
-            ('morning-221', 'AVHRR 221 · morning'),
-            ('morning-543b-ir', '543B IR · morning'),
-            ('afternoon-221', 'AVHRR 221 · afternoon'),
-            ('afternoon-3a21', '3A21 · afternoon'),
-            ('evening-ir', 'IR · evening'),
+            ('morning-221', 'AVHRR 221'),
+            ('morning-543b-ir', '543B IR'),
+            ('afternoon-221', 'AVHRR 221'),
+            ('afternoon-3a21', '3A21'),
+            ('evening-ir', 'IR'),
             ('high-pass-ir', 'IR · high pass'),
             ('-baja', 'Baja'),
         )
@@ -376,7 +379,7 @@ def collage_content(root, singles):
                 all(isinstance(i,str) and i in singles for i in row['sources']), 'Invalid collage sources')
         links = ' · '.join(f'<a href="{escape(singles[i]["src"],quote=True)}">{escape(singles[i]["title"])}</a>'
                            for i in row['sources'])
-        source_links = '<p class="meta">Individual uncorrected passes: ' + links + '</p>'
+        source_links = '<p class="meta">Individual passes: ' + links + '</p>'
         sections.append((day, f'<article class="mosaic" id="{ident}"><h2>{escape(row["title"])}</h2>'
                          f'<p class="meta"><time datetime="{day.isoformat()}">{day.strftime("%b %d, %Y")}</time>'
                          f' · AVHRR 124 false color</p><p class="archive-blurb">{escape(row["detail"])}</p>'
