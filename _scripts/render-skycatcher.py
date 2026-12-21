@@ -2,6 +2,7 @@
 import argparse
 from datetime import date
 from html import escape
+from hashlib import sha256
 from itertools import groupby
 import json
 from pathlib import Path
@@ -296,7 +297,7 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-def page(name, content, fixture, has_collages=False):
+def page(name, content, fixture, has_collages=False, *, assets):
     route, title, description = PAGE_METADATA[name]
     url = SITE_URL + route
     metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
@@ -327,10 +328,10 @@ def page(name, content, fixture, has_collages=False):
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="dark">'
             f'<title>{escape(title)}</title>{metadata}'
-            '<link rel="stylesheet" href="/assets/skycatcher/gallery.css">'
+            f'<link rel="stylesheet" href="{assets["gallery.css"]}">' 
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
-            f'<script defer src="/assets/skycatcher/gallery.js"></script></head><body class="site {name}">'
+            f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {name}">' 
             '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
             f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
@@ -392,8 +393,12 @@ def render(root, *, fixture=False):
         require(png_size(plain(root,f'assets/skycatcher/favicon-{n}.png')) == (n,n),
                 'Unexpected favicon dimensions')
     check_legacy_icon(root)
+    # Content-derived versions keep HTML and assets in sync across browser/CDN caches.
+    assets = {}
     for asset in ('gallery.css','gallery.js'):
-        plain(root, f'assets/skycatcher/{asset}')
+        rel = f'assets/skycatcher/{asset}'
+        digest = sha256(plain(root, rel).read_bytes()).hexdigest()[:12]
+        assets[asset] = f'/{rel}?v={digest}'
     singles = hrpt_rows(root)
     weather = weather_rows(root) + singles
     sstv, overlay = sstv_rows(root)
@@ -405,12 +410,12 @@ def render(root, *, fixture=False):
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
     collages = collage_content(root, singles)
     pages = {
-        'index.html': page('home', recent, fixture, collages is not None),
-        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture, collages is not None),
-        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None),
+        'index.html': page('home', recent, fixture, collages is not None, assets=assets),
+        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture, collages is not None, assets=assets),
+        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None, assets=assets),
     }
     if collages is not None:
-        pages['collages/index.html'] = page('collages', collages, fixture, True)
+        pages['collages/index.html'] = page('collages', collages, fixture, True, assets=assets)
     return pages
 
 
