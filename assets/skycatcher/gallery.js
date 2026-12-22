@@ -32,3 +32,11 @@ for (const image of document.querySelectorAll('.frame img')) {
   image.addEventListener('error', unavailable, { once: true });
   if (image.complete && image.naturalWidth === 0) unavailable();
 }
+
+// Recent capture links all open the original image, regardless of reception mode.
+for (const link of document.querySelectorAll('.home .latest .full-resolution')) {
+  if (link.textContent.trim() !== 'Full resolution') continue;
+  link.textContent = 'Open image';
+  const label = link.getAttribute('aria-label');
+  if (label) link.setAttribute('aria-label', label.replace(/^Full resolution:/, 'Open image:'));
+}
