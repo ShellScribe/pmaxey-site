@@ -27,6 +27,8 @@ PAGE_METADATA = {
              'Skycatcher is a home-grown satellite receiving station. Browse recent weather satellite images and amateur radio slow-scan television captures.'),
     'weather': ('/weather/', 'Weather Satellite Image Archive | Skycatcher',
                 'Browse weather satellite images received from Meteor satellites, including 137 MHz LRPT and higher-resolution HRPT captures.'),
+    'daily-capture': ('/daily-capture/', 'Daily Satellite Captures | Skycatcher',
+                      'Find recent received-only Meteor LRPT images in the Skycatcher weather archive.'),
     'sstv': ('/sstv/', 'Amateur Radio SSTV Archive | Skycatcher',
              'Browse slow-scan television images received over amateur radio, with capture dates and decoding modes.'),
 }
@@ -47,8 +49,8 @@ def plain(root, rel):
     return p
 
 
-def strict_json(path):
-    require(path.stat().st_size <= 65536, 'Manifest too large')
+def strict_json(path, *, max_bytes=65536):
+    require(path.stat().st_size <= max_bytes, 'Manifest too large')
     def pairs(items):
         out = dict(items)
         require(len(items) == len(out), 'Duplicate manifest key')
@@ -56,7 +58,7 @@ def strict_json(path):
     return json.loads(path.read_text(), object_pairs_hook=pairs)
 
 
-def png_size(path, max_side=4096, max_bytes=1_000_000):
+def png_size(path, max_side=4096, max_bytes=1_000_000, *, received=False):
     require(path.stat().st_size <= max_bytes, 'PNG too large')
     data = path.read_bytes()
     require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG')
@@ -64,7 +66,9 @@ def png_size(path, max_side=4096, max_bytes=1_000_000):
     while i + 12 <= len(data):
         n, tag = struct.unpack_from('>I4s', data, i)
         end = i + 12 + n
-        require(end <= len(data) and tag in PNG_TYPES, 'Unexpected PNG metadata or structure')
+        # The received PNG exporter writes a fixed 96 DPI density chunk.
+        density = received and tag == b'pHYs' and data[i+8:end-4] == bytes.fromhex('00000ec300000ec301')
+        require(end <= len(data) and (tag in PNG_TYPES or density), 'Unexpected PNG metadata or structure')
         require(crc32(data[i+4:end-4]) == struct.unpack_from('>I', data, end-4)[0], 'PNG CRC mismatch')
         if i == 8:
             require(tag == b'IHDR' and n == 13, 'Missing PNG header')
@@ -158,7 +162,7 @@ def sstv_rows(root):
 def weather_rows(root):
     m = strict_json(plain(root, 'daily-capture/passes.json'))
     require(type(m) is dict and set(m) == {'schema','passes'} and type(m['schema']) is int and
-            m['schema'] == 2 and isinstance(m['passes'], list) and 1 <= len(m['passes']) <= 7,
+            m['schema'] == 2 and isinstance(m['passes'], list) and len(m['passes']) <= 7,
             'Invalid public weather manifest')
     out = []
     for c in m['passes']:
@@ -223,17 +227,24 @@ def hrpt_rows(root):
     return list(out.values())
 
 
+RECEIVED_PRODUCTS = {
+    'MSU-MR 124 false color', 'AVHRR 124 false color', 'AVHRR 3a21 false color',
+    'AVHRR 221 false color', 'MSU-MR visible grayscale', 'AVHRR 3B45 IR false color',
+    'AVHRR 543B IR false color', '10.8 µm longwave IR', '12 µm longwave IR', '3.9 µm shortwave IR',
+}
+
+
 def curated_lrpt_rows(root):
-    """Optional, explicitly approved crops; never replace the daily pass feed."""
+    """Explicitly approved received-only LRPT images."""
     manifest_path = root / 'weather/lrpt.json'
     directory = root / 'weather/lrpt'
     if not manifest_path.exists() and not manifest_path.is_symlink():
         require(not directory.exists() and not directory.is_symlink(), 'Unlisted curated LRPT images')
         return []
-    manifest = strict_json(plain(root, 'weather/lrpt.json'))
+    manifest = strict_json(plain(root, 'weather/lrpt.json'), max_bytes=262144)
     require(type(manifest) is dict and set(manifest) == {'schema', 'captures'} and
             type(manifest['schema']) is int and manifest['schema'] == 1 and
-            type(manifest['captures']) is list and len(manifest['captures']) <= 100,
+            type(manifest['captures']) is list and len(manifest['captures']) <= 500,
             'Invalid curated LRPT manifest')
     out = {}
     for c in manifest['captures']:
@@ -243,11 +254,18 @@ def curated_lrpt_rows(root):
         require(title in ('Meteor M2-3','Meteor M2-4'), 'Invalid LRPT satellite')
         day = capture_date(c['capture_date'])
         expected = f"{day}-meteor-{title[7:].lower()}-124-cropped"
-        require(identifier == expected and identifier not in out, 'Invalid curated LRPT ID')
+        require(isinstance(identifier, str) and identifier not in out, 'Invalid curated LRPT ID')
         product = c['product']
-        require(product == 'MSU-MR 124 false color · cropped', 'Invalid curated LRPT product')
+        if identifier == expected:
+            require(product == 'MSU-MR 124 false color · cropped', 'Invalid legacy LRPT product')
+        else:
+            prefix = f"{day}-meteor-{title[7:].lower()}-rx-"
+            require(re.fullmatch(re.escape(prefix) + r'[a-f0-9]{20}', identifier) and
+                    product in RECEIVED_PRODUCTS, 'Invalid received LRPT archive record')
         src = 'weather/lrpt/' + identifier + '.png'
-        width,height = png_size(plain(root, src), max_bytes=8_000_000)
+        received = identifier != expected
+        width,height = png_size(plain(root, src), max_side=1500 if received else 4096,
+                                max_bytes=8_000_000, received=received)
         require(type(c['width']) is int and type(c['height']) is int and
                 (width,height) == (c['width'],c['height']), 'Curated LRPT dimensions mismatch')
         out[identifier] = dict(id=identifier, title=title, date=day,
@@ -303,13 +321,14 @@ def card(c, *, home=False):
     else:
         alt = f'Weather satellite image from {title} received via LRPT'
     detail = escape(capture_mode(c), quote=True)
+    image_link = 'Open image' if c['group'] == 'Weather' and '-rx-' in c['id'] else 'Full resolution'
     # Direct link still opens the image when JS fails or is disabled.
     return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp} · {detail}">'
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy"></a>'
             f'<div class="caption">{tag_markup}<strong>{title}</strong>'
             f'<div class="meta">{mode}</div>'
-            f'<a class="full-resolution" href="{src}" aria-label="Full resolution: {title}, {stamp}, {detail}">'
-            'Full resolution</a></div></article>')
+            f'<a class="full-resolution" href="{src}" aria-label="{image_link}: {title}, {stamp}, {detail}">'
+            f'{image_link}</a></div></article>')
 
 
 def cards(rows, *, home=False):
@@ -444,7 +463,12 @@ def render(root, *, fixture=False):
         digest = sha256(plain(root, rel).read_bytes()).hexdigest()[:12]
         assets[asset] = f'/{rel}?v={digest}'
     singles = hrpt_rows(root)
-    weather = weather_rows(root) + curated_lrpt_rows(root) + singles
+    daily = weather_rows(root)
+    curated = curated_lrpt_rows(root)
+    weather = daily + curated + singles
+    weather_blurb = WEATHER_BLURB
+    if any(row['mode'].endswith('3.9 µm shortwave IR') for row in curated):
+        weather_blurb += ' Shortwave IR images show qualitative contrast.'
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent += cards(sorted_captures(sstv + weather)[:4], home=True) + '</section>'
@@ -455,9 +479,24 @@ def render(root, *, fixture=False):
     collages = collage_content(root, singles)
     pages = {
         'index.html': page('home', recent, fixture, collages is not None, assets=assets),
-        'weather/index.html': page('weather', archive('Weather archive', WEATHER_BLURB, weather), fixture, collages is not None, assets=assets),
+        'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
         'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None, assets=assets),
     }
+    if not daily:
+        require(curated, 'An empty daily feed requires a curated LRPT archive')
+        images = root / 'daily-capture/images'
+        require(not images.is_symlink() and (not images.exists() or
+                images.is_dir() and not any(images.iterdir())), 'Unlisted legacy daily images')
+        recent_dates = list(dict.fromkeys(row['date'] for row in sorted_captures(curated)))[:7]
+        links = ''.join(f'<li><a href="/weather/#day-{day}"><time datetime="{day}">'
+                        f'{day.strftime("%b %d, %Y").replace(" 0", " ")}</time></a></li>'
+                        for day in recent_dates)
+        content = ('<section class="archive-page"><h1>Daily captures</h1>'
+                   '<p class="archive-blurb">Find recent received-only Meteor LRPT images '
+                   'in the <a href="/weather/">Weather archive</a>.</p>'
+                   f'<ul>{links}</ul></section>')
+        pages['daily-capture/index.html'] = page('daily-capture', content, fixture,
+                                                 collages is not None, assets=assets)
     if collages is not None:
         pages['collages/index.html'] = page('collages', collages, fixture, True, assets=assets)
     return pages

@@ -2,12 +2,1028 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-22-meteor-m2-3-rx-5a747fa80253b4353f09",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-22",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1026
+    },
+    {
+      "id": "2026-12-22-meteor-m2-4-rx-e1fc287cf7a6933880dc",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-22",
+      "product": "3.9 µm shortwave IR",
+      "width": 1081,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-21-meteor-m2-3-rx-fdc4f19062b09eabf4d1",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-21",
+      "product": "AVHRR 221 false color",
+      "width": 1500,
+      "height": 704
+    },
+    {
       "id": "2026-12-21-meteor-m2-4-124-cropped",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-21",
       "product": "MSU-MR 124 false color · cropped",
       "width": 2800,
       "height": 1028
+    },
+    {
+      "id": "2026-12-19-meteor-m2-3-rx-6844307ddf681c0d796b",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-19",
+      "product": "AVHRR 221 false color",
+      "width": 1500,
+      "height": 1163
+    },
+    {
+      "id": "2026-12-18-meteor-m2-3-rx-1fd150da6c7a3b44463f",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-18",
+      "product": "3.9 µm shortwave IR",
+      "width": 1225,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-17-meteor-m2-4-rx-bbdcf6d9af3fab2f87e8",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-17",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1309
+    },
+    {
+      "id": "2026-12-15-meteor-m2-3-rx-07d4e68c606962467058",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-15",
+      "product": "3.9 µm shortwave IR",
+      "width": 1312,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-15-meteor-m2-4-rx-3971a7a256e21815c934",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-15",
+      "product": "3.9 µm shortwave IR",
+      "width": 1289,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-14-meteor-m2-3-rx-45eba22c43fc54815910",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-14",
+      "product": "MSU-MR 124 false color",
+      "width": 1393,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-14-meteor-m2-3-rx-b9bf60ec577a99959060",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-14",
+      "product": "3.9 µm shortwave IR",
+      "width": 1109,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-14-meteor-m2-4-rx-3730194da455bd023fd0",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-14",
+      "product": "MSU-MR 124 false color",
+      "width": 1312,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-14-meteor-m2-4-rx-a8e5ea27d0782c542aa3",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-14",
+      "product": "3.9 µm shortwave IR",
+      "width": 1157,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-13-meteor-m2-3-rx-830d85799526f835ce54",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-13",
+      "product": "3.9 µm shortwave IR",
+      "width": 1014,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-13-meteor-m2-4-rx-38c640c3bbe19175960a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-13",
+      "product": "3.9 µm shortwave IR",
+      "width": 831,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-13-meteor-m2-4-rx-4653efc7d2ba2d72d3ce",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-13",
+      "product": "MSU-MR 124 false color",
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-12-meteor-m2-3-rx-2b83c3f8a48e996e24fe",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-12",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 306
+    },
+    {
+      "id": "2026-12-12-meteor-m2-4-rx-cdb2e6b6c93dd4f64570",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-12",
+      "product": "3.9 µm shortwave IR",
+      "width": 1289,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-12-meteor-m2-4-rx-f5a8fad6b59f8592d9b3",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-12",
+      "product": "MSU-MR 124 false color",
+      "width": 1284,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-11-meteor-m2-4-rx-5ea050fd2bba664ffce1",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-11",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 628
+    },
+    {
+      "id": "2026-12-10-meteor-m2-3-rx-e148b5f636df08377339",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-10",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1232
+    },
+    {
+      "id": "2026-12-10-meteor-m2-3-rx-f17e375c451aea97e22a",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-10",
+      "product": "MSU-MR 124 false color",
+      "width": 855,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-10-meteor-m2-4-rx-0abb0b2584a7f7be4aeb",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-10",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 781
+    },
+    {
+      "id": "2026-12-10-meteor-m2-4-rx-17becec9efcf75f5b233",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-10",
+      "product": "3.9 µm shortwave IR",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-09-meteor-m2-3-rx-836ba4d28004d3f861c2",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-09",
+      "product": "3.9 µm shortwave IR",
+      "width": 997,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-09-meteor-m2-3-rx-cb10e9669cab6e3c684c",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-09",
+      "product": "MSU-MR 124 false color",
+      "width": 1081,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-09-meteor-m2-4-rx-c86ff71e5d58796ae9fd",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-09",
+      "product": "3.9 µm shortwave IR",
+      "width": 631,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-09-meteor-m2-4-rx-d7ece5d20c59118ce1a1",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-09",
+      "product": "MSU-MR 124 false color",
+      "width": 1215,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-08-meteor-m2-3-rx-55e87342bd4a3cc204de",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-08",
+      "product": "MSU-MR 124 false color",
+      "width": 1077,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-08-meteor-m2-3-rx-ac778172ef6a8a05f247",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-08",
+      "product": "3.9 µm shortwave IR",
+      "width": 1400,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-08-meteor-m2-4-rx-02c4a746ec7ed634b7ee",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-08",
+      "product": "3.9 µm shortwave IR",
+      "width": 1007,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-08-meteor-m2-4-rx-2468100ac1f018a426f2",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-08",
+      "product": "MSU-MR 124 false color",
+      "width": 1190,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-07-meteor-m2-4-rx-38f0fcfc9dc756acd5fd",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-07",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1148
+    },
+    {
+      "id": "2026-12-07-meteor-m2-4-rx-a62a523d55155d75a516",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-07",
+      "product": "3.9 µm shortwave IR",
+      "width": 1114,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-06-meteor-m2-3-rx-f84347700a8fd46ff71e",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-06",
+      "product": "AVHRR 3a21 false color",
+      "width": 1500,
+      "height": 1048
+    },
+    {
+      "id": "2026-12-06-meteor-m2-4-rx-5cbb0fa3e2fd2bae85f1",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-06",
+      "product": "3.9 µm shortwave IR",
+      "width": 1148,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-06-meteor-m2-4-rx-c910b9dec8240b7b4e58",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-06",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 360
+    },
+    {
+      "id": "2026-12-05-meteor-m2-3-rx-7448cb576bb05a240561",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-05",
+      "product": "AVHRR 3a21 false color",
+      "width": 1500,
+      "height": 1202
+    },
+    {
+      "id": "2026-12-05-meteor-m2-4-rx-5e02ad98268a727c7672",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-05",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 444
+    },
+    {
+      "id": "2026-12-05-meteor-m2-4-rx-ae520c5a7aab049fbc2c",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-05",
+      "product": "3.9 µm shortwave IR",
+      "width": 1089,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-04-meteor-m2-3-rx-e59b0fe34b79fd574ece",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-04",
+      "product": "AVHRR 3a21 false color",
+      "width": 1500,
+      "height": 467
+    },
+    {
+      "id": "2026-12-04-meteor-m2-4-rx-4237584cab0edc7c8300",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-04",
+      "product": "3.9 µm shortwave IR",
+      "width": 1024,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-04-meteor-m2-4-rx-f62a3c069c21a1248435",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-04",
+      "product": "MSU-MR 124 false color",
+      "width": 1441,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-03-meteor-m2-4-rx-88e8d21cae25d22b598f",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-03",
+      "product": "3.9 µm shortwave IR",
+      "width": 1144,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-02-meteor-m2-4-rx-cc585caede9b1581fd31",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-02",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1194
+    },
+    {
+      "id": "2026-12-02-meteor-m2-4-rx-d354562605558351349c",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-02",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1324
+    },
+    {
+      "id": "2026-12-02-meteor-m2-4-rx-fe813b57708168a1d447",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-02",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1179
+    },
+    {
+      "id": "2026-12-01-meteor-m2-3-rx-788f9d43bfe5c28b20d5",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-01",
+      "product": "MSU-MR 124 false color",
+      "width": 948,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-01-meteor-m2-3-rx-a490a4500cb957241360",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-01",
+      "product": "3.9 µm shortwave IR",
+      "width": 1361,
+      "height": 1500
+    },
+    {
+      "id": "2026-12-01-meteor-m2-4-rx-d7e1672ad7cb29ab83ef",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-01",
+      "product": "3.9 µm shortwave IR",
+      "width": 1097,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-30-meteor-m2-3-rx-5b4f5a4f9ef5bfc3e852",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-30",
+      "product": "3.9 µm shortwave IR",
+      "width": 748,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-30-meteor-m2-3-rx-fc3927985a32019a75d0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-30",
+      "product": "MSU-MR 124 false color",
+      "width": 1118,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-30-meteor-m2-4-rx-e2c10915be393a267ef4",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-30",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1362
+    },
+    {
+      "id": "2026-11-30-meteor-m2-4-rx-fe12ee3ed64526db43f6",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-30",
+      "product": "3.9 µm shortwave IR",
+      "width": 487,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-29-meteor-m2-3-rx-822ad2a078caab96b783",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-29",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 781
+    },
+    {
+      "id": "2026-11-29-meteor-m2-3-rx-ef37d31b2ee937929c30",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-29",
+      "product": "3.9 µm shortwave IR",
+      "width": 1007,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-29-meteor-m2-4-rx-10a7736576d2ea01677e",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-29",
+      "product": "MSU-MR 124 false color",
+      "width": 828,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-29-meteor-m2-4-rx-1ba7d67ad2cde901f5de",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-29",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 796
+    },
+    {
+      "id": "2026-11-29-meteor-m2-4-rx-b0d16e278db44c8873b3",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-29",
+      "product": "3.9 µm shortwave IR",
+      "width": 483,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-28-meteor-m2-4-rx-0474fa2302fef390b5df",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-28",
+      "product": "MSU-MR 124 false color",
+      "width": 1246,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-28-meteor-m2-4-rx-35ce10c7d47f589ac818",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-28",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1431
+    },
+    {
+      "id": "2026-11-28-meteor-m2-4-rx-bc316b86bcd8347a483a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-28",
+      "product": "3.9 µm shortwave IR",
+      "width": 579,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-27-meteor-m2-3-rx-5cd5a149e3978751ed69",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-27",
+      "product": "3.9 µm shortwave IR",
+      "width": 1007,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-27-meteor-m2-3-rx-e4e56a66c1f049560a36",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-27",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1454
+    },
+    {
+      "id": "2026-11-27-meteor-m2-4-rx-a4598e6f851b391f34e5",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-27",
+      "product": "3.9 µm shortwave IR",
+      "width": 1318,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-27-meteor-m2-4-rx-a7216144ef2f06c3a18b",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-27",
+      "product": "MSU-MR 124 false color",
+      "width": 1273,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-27-meteor-m2-4-rx-f4d1b316261880439fe3",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-27",
+      "product": "3.9 µm shortwave IR",
+      "width": 1077,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-26-meteor-m2-3-rx-4bb930734124f7f5a3a8",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-26",
+      "product": "MSU-MR 124 false color",
+      "width": 1492,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-26-meteor-m2-3-rx-b3106893dad742b922e0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-26",
+      "product": "3.9 µm shortwave IR",
+      "width": 990,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-26-meteor-m2-4-rx-4da73b57e46885e8e1a8",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-26",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 742
+    },
+    {
+      "id": "2026-11-26-meteor-m2-4-rx-5d78656349645b96d84f",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-26",
+      "product": "3.9 µm shortwave IR",
+      "width": 1126,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-25-meteor-m2-3-rx-01c24652931be3f9b733",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-25",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 934
+    },
+    {
+      "id": "2026-11-25-meteor-m2-4-rx-9625e447dfea7b45848d",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-25",
+      "product": "3.9 µm shortwave IR",
+      "width": 835,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-25-meteor-m2-4-rx-abc70c79c721519e1a73",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-25",
+      "product": "MSU-MR 124 false color",
+      "width": 1336,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-24-meteor-m2-4-rx-5d59a76d3363e918a6d5",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-24",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1309
+    },
+    {
+      "id": "2026-11-24-meteor-m2-4-rx-6554a57a83e28dee69fc",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-24",
+      "product": "MSU-MR 124 false color",
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-24-meteor-m2-4-rx-8d4b1d6b7015e5e608ae",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-24",
+      "product": "3.9 µm shortwave IR",
+      "width": 1032,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-23-meteor-m2-3-rx-082b970467a412a08921",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-23",
+      "product": "MSU-MR 124 false color",
+      "width": 1069,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-23-meteor-m2-3-rx-794b6d65a1d95cee38b0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-23",
+      "product": "3.9 µm shortwave IR",
+      "width": 930,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-23-meteor-m2-3-rx-de7e5b49cdd02ae782e0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-23",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 781
+    },
+    {
+      "id": "2026-11-23-meteor-m2-4-rx-86586107d50c50467d7e",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-23",
+      "product": "3.9 µm shortwave IR",
+      "width": 1241,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-23-meteor-m2-4-rx-99404bccff83109bf59d",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-23",
+      "product": "MSU-MR 124 false color",
+      "width": 1215,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-23-meteor-m2-4-rx-ba0517476e7860c3740a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-23",
+      "product": "3.9 µm shortwave IR",
+      "width": 715,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-22-meteor-m2-3-rx-5d06ea9088490fe9c446",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-22",
+      "product": "3.9 µm shortwave IR",
+      "width": 656,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-22-meteor-m2-3-rx-e6a9d71fd133f96e948d",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-22",
+      "product": "MSU-MR 124 false color",
+      "width": 1069,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-22-meteor-m2-4-rx-1355273ab077cc00baff",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-22",
+      "product": "3.9 µm shortwave IR",
+      "width": 1069,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-22-meteor-m2-4-rx-a6a8c62d94a1a7153e17",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-22",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1339
+    },
+    {
+      "id": "2026-11-22-meteor-m2-4-rx-ae655d3e3f8187f406a1",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-22",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 941
+    },
+    {
+      "id": "2026-11-21-meteor-m2-3-rx-035f4ade5358492d2c6e",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-21",
+      "product": "MSU-MR 124 false color",
+      "width": 1307,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-21-meteor-m2-3-rx-c556b2dcbcedf47675e2",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-21",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1332
+    },
+    {
+      "id": "2026-11-21-meteor-m2-4-rx-3d75159cfab5bcf5d176",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-21",
+      "product": "3.9 µm shortwave IR",
+      "width": 987,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-21-meteor-m2-4-rx-a3b81a1071850c2c9831",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-21",
+      "product": "MSU-MR 124 false color",
+      "width": 1081,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-20-meteor-m2-3-rx-46ee1f972102931fa555",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-20",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 964
+    },
+    {
+      "id": "2026-11-20-meteor-m2-3-rx-a6c4f45fdb4d5278d082",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-20",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 781
+    },
+    {
+      "id": "2026-11-20-meteor-m2-4-rx-b06db2db5cce8dc94056",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-20",
+      "product": "3.9 µm shortwave IR",
+      "width": 1065,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-20-meteor-m2-4-rx-c405d2a350af91e43027",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-20",
+      "product": "MSU-MR 124 false color",
+      "width": 1157,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-19-meteor-m2-4-rx-23c2beb32c631f83e1a7",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-19",
+      "product": "3.9 µm shortwave IR",
+      "width": 1210,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-19-meteor-m2-4-rx-4f6bc4933922aac5290c",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-19",
+      "product": "MSU-MR 124 false color",
+      "width": 1420,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-18-meteor-m2-3-rx-54c8ef07bad8ca45f135",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-18",
+      "product": "3.9 µm shortwave IR",
+      "width": 1278,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-18-meteor-m2-3-rx-b847b1203c5a54cc5ad4",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-18",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1224
+    },
+    {
+      "id": "2026-11-18-meteor-m2-4-rx-26603fd70b97dded5fe3",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-18",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1263
+    },
+    {
+      "id": "2026-11-18-meteor-m2-4-rx-587019a8616998e2c654",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-18",
+      "product": "3.9 µm shortwave IR",
+      "width": 1307,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-18-meteor-m2-4-rx-7b7c68f855f1d6950d4e",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-18",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1117
+    },
+    {
+      "id": "2026-11-17-meteor-m2-3-rx-970b46d8c0fc51199854",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-17",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1255
+    },
+    {
+      "id": "2026-11-17-meteor-m2-3-rx-b06586876497ab82053e",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-17",
+      "product": "MSU-MR 124 false color",
+      "width": 922,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-17-meteor-m2-4-rx-05332c0dc8a882c4d0f1",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-17",
+      "product": "3.9 µm shortwave IR",
+      "width": 1361,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-16-meteor-m2-3-rx-18dc5ed645c6d329e3d3",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-16",
+      "product": "3.9 µm shortwave IR",
+      "width": 1349,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-16-meteor-m2-3-rx-a8c04672d47d016bdfd0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-16",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 827
+    },
+    {
+      "id": "2026-11-16-meteor-m2-4-rx-27c64614174a197cd408",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-16",
+      "product": "MSU-MR 124 false color",
+      "width": 1215,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-16-meteor-m2-4-rx-952503c4ce8635d6535a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-16",
+      "product": "3.9 µm shortwave IR",
+      "width": 967,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-14-meteor-m2-3-rx-58d6beaee05db5314136",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-14",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1454
+    },
+    {
+      "id": "2026-11-14-meteor-m2-3-rx-8cd787f7af8fb48f7559",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-14",
+      "product": "MSU-MR 124 false color",
+      "width": 1441,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-14-meteor-m2-4-rx-70b5e0f92ce181cd48d4",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-14",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1332
+    },
+    {
+      "id": "2026-11-14-meteor-m2-4-rx-ed82922b157c25bf72d9",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-14",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1293
+    },
+    {
+      "id": "2026-11-13-meteor-m2-3-rx-4df62fb92c6299a0b00e",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-13",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 658
+    },
+    {
+      "id": "2026-11-13-meteor-m2-3-rx-b9cbc5e1c8c7d5d314aa",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-13",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1003
+    },
+    {
+      "id": "2026-11-13-meteor-m2-4-rx-bf31e61d4be27c1d392f",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-13",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1423
+    },
+    {
+      "id": "2026-11-13-meteor-m2-4-rx-f9be51a26e28dc4d9da9",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-13",
+      "product": "3.9 µm shortwave IR",
+      "width": 1050,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-12-meteor-m2-3-rx-ba742e5822e13465b0b8",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-12",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 689
+    },
+    {
+      "id": "2026-11-11-meteor-m2-4-rx-000e3dd924f0a6c12e9a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-11",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 1270
+    },
+    {
+      "id": "2026-11-11-meteor-m2-4-rx-7ba9d6c49364857ddffa",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-11",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 283
+    },
+    {
+      "id": "2026-11-10-meteor-m2-4-rx-c1e0f5d610e9d4202dc8",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-10",
+      "product": "3.9 µm shortwave IR",
+      "width": 987,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-10-meteor-m2-4-rx-cb66690336889ed9f37a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-10",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 1408
+    },
+    {
+      "id": "2026-11-09-meteor-m2-3-rx-c0831b7fde3cfb2e73b4",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-09",
+      "product": "3.9 µm shortwave IR",
+      "width": 1349,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-08-meteor-m2-4-rx-e36bb4ccefeba01bb4dd",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-08",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 888
+    },
+    {
+      "id": "2026-11-06-meteor-m2-4-rx-4ed7fffbd3279fc557f5",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-06",
+      "product": "3.9 µm shortwave IR",
+      "width": 1367,
+      "height": 1500
+    },
+    {
+      "id": "2026-11-04-meteor-m2-3-rx-791a45a96e0c9e6c02d0",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-11-04",
+      "product": "3.9 µm shortwave IR",
+      "width": 1500,
+      "height": 834
+    },
+    {
+      "id": "2026-11-04-meteor-m2-4-rx-a968ce695f705117e7dc",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-11-04",
+      "product": "MSU-MR 124 false color",
+      "width": 1500,
+      "height": 268
     }
   ]
 }

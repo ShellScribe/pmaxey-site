@@ -62,7 +62,7 @@ assert.ok(!descriptions.has(undefined) && descriptions.size === Object.keys(cano
 const manifest = JSON.parse(await readFile(join(root, 'daily-capture/passes.json'), 'utf8'));
 assert.deepEqual(Object.keys(manifest).sort(), ["passes", "schema"]);
 assert.equal(manifest.schema, 2);
-assert.ok(manifest.passes.length > 0);
+assert.ok(Array.isArray(manifest.passes) && manifest.passes.length <= 7);
 for (const pass of manifest.passes) {
   assert.deepEqual(Object.keys(pass).sort(), ['capture_date', 'coverage', 'image', 'pass_summary', 'satellite']);
   assert.match(pass.capture_date, /^\d{4}-\d{2}-\d{2}$/);
@@ -81,21 +81,28 @@ for (const pass of manifest.passes) {
   assert.match(pass.image.src, /^images\/[a-z0-9-]+\.png$/);
   assert.ok((await stat(join(root, 'daily-capture', pass.image.src))).isFile());
 }
-const recent = manifest.passes.slice(0, 4);
-for (const entry of ['daily-capture/index.html']) {
-  const html = await readFile(join(root, entry), 'utf8');
-  const nested = entry.startsWith('daily-capture/');
-  const prefix = nested ? '' : 'daily-capture/';
-  assert.doesNotMatch(html, /\b\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|MST)\b|\b(?:rise|set|peak)_utc\b|Calculated pass times and azimuths/i);
-  assert.deepEqual([...html.matchAll(/<time[^>]* datetime="([^"]+)"/g)].map(m => m[1]),
-    recent.map(pass => pass.capture_date), 'Only dates from the public archive may appear');
-  assert.deepEqual([...html.matchAll(/<img[^>]* src="([^"]+)"/g)].map(m => m[1]),
-    recent.map(pass => prefix + pass.image.src), 'Use only existing public captures');
-  assert.deepEqual([...html.matchAll(/<a[^>]* href="([^"]+)"/g)].map(m => m[1]),
-    recent.slice(1).map(pass => prefix + pass.image.src), 'Open the matching archived images');
-  assert.deepEqual([...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(m => m[1]),
-    [(nested ? '../' : '') + 'assets/skycatcher-gallery.js']);
-  assert.doesNotMatch(html, /https?:\/\/|data:image|pandastor\.com/i, 'No remote or private asset references');
+const daily = await readFile(join(root, 'daily-capture/index.html'), 'utf8');
+assert.doesNotMatch(daily, /\b\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|MST)\b|\b(?:rise|set|peak)_utc\b|Calculated pass times and azimuths/i);
+const dailyDates = [...daily.matchAll(/<time[^>]* datetime="([^"]+)"/g)].map(m => m[1]);
+if (manifest.passes.length) {
+  const recent = manifest.passes.slice(0, 4);
+  assert.deepEqual(dailyDates, recent.map(pass => pass.capture_date));
+  assert.deepEqual([...daily.matchAll(/<img[^>]* src="([^"]+)"/g)].map(m => m[1]),
+    recent.map(pass => pass.image.src), 'Use only existing public captures');
+  assert.deepEqual([...daily.matchAll(/<a[^>]* href="([^"]+)"/g)].map(m => m[1]),
+    recent.slice(1).map(pass => pass.image.src), 'Open the matching archived images');
+  assert.match(daily, /<script src="\.\.\/assets\/skycatcher-gallery\.js" defer><\/script>/);
+  assert.doesNotMatch(daily, /https?:\/\/|data:image|pandastor\.com/i);
+} else {
+  const curated = JSON.parse(await readFile(join(root, 'weather/lrpt.json'), 'utf8'));
+  const dates = [...new Set(curated.captures.map(capture => capture.capture_date))].sort().reverse().slice(0, 7);
+  assert.ok(dates.length);
+  assert.deepEqual(dailyDates, dates);
+  assert.doesNotMatch(daily, /<img[^>]* src="/);
+  const weather = await readFile(join(root, 'weather/index.html'), 'utf8');
+  for (const day of dates) {
+    assert.ok(daily.includes(`href="/weather/#day-${day}"`) && weather.includes(`id="day-${day}"`));
+  }
 }
 assert.ok((await stat(join(root, 'assets/skycatcher-gallery.js'))).isFile());
 execFileSync('python3', ['-B', fileURLToPath(new URL('./render-skycatcher.py', import.meta.url)),
