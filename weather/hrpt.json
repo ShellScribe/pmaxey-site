@@ -118,6 +118,14 @@
       "width": 538,
       "height": 1500,
       "product": "AVHRR 124 false color"
+    },
+    {
+      "id": "2026-12-22-meteor-m2-4-124-coastlines",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-22",
+      "width": 1500,
+      "height": 838,
+      "product": "AVHRR 124 false color · approximate coastlines"
     }
   ]
 }

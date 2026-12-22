@@ -213,7 +213,8 @@ def hrpt_rows(root):
                 width * height <= 8_000_000 and dimensions == (width, height),
                 'HRPT image size mismatch')
         product = c.get('product')
-        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected', 'AVHRR 3B45 IR false color'),
+        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected', 'AVHRR 3B45 IR false color',
+                            'AVHRR 124 false color · approximate coastlines'),
                 'Invalid HRPT product label')
         if product == 'AVHRR 124 false color · uncorrected':
             product = 'AVHRR 124 false color'
