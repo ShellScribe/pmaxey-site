@@ -99,10 +99,12 @@ h1, h2, h3, p { margin-top: 0; }
   }
 }
 .mosaic { padding-top: 16px; border-top: 1px solid var(--rule); }
+.mosaic + .mosaic { margin-top: 24px; }
 .mosaic h2 { font-size: 18px; color: var(--accent); margin: 0 0 5px; }
 .mosaic .archive-blurb { margin: 10px 0 18px; }
 .mosaic-view { margin: 16px 0 24px; }
-.mosaic-view .frame { display: block; aspect-ratio: auto; }
+.archive-page .mosaic-view .frame { display: block; aspect-ratio: auto; }
+.archive-page .mosaic-view .caption { padding: 8px 0 0; }
 .mosaic-view .frame img { height: auto; }
 footer { margin: 24px 0 12px; padding: 12px 0 20px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
 dialog { max-width: calc(100% - 24px); max-height: calc(100% - 24px); border: 1px solid var(--rule); background: #16181b; color: inherit; padding: 12px; }
@@ -195,15 +197,15 @@ dialog button { font: inherit; color: inherit; background: var(--date); border: 
   .home .latest .card .caption { padding: 0; }
   .home .latest .caption strong { font-size: 15px; }
 }
-/* Retain the top navigation on intermediate homepage and reception archive widths. */
+/* Use the same top navigation across the site on intermediate widths. */
 @media (min-width: 761px) and (max-width: 900px) {
-  body:is(.home, .weather, .sstv) { display: block; padding: 0 14px; max-width: 680px; }
-  :is(.home, .weather, .sstv) header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
-  :is(.home, .weather, .sstv) header strong { padding-bottom: 8px; }
-  :is(.home, .weather, .sstv) nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
-  :is(.home, .weather, .sstv) nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
-  :is(.home, .weather, .sstv) nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
-  :is(.home, .weather, .sstv) nav a[aria-label] .nav-full { display: none; }
-  :is(.home, .weather, .sstv) .nav-short { display: inline; }
+  body.site { display: block; padding: 0 14px; max-width: 680px; }
+  .site header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
+  .site header strong { padding-bottom: 8px; }
+  .site nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
+  .site nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
+  .site nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
+  .site nav a[aria-label] .nav-full { display: none; }
+  .site .nav-short { display: inline; }
 }
 
