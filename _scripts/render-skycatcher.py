@@ -209,9 +209,9 @@ def hrpt_rows(root):
                 width * height <= 8_000_000 and dimensions == (width, height),
                 'HRPT image size mismatch')
         product = c.get('product')
-        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected'),
+        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected', 'AVHRR 3B45 IR false color'),
                 'Invalid HRPT product label')
-        if product:
+        if product == 'AVHRR 124 false color · uncorrected':
             product = 'AVHRR 124 false color'
         out[identifier] = dict(id=identifier, title=title, date=day, mode='L-band · HRPT' + (' · ' + product if product else ''),
                                group='HRPT', src='/' + src, width=width, height=height, product=product)
