@@ -442,8 +442,19 @@ def collage_content(root, singles):
                 (2 <= len(row['sources']) <= 12 or (kinds == ['full'] and not row['sources'])) and
                 all(isinstance(i,str) and i in singles for i in row['sources']) and
                 len(set(row['sources'])) == len(row['sources']), 'Invalid collage sources')
-        links = ' · '.join(f'<a href="{escape(singles[i]["src"],quote=True)}">{escape(singles[i]["title"])}</a>'
-                           for i in row['sources'])
+        sources = [singles[i] for i in row['sources']]
+        def source_label(source):
+            title = source['title']
+            peers = [s for s in sources if s['title'] == title]
+            if len(peers) == 1:
+                return title
+            day = source['date'].strftime('%b %d').replace(' 0', ' ')
+            same_day = [s for s in peers if s['date'] == source['date']]
+            if len(same_day) > 1:
+                return f"{title} ({day}, {capture_mode(source).split(' · ')[-1]})"
+            return f"{title} ({day})"
+        links = ' · '.join(f'<a href="{escape(source["src"],quote=True)}">{escape(source_label(source))}</a>'
+                           for source in sources)
         source_links = '<p class="meta">Individual passes: ' + links + '</p>' if links else ''
         sections.append((day, f'<article class="mosaic" id="{ident}"><h2>{escape(row["title"])}</h2>'
                          f'<p class="meta"><time datetime="{day.isoformat()}">{day.strftime("%b %d, %Y")}</time>'
