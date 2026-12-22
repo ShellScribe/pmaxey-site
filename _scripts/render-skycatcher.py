@@ -353,14 +353,18 @@ def collage_content(root, singles):
     ids = set()
     singles = {row['id']: row for row in singles}
     for row in data['collages']:
-        require(set(row) == {'id', 'date', 'title', 'detail', 'views', 'sources'}, 'Invalid collage entry')
+        require(set(row) in ({'id', 'date', 'title', 'detail', 'views', 'sources'},
+                             {'id', 'date', 'title', 'detail', 'views', 'sources', 'recipe'}), 'Invalid collage entry')
         ident = row['id']
         require(isinstance(ident, str) and SAFE_ID.fullmatch(ident) and ident not in ids, 'Invalid collage ID')
         ids.add(ident)
         day = capture_date(row['date'])
         require(all(isinstance(row[k], str) and 0 < len(row[k]) < 250 for k in ('title', 'detail')),
                 'Invalid collage description')
-        require([view.get('kind') for view in row['views']] == ['full', 'us'], 'Invalid collage views')
+        recipe = row.get('recipe', 'AVHRR 124 false color')
+        require(recipe in ('AVHRR 124 false color', 'AVHRR 3B45 IR false color'), 'Invalid collage recipe')
+        kinds = [view.get('kind') for view in row['views']]
+        require(kinds in (['full', 'us'], ['full']), 'Invalid collage views')
         images = []
         for v in row['views']:
             require(set(v) == {'kind', 'label', 'alt', 'width', 'height'}, 'Invalid collage view')
@@ -375,18 +379,19 @@ def collage_content(root, singles):
             images.append(f'<figure class="mosaic-view"><a class="frame" href="/{base}.webp" aria-label="View {alt}">'
                           f'<img src="/{base}-preview.jpg" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy"></a>'
                           f'<figcaption class="caption">{label} · <a href="/{base}.webp">Full resolution</a></figcaption></figure>')
-        require(isinstance(row['sources'], list) and len(row['sources'])==2 and
+        require(isinstance(row['sources'], list) and
+                (len(row['sources']) == 2 or (kinds == ['full'] and not row['sources'])) and
                 all(isinstance(i,str) and i in singles for i in row['sources']), 'Invalid collage sources')
         links = ' · '.join(f'<a href="{escape(singles[i]["src"],quote=True)}">{escape(singles[i]["title"])}</a>'
                            for i in row['sources'])
-        source_links = '<p class="meta">Individual passes: ' + links + '</p>'
+        source_links = '<p class="meta">Individual passes: ' + links + '</p>' if links else ''
         sections.append((day, f'<article class="mosaic" id="{ident}"><h2>{escape(row["title"])}</h2>'
                          f'<p class="meta"><time datetime="{day.isoformat()}">{day.strftime("%b %d, %Y")}</time>'
-                         f' · AVHRR 124 false color</p><p class="archive-blurb">{escape(row["detail"])}</p>'
+                         f' · {escape(recipe)}</p><p class="archive-blurb">{escape(row["detail"])}</p>'
                          + ''.join(images) + source_links + '</article>'))
     return ('<section class="archive-page">'
-            '<h1>Collages</h1><p class="archive-blurb">Overlapping satellite passes, combined into a single map. '
-            'Dark areas are outside the received swaths.</p>'
+            '<h1>Collages</h1><p class="archive-blurb">Satellite captures and pass segments combined into maps. '
+            'Dark areas indicate missing coverage.</p>'
             + ''.join(html for _,html in sorted(sections, reverse=True)) + '</section>')
 
 
