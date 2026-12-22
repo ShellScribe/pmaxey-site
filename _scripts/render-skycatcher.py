@@ -56,8 +56,8 @@ def strict_json(path):
     return json.loads(path.read_text(), object_pairs_hook=pairs)
 
 
-def png_size(path, max_side=4096):
-    require(path.stat().st_size <= 1_000_000, 'PNG too large')
+def png_size(path, max_side=4096, max_bytes=1_000_000):
+    require(path.stat().st_size <= max_bytes, 'PNG too large')
     data = path.read_bytes()
     require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG')
     i, w, h, saw_data = 8, None, None, False
@@ -220,6 +220,42 @@ def hrpt_rows(root):
         require(not images.is_symlink() and images.is_dir() and
                 {p.name for p in images.iterdir()} == {i + '.jpg' for i in out},
                 'Unlisted HRPT image')
+    return list(out.values())
+
+
+def curated_lrpt_rows(root):
+    """Optional, explicitly approved crops; never replace the daily pass feed."""
+    manifest_path = root / 'weather/lrpt.json'
+    directory = root / 'weather/lrpt'
+    if not manifest_path.exists() and not manifest_path.is_symlink():
+        require(not directory.exists() and not directory.is_symlink(), 'Unlisted curated LRPT images')
+        return []
+    manifest = strict_json(plain(root, 'weather/lrpt.json'))
+    require(type(manifest) is dict and set(manifest) == {'schema', 'captures'} and
+            type(manifest['schema']) is int and manifest['schema'] == 1 and
+            type(manifest['captures']) is list and len(manifest['captures']) <= 100,
+            'Invalid curated LRPT manifest')
+    out = {}
+    for c in manifest['captures']:
+        require(type(c) is dict and set(c) == {'id','satellite','capture_date','product','width','height'},
+                'Unexpected curated LRPT fields')
+        title, identifier = c['satellite'], c['id']
+        require(title in ('Meteor M2-3','Meteor M2-4'), 'Invalid LRPT satellite')
+        day = capture_date(c['capture_date'])
+        expected = f"{day}-meteor-{title[7:].lower()}-124-cropped"
+        require(identifier == expected and identifier not in out, 'Invalid curated LRPT ID')
+        product = c['product']
+        require(product == 'MSU-MR 124 false color · cropped', 'Invalid curated LRPT product')
+        src = 'weather/lrpt/' + identifier + '.png'
+        width,height = png_size(plain(root, src), max_bytes=8_000_000)
+        require(type(c['width']) is int and type(c['height']) is int and
+                (width,height) == (c['width'],c['height']), 'Curated LRPT dimensions mismatch')
+        out[identifier] = dict(id=identifier, title=title, date=day,
+                               mode='137 MHz LRPT · ' + product, group='Weather',
+                               src='/' + src, width=width, height=height)
+    require(not directory.is_symlink() and directory.is_dir() and
+            {p.name for p in directory.iterdir()} == {i + '.png' for i in out},
+            'Unlisted curated LRPT image')
     return list(out.values())
 
 
@@ -408,7 +444,7 @@ def render(root, *, fixture=False):
         digest = sha256(plain(root, rel).read_bytes()).hexdigest()[:12]
         assets[asset] = f'/{rel}?v={digest}'
     singles = hrpt_rows(root)
-    weather = weather_rows(root) + singles
+    weather = weather_rows(root) + curated_lrpt_rows(root) + singles
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent += cards(sorted_captures(sstv + weather)[:4], home=True) + '</section>'

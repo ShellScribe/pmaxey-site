@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "id": "2026-12-21-meteor-m2-4-124-cropped",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-21",
+      "product": "MSU-MR 124 false color · cropped",
+      "width": 2800,
+      "height": 1028
+    }
+  ]
+}
