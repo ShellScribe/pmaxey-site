@@ -417,7 +417,9 @@ def collage_content(root, singles):
         require(all(isinstance(row[k], str) and 0 < len(row[k]) < 250 for k in ('title', 'detail')),
                 'Invalid collage description')
         recipe = row.get('recipe', 'AVHRR 124 false color')
-        require(recipe in ('AVHRR 124 false color', 'AVHRR 3B45 IR false color'), 'Invalid collage recipe')
+        require(recipe in ('AVHRR 124 false color', 'AVHRR 3B45 IR false color',
+                           'MSU-MR 124 false color + 3.9 µm shortwave IR',
+                           'AVHRR 3a21 false color + 3.9 µm shortwave IR'), 'Invalid collage recipe')
         kinds = [view.get('kind') for view in row['views']]
         require(kinds in (['full', 'us'], ['full']), 'Invalid collage views')
         images = []
@@ -435,8 +437,9 @@ def collage_content(root, singles):
                           f'<img src="/{base}-preview.jpg" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy"></a>'
                           f'<figcaption class="caption">{label} · <a href="/{base}.webp">Full resolution</a></figcaption></figure>')
         require(isinstance(row['sources'], list) and
-                (len(row['sources']) == 2 or (kinds == ['full'] and not row['sources'])) and
-                all(isinstance(i,str) and i in singles for i in row['sources']), 'Invalid collage sources')
+                (2 <= len(row['sources']) <= 12 or (kinds == ['full'] and not row['sources'])) and
+                all(isinstance(i,str) and i in singles for i in row['sources']) and
+                len(set(row['sources'])) == len(row['sources']), 'Invalid collage sources')
         links = ' · '.join(f'<a href="{escape(singles[i]["src"],quote=True)}">{escape(singles[i]["title"])}</a>'
                            for i in row['sources'])
         source_links = '<p class="meta">Individual passes: ' + links + '</p>' if links else ''
@@ -476,7 +479,7 @@ def render(root, *, fixture=False):
         return (f'<section class="archive-page">'
                 f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
-    collages = collage_content(root, singles)
+    collages = collage_content(root, singles + curated)
     pages = {
         'index.html': page('home', recent, fixture, collages is not None, assets=assets),
         'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
