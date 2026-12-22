@@ -85,6 +85,28 @@
       ]
     },
     {
+      "id": "2026-11-29-lrpt-four-pass-mosaic",
+      "date": "2026-11-29",
+      "title": "Western North America, November 25–29",
+      "detail": "Four Meteor M2-3 and M2-4 passes in 124 false color, with 65% opacity where swaths overlap. The different capture dates show separate weather observations.",
+      "recipe": "MSU-MR 124 false color",
+      "views": [
+        {
+          "kind": "full",
+          "label": "Four-pass projected mosaic",
+          "alt": "Four false-color swaths over western North America and the Pacific. Overlapping swaths are translucent, with coastline outlines and separate dates; dark areas mark missing coverage.",
+          "width": 1380,
+          "height": 1215
+        }
+      ],
+      "sources": [
+        "2026-11-25-meteor-m2-3-rx-01c24652931be3f9b733",
+        "2026-11-25-meteor-m2-4-rx-abc70c79c721519e1a73",
+        "2026-11-28-meteor-m2-4-rx-0474fa2302fef390b5df",
+        "2026-11-29-meteor-m2-3-rx-822ad2a078caab96b783"
+      ]
+    },
+    {
       "id": "2026-11-25-lrpt-three-passes",
       "date": "2026-11-25",
       "title": "Three Meteor passes in one day",

@@ -418,6 +418,7 @@ def collage_content(root, singles):
                 'Invalid collage description')
         recipe = row.get('recipe', 'AVHRR 124 false color')
         require(recipe in ('AVHRR 124 false color', 'AVHRR 3B45 IR false color',
+                           'MSU-MR 124 false color',
                            'MSU-MR 124 false color + 3.9 µm shortwave IR',
                            'AVHRR 3a21 false color + 3.9 µm shortwave IR'), 'Invalid collage recipe')
         kinds = [view.get('kind') for view in row['views']]
