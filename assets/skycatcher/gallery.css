@@ -76,6 +76,28 @@ h1, h2, h3, p { margin-top: 0; }
 .archive-page .caption { padding: 0; }
 .archive-page .caption strong { font-size: 17px; }
 .archive-page .full-resolution { margin-top: 6px; }
+/* Both reception archives share one date-group layout. At generous content
+   widths, use two compact horizontal entries per row; single days stay full width. */
+:is(.weather, .sstv) .archive-page { container-type: inline-size; }
+/* Keep list thumbnail width continuous when navigation changes at 761/901px. */
+:is(.weather, .sstv) .archive-page .capture-day .card {
+  grid-template-columns: minmax(88px, min(34%, 244px)) minmax(0, 1fr);
+}
+@container (min-width: 820px) {
+  :is(.weather, .sstv) .archive-page .capture-day .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+  :is(.weather, .sstv) .archive-page .capture-day .card {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  }
+  :is(.weather, .sstv) .archive-page .capture-day .card:nth-child(-n+2) { padding-top: 0; }
+  :is(.weather, .sstv) .archive-page .capture-day .card:only-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(88px, min(34%, 244px)) minmax(0, 1fr);
+  }
+}
 .mosaic { padding-top: 16px; border-top: 1px solid var(--rule); }
 .mosaic h2 { font-size: 18px; color: var(--accent); margin: 0 0 5px; }
 .mosaic .archive-blurb { margin: 10px 0 18px; }
@@ -173,15 +195,15 @@ dialog button { font: inherit; color: inherit; background: var(--date); border: 
   .home .latest .card .caption { padding: 0; }
   .home .latest .caption strong { font-size: 15px; }
 }
-/* Retain the top navigation on intermediate homepage widths. */
+/* Retain the top navigation on intermediate homepage and reception archive widths. */
 @media (min-width: 761px) and (max-width: 900px) {
-  body.home { display: block; padding: 0 14px; max-width: 680px; }
-  .home header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
-  .home header strong { padding-bottom: 8px; }
-  .home nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
-  .home nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
-  .home nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
-  .home nav a[aria-label] .nav-full { display: none; }
-  .home .nav-short { display: inline; }
+  body:is(.home, .weather, .sstv) { display: block; padding: 0 14px; max-width: 680px; }
+  :is(.home, .weather, .sstv) header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
+  :is(.home, .weather, .sstv) header strong { padding-bottom: 8px; }
+  :is(.home, .weather, .sstv) nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
+  :is(.home, .weather, .sstv) nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
+  :is(.home, .weather, .sstv) nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
+  :is(.home, .weather, .sstv) nav a[aria-label] .nav-full { display: none; }
+  :is(.home, .weather, .sstv) .nav-short { display: inline; }
 }
 
