@@ -1386,6 +1386,15 @@
       "base_sha256": "c4235cac7b344cd2906a90f7b683e82d91bab36026369f54fc5aebddf83b9e75",
       "layer_sha256": "71c76c5ca13d5e7e492a55131594e11287aae8b67ca4c3973e397b64df79f5b8",
       "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-23-meteor-m2-4-rx-782b470194004c677891.png",
+      "layer": "assets/skycatcher/coastlines/3fb9f268e20eab093472b3dbb90674b9.png",
+      "width": 861,
+      "height": 1300,
+      "base_sha256": "782b470194004c677891c9ed6049d24943d887ea10d9a2a95762aaed93edb41d",
+      "layer_sha256": "cac03a377b45dd5ab63107099ee99216af6df239a5e9240821e75c88476841db",
+      "quality": "approximate-stale"
     }
   ],
   "unavailable": [
