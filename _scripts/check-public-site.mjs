@@ -33,6 +33,7 @@ const canonicalPages = {
   'weather/index.html': 'https://pmaxey.com/weather/',
   'sstv/index.html': 'https://pmaxey.com/sstv/',
   'collages/index.html': 'https://pmaxey.com/collages/',
+  'aos/index.html': 'https://pmaxey.com/aos/',
 };
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
@@ -49,6 +50,7 @@ for (const [entry, url] of Object.entries(canonicalPages)) {
     : '/assets/skycatcher/baja.jpg';
   assert.ok(html.includes('<meta property="og:image" content="https://pmaxey.com' + social + '">'));
   assert.match(html, /href="\/collages\/"(?: aria-current="page")?>Collages<\/a>/);
+  assert.match(html, /href="\/aos\/"(?: aria-current="page")?>AOS<\/a>/);
   assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
   titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1]);
   descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)?.[1]);

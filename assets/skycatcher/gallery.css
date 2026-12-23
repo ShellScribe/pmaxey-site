@@ -117,7 +117,7 @@ dialog button { font: inherit; color: inherit; background: var(--date); border: 
   body { display: block; padding: 0 14px; max-width: 680px; }
   header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
   header strong { padding-bottom: 8px; }
-  nav { display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
+  nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; padding: 4px 0 0; text-align: center; }
   nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
   nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
   nav a[aria-label] .nav-full { display: none; }
@@ -202,7 +202,7 @@ dialog button { font: inherit; color: inherit; background: var(--date); border: 
   body.site { display: block; padding: 0 14px; max-width: 680px; }
   .site header { min-height: auto; background: none; border-right: none; padding: 12px 0 14px; }
   .site header strong { padding-bottom: 8px; }
-  .site nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 4px 0 0; text-align: center; }
+  .site nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 4px 0 0; text-align: center; }
   .site nav a { padding: 11px 4px; min-height: 44px; font-size: 13px; }
   .site nav [aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
   .site nav a[aria-label] .nav-full { display: none; }
@@ -231,3 +231,59 @@ dialog .viewer-coastline { position: absolute; inset: 0; width: 100%; height: 10
 dialog .coastline-toggle { margin: 0; font: inherit; }
 .viewer-actions { justify-content: flex-end; }
 .frame > .coastline-layer.layer-awaiting { visibility: hidden; }
+
+/* AOS: three operational reception paths. */
+.aos main {padding-top:6px;container-type:inline-size}
+.aos main h1 {font-size:clamp(24px,3vw,32px);color:var(--accent);line-height:1.2;margin:0 0 8px}
+.aos .archive-blurb {margin-bottom:18px}
+.station {--signal:#1ef5ff;--ink:#e6f0f4;--quiet:#b2cbd2; background:#10191d;border:1px solid #45606b;color:var(--ink);padding:0 15px 15px}
+.station-title {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #45606b;background:#1e3038;margin:0 -15px 12px;padding:8px 12px;color:#e6f0f4;font-size:18px}
+.station-title span {color:var(--quiet);font:12px/1.5 var(--mono);white-space:nowrap}
+.column-labels,.channel {display:grid;grid-template-columns: minmax(0,.92fr) minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.13fr);gap:28px}
+.column-labels {padding:6px 2px 10px;text-align:left;color:#b2cbd2;font:12px/1.3 var(--mono);letter-spacing:.025em}
+.channel {position:relative;align-items:center;padding:16px 2px;border-top:1px solid #395059}
+.channel > div {min-width:0;position:relative}
+.channel > div:not(:last-child)::after {content:"";position:absolute;top:50%;left:calc(100% + 4px);width:20px;height:8px;background:var(--signal);clip-path:polygon(0 43%,75% 43%,75% 0%,100% 50%,75% 100%,75% 57%,0 57%);pointer-events:none}
+.source {padding:3px 0}
+.source svg {width:62px;height:34px;display:block;margin:0 0 9px;color:#73bcca}
+.station h3 {font-size:14px;line-height:1.35;margin:0 0 6px;color:#f2f7f8}
+.station p {font-size:12px;line-height:1.5;margin:0;color:var(--quiet)}
+.freq {font:bold 15px/1.4 var(--mono);color:var(--signal);display:block;margin-bottom:3px}
+.station figure {margin:0}
+.station .photo {width:100%;height:104px;display:block;object-fit:contain;background:#0a1014;border:1px solid #49616b}
+.antenna .photo {object-fit:contain;background:#10191d;height:112px}
+.antenna figcaption,.product figcaption {margin-top:7px}
+.receiver {border:1px solid #49616b;background:#15262e;padding:10px}
+.receiver strong {overflow-wrap:anywhere;display:block;color:var(--ink);font-size:13px}
+.receiver p + strong {border-top:1px solid #395059;margin-top:8px;padding-top:8px}
+.product a {display:block;text-decoration:none;color:#b9ceff}
+.product a:hover .photo {border-color:var(--signal)}
+.product a strong {font-size:13px;display:block;text-decoration:underline}
+.product .photo {height:120px}
+.station-bottom {border-top:1px solid #395059;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#b2cbd2;font-size:12px}
+.station-bottom a {color:#b9ceff;min-height:36px;display:inline-flex;align-items:center}
+
+@container(max-width:720px) {
+ .station {padding:0 12px 12px}
+ .station-title{margin:0 -12px 10px}
+ .column-labels {display:none}
+ .channel {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;padding:16px 0 18px}
+ .channel > div:not(:last-child)::after {display:none}
+ .source {grid-column:1/-1;display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:0 10px;border-bottom:1px dashed #49616b;padding-bottom:11px}
+ .source svg {grid-row:1/3;margin:0}
+ .source h3 {margin:0}
+ .source p {grid-column:2}
+ .antenna {grid-column:1;align-self:start}
+ .receiver {grid-column:2;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:10px}
+ .channel > div.antenna:not(:last-child)::after {display:block;width:14px;left:calc(100% + 3px);top:52px}
+ .channel > div.source:not(:last-child)::after {display:block;clip-path:polygon(43% 0,57% 0,57% 70%,100% 70%,50% 100%,0 70%,43% 70%);width:8px;height:12px;left:calc(25% - 4px);top:auto;bottom:-13px}
+
+ .channel > div.receiver:not(:last-child)::after {display:block;clip-path:polygon(43% 0,57% 0,57% 70%,100% 70%,50% 100%,0 70%,43% 70%);width:8px;height:12px;left:calc(50% - 4px);top:auto;bottom:-14px}
+ .product {grid-column:1/-1}
+ .product a figure {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:20px}
+ .product .photo {height:120px;grid-column:2;grid-row:1}
+ .antenna .photo {height:115px}
+ .product figcaption {margin:0;grid-column:1;grid-row:1}
+ .station-bottom {align-items:start;flex-direction:column;gap:3px}
+}
+@media(max-width:360px){.station{padding:0 8px 8px}.station-title{margin:0 -8px 10px;padding:8px}.station-title{font-size:16px}.station-title span{font-size:11px}.channel{gap:12px 16px}.station h3{font-size:13px}.freq{font-size:14px}}

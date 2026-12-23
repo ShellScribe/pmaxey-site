@@ -21,6 +21,8 @@ SITE_URL = 'https://pmaxey.com'
 SOCIAL_IMAGE = '/assets/skycatcher/baja.jpg'
 COLLAGE_SOCIAL_IMAGE = '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
 PAGE_METADATA = {
+    'aos': ('/aos/', 'Acquisition of Signal | Skycatcher',
+            'How Skycatcher receives satellite imagery through its home-built antennas, radios, and decoders.'),
     'collages': ('/collages/', 'Satellite Image Collages | Skycatcher',
                  'Explore false-color satellite mosaics made by blending overlapping weather satellite passes.'),
     'home': ('/', 'Skycatcher | Amateur Radio Satellite Images',
@@ -560,6 +562,7 @@ def page(name, content, fixture, has_collages=False, *, assets):
              ('sstv', '/sstv/', 'SSTV archive', 'SSTV')]
     if has_collages:
         links.append(('collages', '/collages/', 'Collages', None))
+    links.append(('aos', '/aos/', 'AOS', None))
     nav_links = []
     for slug, href, label, short in links:
         accessible = f'aria-label="{label}" ' if short else ''
@@ -662,6 +665,32 @@ def collage_content(root, singles, coastlines, used, notes, notes_used):
             + ''.join(html for _,html in sorted(sections, reverse=True)) + '</section>')
 
 
+def aos_content(root):
+    """The fixed receive-only station schematic and verified public examples."""
+    for asset in ['assets/skycatcher/aos/skycatcher-137.jpg', 'assets/skycatcher/aos/lrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-l-band-in-use.jpg', 'assets/skycatcher/aos/hrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-mini.jpg', 'assets/skycatcher/aos/sstv-example.jpg']:
+        require(0 < plain(root, asset).stat().st_size < 300_000, "Invalid AOS thumbnail")
+    for capture in ['weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png', 'weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg', 'sstv/images/anniversary.png']:
+        plain(root, capture)
+    return """<h1>AOS</h1><p class="archive-blurb">Acquisition of signal. How Skycatcher receives images from orbit.</p>
+<section class="station" aria-label="Skycatcher signal paths"><h2 class="station-title">Skycatcher ground station <span>RECEIVE ONLY</span></h2>
+<div class="column-labels" aria-hidden="true"><span>SPACECRAFT</span><span>ANTENNA</span><span>RECEPTION / DECODE</span><span>RECEIVED IMAGE</span></div><article class="channel" aria-label="LRPT weather downlink">
+<div class="source"><svg viewBox="0 0 80 44" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4" transform="rotate(-12 40 22)"><path d="M33 10h14v24H33zM3 14h27v16H3zM50 14h27v16H50zM30 22h3M47 22h3M40 10V4M40 34v7M12 14v16M21 14v16M3 22h27M59 14v16M68 14v16M50 22h27"/></g></svg><h3>Meteor-M2-3 / M2-4</h3><p>LRPT weather downlink</p></div>
+<div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-137.jpg" alt="Skycatcher-137, actual station antenna"><figcaption><span class="freq">137 MHz</span><h3>Skycatcher-137</h3><p>QFH · 137.1–137.9 MHz</p></figcaption></figure></div>
+<div class="receiver"><strong>Nooelec SAWbird+ NOAA</strong><p>137 MHz LNA / filter</p><strong>Generic RTL2832U OEM</strong><p>RTL-SDR receiver</p><strong>SatDump</strong><p>LRPT decoding</p></div>
+<div class="product"><a href="/weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png"><figure><img class="photo" src="/assets/skycatcher/aos/lrpt-example.jpg" alt="Actual received image: Meteor-M2-4"><figcaption><strong>Meteor-M2-4</strong><p>LRPT · 21 Dec 2026</p></figcaption></figure></a></div>
+</article><article class="channel" aria-label="HRPT weather downlink">
+<div class="source"><svg viewBox="0 0 80 44" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4" transform="rotate(-12 40 22)"><path d="M33 10h14v24H33zM3 14h27v16H3zM50 14h27v16H50zM30 22h3M47 22h3M40 10V4M40 34v7M12 14v16M21 14v16M3 22h27M59 14v16M68 14v16M50 22h27"/></g></svg><h3>Meteor-M2-3 / M2-4</h3><p>HRPT weather downlink</p></div>
+<div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-l-band-in-use.jpg" alt="L-band helix, actual station antenna"><figcaption><span class="freq">1.7 GHz</span><h3>L-band helix</h3><p>Helical antenna · 1700 MHz</p></figcaption></figure></div>
+<div class="receiver"><strong>Nooelec SAWbird+ GOES</strong><p>L-band LNA / filter</p><strong>Nooelec NESDR SMArt XTR v5</strong><p>SDR receiver</p><strong>SatDump</strong><p>HRPT decoding</p></div>
+<div class="product"><a href="/weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg"><figure><img class="photo" src="/assets/skycatcher/aos/hrpt-example.jpg" alt="Actual received image: Meteor-M2-4"><figcaption><strong>Meteor-M2-4</strong><p>HRPT · 20 Dec 2026</p></figcaption></figure></a></div>
+</article><article class="channel" aria-label="SSTV image transmissions">
+<div class="source"><svg viewBox="0 0 80 44" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4" transform="rotate(-12 40 22)"><path d="M33 10h14v24H33zM3 14h27v16H3zM50 14h27v16H50zM30 22h3M47 22h3M40 10V4M40 34v7M12 14v16M21 14v16M3 22h27M59 14v16M68 14v16M50 22h27"/></g></svg><h3>Amateur satellites</h3><p>SSTV image transmissions</p></div>
+<div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-mini.jpg" alt="Skycatcher-mini, actual station antenna"><figcaption><span class="freq">437 MHz</span><h3>Skycatcher-mini</h3><p>QFH · 436–438 MHz</p></figcaption></figure></div>
+<div class="receiver"><strong>Yaesu FTM-310DRASP</strong><p>Recorded radio audio</p><strong>SSTV decoder</strong><p>Image decoding</p></div>
+<div class="product"><a href="/sstv/images/anniversary.png"><figure><img class="photo" src="/assets/skycatcher/aos/sstv-example.jpg" alt="Actual received image: SO-50 anniversary card"><figcaption><strong>SO-50 anniversary card</strong><p>SSTV · 16 Dec 2026</p></figcaption></figure></a></div>
+</article><div class="station-bottom"><span>Decoded captures are cataloged in the Skycatcher archive.</span><span><a href="/weather/">Weather</a> · <a href="/sstv/">SSTV</a> · <a href="/collages/">Collages</a></span></div></section>"""
+
+
 def render(root, *, fixture=False):
     check_baja(plain(root, 'assets/skycatcher/baja.jpg'))
     for n in (16,32):
@@ -708,6 +737,7 @@ def render(root, *, fixture=False):
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
     pages = {
         'index.html': page('home', recent, fixture, collages is not None, assets=assets),
+        'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets),
         'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
         'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None, assets=assets),
     }
