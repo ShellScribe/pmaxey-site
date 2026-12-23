@@ -358,7 +358,7 @@ def coastline_data(row, note=None):
 def coastline_label(row, note=None):
     if not row:
         return f'<span class="coastline-note">{COASTLINE_NOTES[note]}</span>' if note else ''
-    label = {'approximate':'Approximate coastlines','approximate-stale':'Approximate coastlines · older orbit data','direct':'Coastlines'}[row['quality']]
+    label = {'approximate':'Approximate coastlines','approximate-stale':'Approximate coastlines','direct':'Coastlines'}[row['quality']]
     return f'<span class="coastline-note">{label}</span>'
 
 

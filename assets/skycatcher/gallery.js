@@ -97,7 +97,7 @@ if (typeof viewer?.showModal === 'function') {
       overlay.removeAttribute('src');
       base.alt = link.getAttribute('aria-label').replace(/^View /, '');
       const noteLabels = {'unavailable':'Coastline layer unavailable','no-coastline':'No coastline found in mapped swath','fixed-original':'Original image includes fixed outlines'};
-      const label = link.dataset.coastQuality === 'approximate-stale' ? 'Approximate coastlines · older orbit data' : link.dataset.coastQuality === 'approximate' ? 'Approximate coastlines' : noteLabels[link.dataset.coastNote];
+      const label = ['approximate', 'approximate-stale'].includes(link.dataset.coastQuality) ? 'Approximate coastlines' : noteLabels[link.dataset.coastNote];
       caption.textContent = base.alt + (label ? ' · ' + label : '');
       base.src = link.href;
       if (link.dataset.fullCoast) overlay.src = link.dataset.fullCoast;
