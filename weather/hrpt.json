@@ -158,6 +158,14 @@
       "width": 676,
       "height": 2100,
       "product": "AVHRR 124 false color"
+    },
+    {
+      "id": "2026-12-23-meteor-m2-4-late-124",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-23",
+      "width": 885,
+      "height": 1700,
+      "product": "AVHRR 124 false color"
     }
   ]
 }
