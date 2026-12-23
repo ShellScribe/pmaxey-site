@@ -2,12 +2,20 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-23-meteor-m2-3-rx-322d7543b4a89596318d",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-23",
+      "product": "MSU-MR 124 false color",
+      "width": 1300,
+      "height": 1227
+    },
+    {
       "id": "2026-12-23-meteor-m2-4-rx-782b470194004c677891",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-23",
       "width": 861,
       "height": 1300,
-      "product": "3.9 µm shortwave IR"
+      "product": "3.9 \u00b5m shortwave IR"
     },
     {
       "id": "2026-12-22-meteor-m2-3-rx-67c21deb72e3f601ad63",
@@ -15,7 +23,7 @@
       "capture_date": "2026-12-22",
       "width": 917,
       "height": 1100,
-      "product": "3.9 µm shortwave IR"
+      "product": "3.9 \u00b5m shortwave IR"
     },
     {
       "id": "2026-12-22-meteor-m2-3-rx-5a747fa80253b4353f09",
@@ -29,7 +37,7 @@
       "id": "2026-12-22-meteor-m2-4-rx-e1fc287cf7a6933880dc",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-22",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1081,
       "height": 1500
     },
@@ -45,7 +53,7 @@
       "id": "2026-12-21-meteor-m2-4-124-cropped",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-21",
-      "product": "MSU-MR 124 false color · cropped",
+      "product": "MSU-MR 124 false color \u00b7 cropped",
       "width": 2800,
       "height": 1028
     },
@@ -61,7 +69,7 @@
       "id": "2026-12-18-meteor-m2-3-rx-1fd150da6c7a3b44463f",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-18",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1225,
       "height": 1500
     },
@@ -69,7 +77,7 @@
       "id": "2026-12-17-meteor-m2-4-rx-bbdcf6d9af3fab2f87e8",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-17",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1309
     },
@@ -77,7 +85,7 @@
       "id": "2026-12-15-meteor-m2-3-rx-07d4e68c606962467058",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-15",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1312,
       "height": 1500
     },
@@ -85,7 +93,7 @@
       "id": "2026-12-15-meteor-m2-4-rx-3971a7a256e21815c934",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-15",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1289,
       "height": 1500
     },
@@ -101,7 +109,7 @@
       "id": "2026-12-14-meteor-m2-3-rx-b9bf60ec577a99959060",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-14",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1109,
       "height": 1500
     },
@@ -117,7 +125,7 @@
       "id": "2026-12-14-meteor-m2-4-rx-a8e5ea27d0782c542aa3",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-14",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1157,
       "height": 1500
     },
@@ -125,7 +133,7 @@
       "id": "2026-12-13-meteor-m2-3-rx-830d85799526f835ce54",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-13",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1014,
       "height": 1500
     },
@@ -133,7 +141,7 @@
       "id": "2026-12-13-meteor-m2-4-rx-38c640c3bbe19175960a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-13",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 831,
       "height": 1500
     },
@@ -157,7 +165,7 @@
       "id": "2026-12-12-meteor-m2-4-rx-cdb2e6b6c93dd4f64570",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-12",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1289,
       "height": 1500
     },
@@ -181,7 +189,7 @@
       "id": "2026-12-10-meteor-m2-3-rx-e148b5f636df08377339",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-10",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1232
     },
@@ -205,7 +213,7 @@
       "id": "2026-12-10-meteor-m2-4-rx-17becec9efcf75f5b233",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-10",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1000,
       "height": 1500
     },
@@ -213,7 +221,7 @@
       "id": "2026-12-09-meteor-m2-3-rx-836ba4d28004d3f861c2",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-09",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 997,
       "height": 1500
     },
@@ -229,7 +237,7 @@
       "id": "2026-12-09-meteor-m2-4-rx-c86ff71e5d58796ae9fd",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-09",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 631,
       "height": 1500
     },
@@ -253,7 +261,7 @@
       "id": "2026-12-08-meteor-m2-3-rx-ac778172ef6a8a05f247",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-08",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1400,
       "height": 1500
     },
@@ -261,7 +269,7 @@
       "id": "2026-12-08-meteor-m2-4-rx-02c4a746ec7ed634b7ee",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-08",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1007,
       "height": 1500
     },
@@ -285,7 +293,7 @@
       "id": "2026-12-07-meteor-m2-4-rx-a62a523d55155d75a516",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-07",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1114,
       "height": 1500
     },
@@ -301,7 +309,7 @@
       "id": "2026-12-06-meteor-m2-4-rx-5cbb0fa3e2fd2bae85f1",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-06",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1148,
       "height": 1500
     },
@@ -333,7 +341,7 @@
       "id": "2026-12-05-meteor-m2-4-rx-ae520c5a7aab049fbc2c",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-05",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1089,
       "height": 1500
     },
@@ -349,7 +357,7 @@
       "id": "2026-12-04-meteor-m2-4-rx-4237584cab0edc7c8300",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-04",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1024,
       "height": 1500
     },
@@ -365,7 +373,7 @@
       "id": "2026-12-03-meteor-m2-4-rx-88e8d21cae25d22b598f",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-03",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1144,
       "height": 1500
     },
@@ -373,7 +381,7 @@
       "id": "2026-12-02-meteor-m2-4-rx-cc585caede9b1581fd31",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-02",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1194
     },
@@ -381,7 +389,7 @@
       "id": "2026-12-02-meteor-m2-4-rx-d354562605558351349c",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-02",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1324
     },
@@ -405,7 +413,7 @@
       "id": "2026-12-01-meteor-m2-3-rx-a490a4500cb957241360",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-01",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1361,
       "height": 1500
     },
@@ -413,7 +421,7 @@
       "id": "2026-12-01-meteor-m2-4-rx-d7e1672ad7cb29ab83ef",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-01",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1097,
       "height": 1500
     },
@@ -421,7 +429,7 @@
       "id": "2026-11-30-meteor-m2-3-rx-5b4f5a4f9ef5bfc3e852",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-30",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 748,
       "height": 1500
     },
@@ -445,7 +453,7 @@
       "id": "2026-11-30-meteor-m2-4-rx-fe12ee3ed64526db43f6",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-30",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 487,
       "height": 1500
     },
@@ -461,7 +469,7 @@
       "id": "2026-11-29-meteor-m2-3-rx-ef37d31b2ee937929c30",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-29",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1007,
       "height": 1500
     },
@@ -477,7 +485,7 @@
       "id": "2026-11-29-meteor-m2-4-rx-1ba7d67ad2cde901f5de",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-29",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 796
     },
@@ -485,7 +493,7 @@
       "id": "2026-11-29-meteor-m2-4-rx-b0d16e278db44c8873b3",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-29",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 483,
       "height": 1500
     },
@@ -501,7 +509,7 @@
       "id": "2026-11-28-meteor-m2-4-rx-35ce10c7d47f589ac818",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-28",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1431
     },
@@ -509,7 +517,7 @@
       "id": "2026-11-28-meteor-m2-4-rx-bc316b86bcd8347a483a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-28",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 579,
       "height": 1500
     },
@@ -517,7 +525,7 @@
       "id": "2026-11-27-meteor-m2-3-rx-5cd5a149e3978751ed69",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-27",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1007,
       "height": 1500
     },
@@ -533,7 +541,7 @@
       "id": "2026-11-27-meteor-m2-4-rx-a4598e6f851b391f34e5",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-27",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1318,
       "height": 1500
     },
@@ -549,7 +557,7 @@
       "id": "2026-11-27-meteor-m2-4-rx-f4d1b316261880439fe3",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-27",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1077,
       "height": 1500
     },
@@ -565,7 +573,7 @@
       "id": "2026-11-26-meteor-m2-3-rx-b3106893dad742b922e0",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-26",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 990,
       "height": 1500
     },
@@ -581,7 +589,7 @@
       "id": "2026-11-26-meteor-m2-4-rx-5d78656349645b96d84f",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-26",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1126,
       "height": 1500
     },
@@ -597,7 +605,7 @@
       "id": "2026-11-25-meteor-m2-4-rx-9625e447dfea7b45848d",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-25",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 835,
       "height": 1500
     },
@@ -613,7 +621,7 @@
       "id": "2026-11-24-meteor-m2-4-rx-5d59a76d3363e918a6d5",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-24",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1309
     },
@@ -629,7 +637,7 @@
       "id": "2026-11-24-meteor-m2-4-rx-8d4b1d6b7015e5e608ae",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-24",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1032,
       "height": 1500
     },
@@ -645,7 +653,7 @@
       "id": "2026-11-23-meteor-m2-3-rx-794b6d65a1d95cee38b0",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-23",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 930,
       "height": 1500
     },
@@ -661,7 +669,7 @@
       "id": "2026-11-23-meteor-m2-4-rx-86586107d50c50467d7e",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-23",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1241,
       "height": 1500
     },
@@ -677,7 +685,7 @@
       "id": "2026-11-23-meteor-m2-4-rx-ba0517476e7860c3740a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-23",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 715,
       "height": 1500
     },
@@ -685,7 +693,7 @@
       "id": "2026-11-22-meteor-m2-3-rx-5d06ea9088490fe9c446",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-22",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 656,
       "height": 1500
     },
@@ -701,7 +709,7 @@
       "id": "2026-11-22-meteor-m2-4-rx-1355273ab077cc00baff",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-22",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1069,
       "height": 1500
     },
@@ -709,7 +717,7 @@
       "id": "2026-11-22-meteor-m2-4-rx-a6a8c62d94a1a7153e17",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-22",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1339
     },
@@ -733,7 +741,7 @@
       "id": "2026-11-21-meteor-m2-3-rx-c556b2dcbcedf47675e2",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-21",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1332
     },
@@ -741,7 +749,7 @@
       "id": "2026-11-21-meteor-m2-4-rx-3d75159cfab5bcf5d176",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-21",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 987,
       "height": 1500
     },
@@ -757,7 +765,7 @@
       "id": "2026-11-20-meteor-m2-3-rx-46ee1f972102931fa555",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-20",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 964
     },
@@ -773,7 +781,7 @@
       "id": "2026-11-20-meteor-m2-4-rx-b06db2db5cce8dc94056",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-20",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1065,
       "height": 1500
     },
@@ -789,7 +797,7 @@
       "id": "2026-11-19-meteor-m2-4-rx-23c2beb32c631f83e1a7",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-19",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1210,
       "height": 1500
     },
@@ -805,7 +813,7 @@
       "id": "2026-11-18-meteor-m2-3-rx-54c8ef07bad8ca45f135",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-18",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1278,
       "height": 1500
     },
@@ -821,7 +829,7 @@
       "id": "2026-11-18-meteor-m2-4-rx-26603fd70b97dded5fe3",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-18",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1263
     },
@@ -829,7 +837,7 @@
       "id": "2026-11-18-meteor-m2-4-rx-587019a8616998e2c654",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-18",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1307,
       "height": 1500
     },
@@ -845,7 +853,7 @@
       "id": "2026-11-17-meteor-m2-3-rx-970b46d8c0fc51199854",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-17",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1255
     },
@@ -861,7 +869,7 @@
       "id": "2026-11-17-meteor-m2-4-rx-05332c0dc8a882c4d0f1",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-17",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1361,
       "height": 1500
     },
@@ -869,7 +877,7 @@
       "id": "2026-11-16-meteor-m2-3-rx-18dc5ed645c6d329e3d3",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-16",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1349,
       "height": 1500
     },
@@ -893,7 +901,7 @@
       "id": "2026-11-16-meteor-m2-4-rx-952503c4ce8635d6535a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-16",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 967,
       "height": 1500
     },
@@ -901,7 +909,7 @@
       "id": "2026-11-14-meteor-m2-3-rx-58d6beaee05db5314136",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-14",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1454
     },
@@ -925,7 +933,7 @@
       "id": "2026-11-14-meteor-m2-4-rx-ed82922b157c25bf72d9",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-14",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1293
     },
@@ -941,7 +949,7 @@
       "id": "2026-11-13-meteor-m2-3-rx-b9cbc5e1c8c7d5d314aa",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-13",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1003
     },
@@ -949,7 +957,7 @@
       "id": "2026-11-13-meteor-m2-4-rx-bf31e61d4be27c1d392f",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-13",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1423
     },
@@ -957,7 +965,7 @@
       "id": "2026-11-13-meteor-m2-4-rx-f9be51a26e28dc4d9da9",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-13",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1050,
       "height": 1500
     },
@@ -965,7 +973,7 @@
       "id": "2026-11-12-meteor-m2-3-rx-ba742e5822e13465b0b8",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-12",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 689
     },
@@ -973,7 +981,7 @@
       "id": "2026-11-11-meteor-m2-4-rx-000e3dd924f0a6c12e9a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-11",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 1270
     },
@@ -989,7 +997,7 @@
       "id": "2026-11-10-meteor-m2-4-rx-c1e0f5d610e9d4202dc8",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-10",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 987,
       "height": 1500
     },
@@ -1005,7 +1013,7 @@
       "id": "2026-11-09-meteor-m2-3-rx-c0831b7fde3cfb2e73b4",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-09",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1349,
       "height": 1500
     },
@@ -1013,7 +1021,7 @@
       "id": "2026-11-08-meteor-m2-4-rx-e36bb4ccefeba01bb4dd",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-08",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 888
     },
@@ -1021,7 +1029,7 @@
       "id": "2026-11-06-meteor-m2-4-rx-4ed7fffbd3279fc557f5",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-11-06",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1367,
       "height": 1500
     },
@@ -1029,7 +1037,7 @@
       "id": "2026-11-04-meteor-m2-3-rx-791a45a96e0c9e6c02d0",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-11-04",
-      "product": "3.9 µm shortwave IR",
+      "product": "3.9 \u00b5m shortwave IR",
       "width": 1500,
       "height": 834
     },
