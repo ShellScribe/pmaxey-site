@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 import struct
-from zlib import crc32
+from zlib import crc32, decompressobj, error as zlib_error
 
 SSTV_EMPTY = 'No SSTV captures have been published yet.'
 WEATHER_BLURB = ('Meteor satellites send images as they pass overhead. '
@@ -58,7 +58,7 @@ def strict_json(path, *, max_bytes=65536):
     return json.loads(path.read_text(), object_pairs_hook=pairs)
 
 
-def png_size(path, max_side=4096, max_bytes=1_000_000, *, received=False):
+def png_size(path, max_side=4096, max_bytes=1_000_000, *, received=False, max_pixels=8_000_000):
     require(path.stat().st_size <= max_bytes, 'PNG too large')
     data = path.read_bytes()
     require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG')
@@ -73,7 +73,7 @@ def png_size(path, max_side=4096, max_bytes=1_000_000, *, received=False):
         if i == 8:
             require(tag == b'IHDR' and n == 13, 'Missing PNG header')
             w, h = struct.unpack_from('>II', data, i+8)
-            require(1 <= w <= max_side and 1 <= h <= max_side and w*h <= 8_000_000, 'Unsafe PNG dimensions')
+            require(1 <= w <= max_side and 1 <= h <= max_side and w*h <= max_pixels, 'Unsafe PNG dimensions')
         elif tag == b'IHDR':
             raise ValueError('Repeated PNG header')
         if tag == b'IDAT':
@@ -83,6 +83,44 @@ def png_size(path, max_side=4096, max_bytes=1_000_000, *, received=False):
             return w, h
         i = end
     raise ValueError('Incomplete PNG')
+
+
+def usable_rgba_alpha(path, dims):
+    """Bounded PNG inflation; validate every scanline and reconstruct alpha only."""
+    data = path.read_bytes()
+    require(data[24:26] == b'\x08\x06' and data[26:29] == b'\0\0\0',
+            'Expected noninterlaced 8-bit RGBA coastline layer')
+    i, chunks = 8, []
+    while i + 12 <= len(data):
+        n, tag = struct.unpack_from('>I4s', data, i)
+        if tag == b'IDAT': chunks.append(data[i+8:i+8+n])
+        i += n+12
+    w,h=dims; stride=4*w+1; expected=stride*h; dec=decompressobj()
+    try:
+        raw=dec.decompress(b''.join(chunks),expected+1)
+    except zlib_error as exc:
+        raise ValueError('Invalid coastline PNG compression') from exc
+    require(len(raw)==expected and dec.eof and not dec.unused_data and not dec.unconsumed_tail,
+            'Invalid coastline PNG scanlines')
+    require(all(v<=4 for v in raw[::stride]), 'Invalid coastline PNG filter')
+    prior=bytearray(w); zero=nonzero=False
+    for offset in range(0,expected,stride):
+        filt=raw[offset]; row=bytearray(raw[offset+4:offset+stride:4])
+        if filt:
+            for x in range(w):
+                a=row[x-1] if x else 0; b=prior[x]; c=prior[x-1] if x else 0
+                if filt==1: pred=a
+                elif filt==2: pred=b
+                elif filt==3: pred=(a+b)//2
+                else:
+                    p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+                    pred=a if pa<=pb and pa<=pc else b if pb<=pc else c
+                row[x]=(row[x]+pred)&255
+        zero |= 0 in row
+        nonzero |= any(row)
+        if zero and nonzero:return
+        prior=row
+    raise ValueError('Coastline layer must be transparent and nonempty')
 
 
 def check_baja(path):
@@ -185,6 +223,145 @@ def weather_rows(root):
     require([c['date'] for c in out] == sorted({c['date'] for c in out}, reverse=True),
             'Weather capture dates must be unique and newest first')
     return out
+
+
+COAST_CATALOG = 'assets/skycatcher/coastlines.json'
+COAST_DIRECTORY = 'assets/skycatcher/coastlines'
+SHA256_HEX = re.compile(r'[a-f0-9]{64}')
+
+
+def encoded_dimensions(path):
+    """Bounded dimensions from the actual JPEG, PNG or WebP header."""
+    size = path.stat().st_size
+    require(0 < size < 24_000_000, 'Invalid coastline base size')
+    data = path.read_bytes()
+    if data.startswith(b'\x89PNG\r\n\x1a\n'):
+        require(data[12:16] == b'IHDR', 'Missing PNG header')
+        return struct.unpack_from('>II', data, 16)
+    if data.startswith(b'\xff\xd8'):
+        i = 2
+        while i + 4 <= len(data):
+            require(data[i] == 255, 'Invalid coastline base JPEG marker')
+            tag = data[i+1]
+            n = int.from_bytes(data[i+2:i+4], 'big')
+            require(n >= 2 and i+2+n <= len(data), 'Invalid JPEG segment')
+            if tag in (192, 193, 194):
+                require(n >= 8, 'Invalid JPEG dimensions')
+                h, w = struct.unpack_from('>HH', data, i+5)
+                return w, h
+            require(tag != 218, 'Missing JPEG size')
+            i += 2+n
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        require(int.from_bytes(data[4:8], 'little') + 8 == len(data), 'Invalid WebP size')
+        kind = data[12:16]
+        chunk = data[20:30]
+        if kind == b'VP8X' and len(chunk) >= 10:
+            return int.from_bytes(chunk[4:7], 'little')+1, int.from_bytes(chunk[7:10], 'little')+1
+        if kind == b'VP8L' and len(chunk) >= 5 and chunk[0] == 47:
+            bits = int.from_bytes(chunk[1:5], 'little')
+            return (bits & 0x3fff)+1, ((bits >> 14) & 0x3fff)+1
+        if kind == b'VP8 ' and len(chunk) >= 10 and chunk[3:6] == b'\x9d\x01\x2a':
+            w, h = struct.unpack_from('<HH', chunk, 6)
+            return w & 0x3fff, h & 0x3fff
+    raise ValueError('Unsupported coastline base image format')
+
+
+def coastline_catalog(root):
+    """Optional public sidecar. No private coordinates, capture timestamps, or source provenance."""
+    path = root / COAST_CATALOG
+    folder = root / COAST_DIRECTORY
+    if not path.exists() and not path.is_symlink():
+        require(not folder.exists() and not folder.is_symlink(), 'Unlisted coastline layers')
+        return {}
+    data = strict_json(plain(root, COAST_CATALOG), max_bytes=262144)
+    require(type(data) is dict and set(data) in ({'schema','layers'},{'schema','layers','unavailable'})
+            and type(data['schema']) is int and data['schema'] == 1
+            and type(data['layers']) is list and len(data['layers']) <= 1000, 'Invalid coastline catalog')
+    rows, names = {}, set()
+    for row in data['layers']:
+        require(type(row) is dict and set(row) == {'base','layer','width','height','base_sha256','layer_sha256','quality'},
+                'Invalid coastline fields')
+        base, layer = row['base'], row['layer']
+        require(isinstance(base,str) and re.fullmatch(
+                r'(?:weather/(?:hrpt|lrpt)/[a-z0-9-]+\.(?:jpg|png)|daily-capture/images/[a-z0-9-]+\.png|collages/images/[a-z0-9-]+\.(?:jpg|webp))', base)
+                and base not in rows, 'Invalid or duplicate coastline base')
+        require(isinstance(layer,str) and re.fullmatch(re.escape(COAST_DIRECTORY) + r'/[a-f0-9]{32}\.png',layer)
+                and layer not in names, 'Invalid or duplicate coastline layer')
+        require(row['quality'] in ('approximate','approximate-stale','direct'), 'Invalid coastline quality')
+        require(all(type(row[name]) is int and 1 <= row[name] <= 4096 for name in ('width','height'))
+                and row['width']*row['height'] <= 16_777_216, 'Invalid coastline dimensions')
+        for name in ('base_sha256','layer_sha256'):
+            require(type(row[name]) is str and SHA256_HEX.fullmatch(row[name]), 'Invalid coastline digest')
+        base_obj, layer_obj = plain(root,base), plain(root,layer)
+        require(sha256(base_obj.read_bytes()).hexdigest()==row['base_sha256'], 'Coastline base digest mismatch')
+        require(sha256(layer_obj.read_bytes()).hexdigest()==row['layer_sha256'], 'Coastline layer digest mismatch')
+        dims = row['width'],row['height']
+        require(encoded_dimensions(base_obj)==dims and png_size(layer_obj,max_side=4096,max_bytes=4_000_000,max_pixels=16_777_216)==dims,
+                'Coastline layer dimension mismatch')
+        # Only native 8-bit RGBA PNG, no opaque indexed/RGB substitute.
+        usable_rgba_alpha(layer_obj,dims)
+        rows[base] = row
+        names.add(layer)
+    require(not folder.is_symlink() and (folder.is_dir() or not names), 'Missing coastline directory')
+    if folder.exists():
+        require({str(p.relative_to(root)) for p in folder.iterdir()}==names, 'Unlisted coastline layer')
+    return rows
+
+
+def unavailable_coastlines(root, layers):
+    path = root / COAST_CATALOG
+    if not path.exists():
+        return {}
+    data = strict_json(plain(root, COAST_CATALOG), max_bytes=262144)
+    items = data.get('unavailable', [])
+    require(type(items) is list and len(items) <= 1000, 'Invalid unavailable coastline catalog')
+    notes = {}
+    for item in items:
+        require(type(item) is dict and set(item) == {'base','reason'}, 'Unexpected unavailable coastline fields')
+        base, reason = item['base'], item['reason']
+        require(type(base) is str and base not in layers and base not in notes, 'Invalid/duplicate unavailable coastline base')
+        require(reason in ('unavailable','no-coastline','fixed-original'), 'Invalid coastline unavailable reason')
+        notes[base] = reason
+    return notes
+
+
+COASTLINE_NOTES = {'unavailable':'Coastline layer unavailable',
+                   'no-coastline':'No coastline found in mapped swath',
+                   'fixed-original':'Original image includes fixed outlines'}
+
+
+def versioned_base(src,row):
+    # Bind display to the exact clean base and layer generation; stable bare URLs remain usable.
+    return src + ('?v=' + row['base_sha256'][:12] if row else '')
+
+
+def layer_url(row):
+    return '/' + row['layer'] + '?v=' + row['layer_sha256'][:12]
+
+
+def coastline_image(row):
+    if not row:
+        return ''
+    # Decorative vector layer is distinct from the meaningful received-image alt.
+    return (f'<img class="coastline-layer layer-awaiting" src="{layer_url(row)}" width="{row["width"]}" '
+            f'height="{row["height"]}" alt="" aria-hidden="true" loading="lazy">')
+
+
+def coastline_data(row, note=None):
+    if not row:
+        return f' data-coast-note="{note}"' if note else ''
+    return (f' data-full-coast="{layer_url(row)}" data-coast-quality="{row["quality"]}"')
+
+
+def coastline_label(row, note=None):
+    if not row:
+        return f'<span class="coastline-note">{COASTLINE_NOTES[note]}</span>' if note else ''
+    label = {'approximate':'Approximate coastlines','approximate-stale':'Approximate coastlines · older orbit data','direct':'Coastlines'}[row['quality']]
+    return f'<span class="coastline-note">{label}</span>'
+
+
+def coastline_toggle():
+    return '<button type="button" class="coastline-toggle" aria-label="Coastlines" aria-pressed="true" hidden data-coast-toggle>Coastlines on</button>'
 
 
 def hrpt_rows(root):
@@ -324,10 +501,13 @@ def card(c, *, home=False):
     detail = escape(capture_mode(c), quote=True)
     image_link = 'Open image' if c['group'] == 'Weather' and '-rx-' in c['id'] else 'Full resolution'
     # Direct link still opens the image when JS fails or is disabled.
-    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp} · {detail}">'
-            f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy"></a>'
+    layer = c.get('coastline')
+    note = c.get('coastline_note')
+    src = versioned_base(src, layer)
+    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp} · {detail}"{coastline_data(layer,note)}>'
+            f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy">{coastline_image(layer)}</a>'
             f'<div class="caption">{tag_markup}<strong>{title}</strong>'
-            f'<div class="meta">{mode}</div>'
+            f'<div class="meta">{mode}</div>{coastline_label(layer,note)}'
             f'<a class="full-resolution" href="{src}" aria-label="{image_link}: {title}, {stamp}, {detail}">'
             f'{image_link}</a></div></article>')
 
@@ -394,11 +574,12 @@ def page(name, content, fixture, has_collages=False, *, assets):
             '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
             f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
-            '<dialog id="capture-viewer" aria-label="Full capture"><figure><img alt=""><figcaption></figcaption></figure>'
-            '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
+            '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
+            '<img class="viewer-coastline coastline-layer" alt="" aria-hidden="true" hidden></div><figcaption></figcaption></figure>'
+            + coastline_toggle() + '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
 
 
-def collage_content(root, singles):
+def collage_content(root, singles, coastlines, used, notes, notes_used):
     manifest = root / 'collages/captures.json'
     if not manifest.exists():
         return None
@@ -435,9 +616,18 @@ def collage_content(root, singles):
             require(0 < full.stat().st_size < 24_000_000 and 0 < thumb.stat().st_size < 2_000_000,
                     'Collage file exceeds its size limit')
             label, alt = escape(v['label'],quote=True), escape(v['alt'],quote=True)
-            images.append(f'<figure class="mosaic-view"><a class="frame" href="/{base}.webp" aria-label="View {alt}">'
-                          f'<img src="/{base}-preview.jpg" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy"></a>'
-                          f'<figcaption class="caption">{label} · <a href="/{base}.webp">Full resolution</a></figcaption></figure>')
+            thumb_layer, full_layer = coastlines.get(base+'-preview.jpg'), coastlines.get(base+'.webp')
+            thumb_note,full_note=notes.get(base+'-preview.jpg'),notes.get(base+'.webp')
+            for candidate in (base+'-preview.jpg',base+'.webp'):
+                if candidate in notes:notes_used.add(candidate)
+            for layer in (thumb_layer,full_layer):
+                if layer:
+                    used.add(layer['base'])
+            full_src = versioned_base('/'+base+'.webp',full_layer)
+            thumb_src = versioned_base('/'+base+'-preview.jpg',thumb_layer)
+            images.append(f'<figure class="mosaic-view"><a class="frame" href="{full_src}" aria-label="View {alt}"{coastline_data(full_layer,full_note)}>'
+                          f'<img src="{thumb_src}" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy">{coastline_image(thumb_layer)}</a>'
+                          f'<figcaption class="caption">{label} · <a href="{full_src}">Full resolution</a>{coastline_label(thumb_layer or full_layer,thumb_note or full_note)}</figcaption></figure>')
         require(isinstance(row['sources'], list) and
                 (2 <= len(row['sources']) <= 12 or (kinds == ['full'] and not row['sources'])) and
                 all(isinstance(i,str) and i in singles for i in row['sources']) and
@@ -482,17 +672,38 @@ def render(root, *, fixture=False):
     daily = weather_rows(root)
     curated = curated_lrpt_rows(root)
     weather = daily + curated + singles
+    coastlines = coastline_catalog(root)
+    used = set()
+    notes = unavailable_coastlines(root, coastlines)
+    notes_used = set()
+    for row in weather:
+        layer = coastlines.get(row['src'].lstrip('/'))
+        if layer:
+            require((row['width'],row['height'])==(layer['width'],layer['height']), 'Gallery coastline mismatch')
+            row['coastline'] = layer
+            used.add(layer['base'])
+        note=notes.get(row['src'].lstrip('/'))
+        if note:
+            row['coastline_note']=note
+            notes_used.add(row['src'].lstrip('/'))
     weather_blurb = WEATHER_BLURB
     if any(row['mode'].endswith('3.9 µm shortwave IR') for row in curated):
         weather_blurb += ' Shortwave IR images show qualitative contrast.'
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
-    recent += cards(sorted_captures(sstv + weather)[:4], home=True) + '</section>'
+    recent_rows = sorted_captures(sstv + weather)[:4]
+    recent += (coastline_toggle() if any(row.get('coastline') for row in recent_rows) else '') + cards(recent_rows, home=True) + '</section>'
     def archive(title, blurb, rows, empty=''):
         return (f'<section class="archive-page">'
                 f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
+                + (coastline_toggle() if any(row.get('coastline') for row in rows) else '')
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
-    collages = collage_content(root, singles + curated)
+    previous_used = set(used)
+    collages = collage_content(root, singles + curated, coastlines, used, notes, notes_used)
+    if collages and used != previous_used:
+        collages = collages.replace('<h1>Collages</h1>', '<h1>Collages</h1>' + coastline_toggle(), 1)
+    require(used == set(coastlines), 'Coastline layer references non-gallery base')
+    require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
     pages = {
         'index.html': page('home', recent, fixture, collages is not None, assets=assets),
         'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),

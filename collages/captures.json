@@ -5,13 +5,13 @@
       "id": "2026-12-22-lrpt-daylight-ir",
       "date": "2026-12-22",
       "title": "Daylight and shortwave IR",
-      "detail": "M2-4 shortwave IR shows Baja and the Pacific. M2-3 124 false color extends farther north. Both use the same SatDump grid with coastline outlines.",
+      "detail": "M2-4 shortwave IR shows Baja and the Pacific. M2-3 124 false color extends farther north. Both use the same SatDump grid with optional coastline outlines.",
       "recipe": "MSU-MR 124 false color + 3.9 µm shortwave IR",
       "views": [
         {
           "kind": "full",
           "label": "Projected comparison",
-          "alt": "The shortwave IR swath covers Baja and the Pacific. The daylight false-color swath extends farther north. Natural Earth coastline outlines are the only overlay. Dark areas beyond the swaths mark missing coverage.",
+          "alt": "The shortwave IR swath covers Baja and the Pacific. The daylight false-color swath extends farther north. Optional Natural Earth outlines provide geographic context. Dark areas beyond the swaths mark missing coverage.",
           "width": 1900,
           "height": 884
         }
@@ -25,13 +25,13 @@
       "id": "2026-12-21-meteor-m2-3-3b45-ir",
       "date": "2026-12-21",
       "title": "Meteor M2-3 over the Pacific and western North America",
-      "detail": "Two HRPT segments from one pass, projected in AVHRR 3B45 infrared false color with coastline overlays. The dark band marks missing reception; geolocation is approximate.",
+      "detail": "Two HRPT segments from one pass, projected in AVHRR 3B45 infrared false color with optional coastline overlays. The dark band marks missing reception; geolocation is approximate.",
       "recipe": "AVHRR 3B45 IR false color",
       "views": [
         {
           "kind": "full",
           "label": "Full mosaic",
-          "alt": "Infrared false-color swaths over the Pacific, western North America and Mexico, with coastlines and a gap between segments",
+          "alt": "Infrared false-color swaths over the Pacific, western North America and Mexico, with optional coastlines and a gap between segments",
           "width": 1073,
           "height": 1250
         }
@@ -68,13 +68,13 @@
       "id": "2026-12-05-lrpt-two-spectra",
       "date": "2026-12-05",
       "title": "Shortwave IR and 3a21 false color",
-      "detail": "Meteor M2-4 shortwave IR beside M2-3 3a21 false color. Two separate passes on a common projection, with coastline outlines for orientation.",
+      "detail": "Meteor M2-4 shortwave IR beside M2-3 3a21 false color. Two separate passes on a common projection, with optional coastline outlines for orientation.",
       "recipe": "AVHRR 3a21 false color + 3.9 µm shortwave IR",
       "views": [
         {
           "kind": "full",
           "label": "Projected comparison",
-          "alt": "Two panels show Baja and western North America in shortwave IR and 3a21 false color. Natural Earth coastline outlines trace the same geography in both panels and are the only overlay. Dark areas beyond the swaths mark missing coverage.",
+          "alt": "Two panels show Baja and western North America in shortwave IR and 3a21 false color. Optional Natural Earth outlines trace the same geography in both panels. Dark areas beyond the swaths mark missing coverage.",
           "width": 1900,
           "height": 784
         }
@@ -94,7 +94,7 @@
         {
           "kind": "full",
           "label": "Four-pass projected mosaic",
-          "alt": "Four false-color swaths over western North America and the Pacific. Overlapping swaths are translucent, with coastline outlines and separate dates; dark areas mark missing coverage.",
+          "alt": "Four false-color swaths over western North America and the Pacific. Overlapping swaths are translucent, with optional coastline outlines and separate dates; dark areas mark missing coverage.",
           "width": 1380,
           "height": 1215
         }
@@ -110,13 +110,13 @@
       "id": "2026-11-25-lrpt-three-passes",
       "date": "2026-11-25",
       "title": "Three Meteor passes in one day",
-      "detail": "M2-4 shortwave IR at left. At right, two 124 false-color swaths from M2-3 and M2-4, with the later pass on top. Native SatDump projection with coastline outlines.",
+      "detail": "M2-4 shortwave IR at left. At right, two 124 false-color swaths from M2-3 and M2-4, with the later pass on top. Native SatDump projection with optional coastline outlines.",
       "recipe": "MSU-MR 124 false color + 3.9 µm shortwave IR",
       "views": [
         {
           "kind": "full",
           "label": "Projected comparison",
-          "alt": "Shortwave IR at left and a two-pass false-color mosaic at right show Baja, western North America and the Pacific. Natural Earth coastline outlines are the only overlay. Dark areas beyond the swaths mark missing coverage.",
+          "alt": "Shortwave IR at left and a two-pass false-color mosaic at right show Baja, western North America and the Pacific. Optional Natural Earth outlines provide geographic context. Dark areas beyond the swaths mark missing coverage.",
           "width": 1900,
           "height": 812
         }

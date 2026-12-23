@@ -209,3 +209,18 @@ dialog button { font: inherit; color: inherit; background: var(--date); border: 
   .site .nav-short { display: inline; }
 }
 
+
+/* Coastlines are separately verified transparent PNGs. Both layers fit one frame. */
+.frame { position: relative; isolation: isolate; }
+.frame > .coastline-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 1; }
+.mosaic-view .frame > .coastline-layer { height: 100%; }
+.frame > .coastline-layer[hidden], .viewer-coastline[hidden], .coastlines-off .coastline-layer { display: none; }
+.coastline-toggle { font: inherit; color: inherit; background: var(--date); border: 1px solid var(--rule); min-height: 44px; padding: 7px 13px; cursor: pointer; margin: 0 0 10px; }
+.coastline-toggle[aria-pressed="true"] { color: #1ef5ff; }
+.coastline-toggle[hidden] { display: none; }
+.coastline-note { display: block; color: var(--muted); font-size: 12px; }
+.viewer-frame { position: relative; width: fit-content; max-width: 100%; margin: auto; isolation: isolate; }
+dialog .viewer-base { display: block; margin: auto; }
+dialog .viewer-coastline { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; pointer-events: none; }
+dialog .coastline-toggle { margin: 0 0 8px; }
+.frame > .coastline-layer.layer-awaiting { visibility: hidden; }

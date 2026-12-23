@@ -1,0 +1,1425 @@
+{
+  "schema": 1,
+  "layers": [
+    {
+      "base": "collages/images/2026-11-25-lrpt-three-passes-full-preview.jpg",
+      "layer": "assets/skycatcher/coastlines/c78f15d4a6096a1595020583e6b5fd43.png",
+      "width": 1900,
+      "height": 812,
+      "base_sha256": "b1d5714655d15dc3397240b3ba954e333456bbfa93ae1ab3ddbee2b6d4ca3044",
+      "layer_sha256": "1117230c5fc9ceb5d93677e7dfd3a63726245635fb0364a906faa30c4d3a65ea",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-11-25-lrpt-three-passes-full.webp",
+      "layer": "assets/skycatcher/coastlines/75ef5cdeba2f4b653d81bd8a6bb923a5.png",
+      "width": 1900,
+      "height": 812,
+      "base_sha256": "4d28926ca2d7fdf845ccb8497fc841b4c93b10986325c1f9aedafaf1d6923c98",
+      "layer_sha256": "1117230c5fc9ceb5d93677e7dfd3a63726245635fb0364a906faa30c4d3a65ea",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-11-29-lrpt-four-pass-mosaic-full-preview.jpg",
+      "layer": "assets/skycatcher/coastlines/f78818aa1e45651de9aecb61d92f3f3d.png",
+      "width": 1380,
+      "height": 1215,
+      "base_sha256": "c14b119c6bef5b6d57d2e7305779f12bec4ac0154b5cdd6fdbf518ae4de958a1",
+      "layer_sha256": "b343d5cc3826816a489892e608df34725aef520184f70830fc112736386ccffb",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-11-29-lrpt-four-pass-mosaic-full.webp",
+      "layer": "assets/skycatcher/coastlines/a5e6ef77700b598a27326abad714d6c1.png",
+      "width": 1380,
+      "height": 1215,
+      "base_sha256": "e642e97489534d37da0786c808cfa6bf0f13a108b36848afba5a34a8f86edca2",
+      "layer_sha256": "b343d5cc3826816a489892e608df34725aef520184f70830fc112736386ccffb",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-05-lrpt-two-spectra-full-preview.jpg",
+      "layer": "assets/skycatcher/coastlines/f98272720b4c56028b8a54a19788be51.png",
+      "width": 1900,
+      "height": 784,
+      "base_sha256": "450dfc9304032394670e715567977cb435824de2ea567c6a747d22b23fb4ae16",
+      "layer_sha256": "a368b09a1b0014ab9dc9b4efa9652e0d6f8694543a5330026b68002adea5ab2c",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-05-lrpt-two-spectra-full.webp",
+      "layer": "assets/skycatcher/coastlines/189012b8bb09a4f1a764c1dd64f24fd0.png",
+      "width": 1900,
+      "height": 784,
+      "base_sha256": "754e55c5e2584a3e897e1b7b5ae464cbe1066f8066e37be3e3bff2f1ff47dce2",
+      "layer_sha256": "a368b09a1b0014ab9dc9b4efa9652e0d6f8694543a5330026b68002adea5ab2c",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-21-meteor-m2-3-3b45-ir-full-preview.jpg",
+      "layer": "assets/skycatcher/coastlines/03fca37190bf0c833f87904ba044b5e1.png",
+      "width": 1073,
+      "height": 1250,
+      "base_sha256": "3a5ebd5fb758a423850178dd2bf5d243eefe454f727373ac0044fb4935581cdb",
+      "layer_sha256": "d3eeaa4aae8beea082136990160ea8a12bad25db8f217cd4097bbf2837f74c03",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-21-meteor-m2-3-3b45-ir-full.webp",
+      "layer": "assets/skycatcher/coastlines/c4da8af0a69e0425261a9edb511af4f6.png",
+      "width": 1739,
+      "height": 2025,
+      "base_sha256": "6d15eba310213f8d0b70406ea6f42d9e499655f862fcd321f0705671085a1fdc",
+      "layer_sha256": "136048229aea82a97f912038548e8cbebf6f531770a17ff4147dff1576dd49de",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-22-lrpt-daylight-ir-full-preview.jpg",
+      "layer": "assets/skycatcher/coastlines/aee326c3c230393f1a3195573f0a2c44.png",
+      "width": 1900,
+      "height": 884,
+      "base_sha256": "f32e9b4de92d275755f947fc05227152d108a8cc4f56bc0adc7d58a5a4de5b02",
+      "layer_sha256": "4692b61b26ea734cd3c3615146dcbe7e5c70cb4cb092dcf5360582dab3acb306",
+      "quality": "approximate"
+    },
+    {
+      "base": "collages/images/2026-12-22-lrpt-daylight-ir-full.webp",
+      "layer": "assets/skycatcher/coastlines/7b2a17e8ebd5a28b9efc6cdd75879444.png",
+      "width": 1900,
+      "height": 884,
+      "base_sha256": "466afa2b3c2bbd7df008a8e35804578614b3182b534ab8b8952c4495f2c4f3d3",
+      "layer_sha256": "4692b61b26ea734cd3c3615146dcbe7e5c70cb4cb092dcf5360582dab3acb306",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-18-meteor-m2-3-baja.jpg",
+      "layer": "assets/skycatcher/coastlines/786f3df0b59aa359b863c02d1012f6be.png",
+      "width": 1500,
+      "height": 773,
+      "base_sha256": "737025586e067089ca79769e72f34d06baf73f67f064bcd1e53732cc34738fc9",
+      "layer_sha256": "9c9d04c70353b9445d9ee9447f0df91bf56469ac5f494bd82a1fbb2a665f214d",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-18-meteor-m2-3-evening-ir.jpg",
+      "layer": "assets/skycatcher/coastlines/1d55036b3a8f36c8319f0cb5a3b8c547.png",
+      "width": 1500,
+      "height": 826,
+      "base_sha256": "b6d032b75c714683189663756ba5bf8396fa54362a69372febf9987ff9715130",
+      "layer_sha256": "df66d55803e5cc9a8e2b0105ced16619096d3e7a3915210bd2f6a4c913e4d151",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-18-meteor-m2-3-high-pass-ir.jpg",
+      "layer": "assets/skycatcher/coastlines/666f81d254e807881ae6ea3b2fd02520.png",
+      "width": 1100,
+      "height": 1500,
+      "base_sha256": "9affd24695e854820fbc94c74d9f7cf3db9014ad7881853165c1678fba15a1ff",
+      "layer_sha256": "f76e9df787a4fae5b47e3db2cde5e8c065a1576b9b79083f0322a78877fc54c2",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-19-meteor-m2-3-morning-221.jpg",
+      "layer": "assets/skycatcher/coastlines/4589ec12d2bf5212664c8efd0ca0b085.png",
+      "width": 1368,
+      "height": 1500,
+      "base_sha256": "adcda1a98b23ebe027420546328315df0cc422ed759cf02a359f260ab96ac262",
+      "layer_sha256": "ceed34891b9be18a559ed902b6bb1b6c36506fdb735ae570edb84886fe4a4caf",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-19-meteor-m2-3-morning-543b-ir.jpg",
+      "layer": "assets/skycatcher/coastlines/6c9b858440800d53e7e779391983e939.png",
+      "width": 1368,
+      "height": 1500,
+      "base_sha256": "c95bebd34214aa183999f8129c2d92678fe2cdfb59a01a63ab7312dd071d26e5",
+      "layer_sha256": "ceed34891b9be18a559ed902b6bb1b6c36506fdb735ae570edb84886fe4a4caf",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-19-meteor-m2-4-afternoon-221.jpg",
+      "layer": "assets/skycatcher/coastlines/7907583f31e3690858f8228382159d27.png",
+      "width": 1199,
+      "height": 1500,
+      "base_sha256": "01c8626658278cceebcc11fa59e89b37eaf457d0bc280e802a244770c819f6e5",
+      "layer_sha256": "8f1b67c24df1e9676c6fb64db527bdc08b3ec8d29458577abf7852db5c63130c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-19-meteor-m2-4-afternoon-3a21.jpg",
+      "layer": "assets/skycatcher/coastlines/1201ae1aa3f177cade47b62b00f52970.png",
+      "width": 1199,
+      "height": 1500,
+      "base_sha256": "83066eeb42c7d0cb93286acc79b99688b13c8ce376618c6c213bc04b0434708e",
+      "layer_sha256": "8f1b67c24df1e9676c6fb64db527bdc08b3ec8d29458577abf7852db5c63130c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-20-meteor-m2-3-124-uncorrected.jpg",
+      "layer": "assets/skycatcher/coastlines/f5003a5e0dce4576edc0d803c1228eba.png",
+      "width": 806,
+      "height": 1500,
+      "base_sha256": "afac4720200b60b7b7bb763e904a69b2e0b9b1b7125d0944c29a329ab0066578",
+      "layer_sha256": "562e101e45466a167b3cd07c65386c00aae40fea410a45ea122d4d1f4bd8dca1",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-20-meteor-m2-3-morning-221.jpg",
+      "layer": "assets/skycatcher/coastlines/d796d9caab41336b5dc0498b6ab265ea.png",
+      "width": 1435,
+      "height": 1500,
+      "base_sha256": "070d20aa95b2f16b238f52ac57230aa0eecdcc92199823bb38fa2627566176e5",
+      "layer_sha256": "8fa245806286bdbe13f00e389dc50dca02e6756f3e325c5f663f7b4976ac5164",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg",
+      "layer": "assets/skycatcher/coastlines/7ba773eb58fc056332a5ac3d26ae01f4.png",
+      "width": 1018,
+      "height": 1500,
+      "base_sha256": "f17708470d492f38953d58b01772ab9364f5499d81f9c14c05661448c6135c8d",
+      "layer_sha256": "26681bc0c3a14f1c3be95a3dcce95a322653de9f686a17d6435dd2239af610b0",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-21-meteor-m2-3-3b45-ir.jpg",
+      "layer": "assets/skycatcher/coastlines/dda6e0e1d26392e368d6db33cd8ffef4.png",
+      "width": 679,
+      "height": 1500,
+      "base_sha256": "bcf7a6f03abff1611e613ecc7e4e3503669571c82fafc9507c9ebf36251edaa6",
+      "layer_sha256": "ddf81dde2468981a235ef12b8e7f5314574aa195ecdbc6d54b30ca321c2673cf",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-21-meteor-m2-3-morning-221.jpg",
+      "layer": "assets/skycatcher/coastlines/0340943498bb87359bd72f01f0d6714b.png",
+      "width": 1142,
+      "height": 1500,
+      "base_sha256": "7959cb796b13e293a21664be4784afcd5fe00779cd30cd7408ce0265bc2e8ab0",
+      "layer_sha256": "b1c72c059ff8a57e908858a6b35207824a5574b53dee8981585620faec6a6c65",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-21-meteor-m2-4-124-ebdf2fe871d8c9b9.jpg",
+      "layer": "assets/skycatcher/coastlines/d4bddcda7e2c5043025129113810fd19.png",
+      "width": 635,
+      "height": 1500,
+      "base_sha256": "ebdf2fe871d8c9b9b8956798efc37b14a7cf9399e97c051fa9525bb8ca68ec8d",
+      "layer_sha256": "ac0ae575049560b7a8142305d2e4fa0ab29668560c0239c90bd88a3efe4b03fd",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-21-meteor-m2-4-124-uncorrected.jpg",
+      "layer": "assets/skycatcher/coastlines/c30731d36ca533efc132653b6069fc18.png",
+      "width": 815,
+      "height": 1500,
+      "base_sha256": "79eb3e41a29ae7142fed9607ba4fbebeaa6dacef6625a4a86b75bd6c506564b0",
+      "layer_sha256": "ab1a57e3d0527a08bbbd32587b0bffb060e427023bc408c7f93387b9c6f44643",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-22-meteor-m2-3-124-73c408ab4b635084.jpg",
+      "layer": "assets/skycatcher/coastlines/bd146365ef05e43e443aec0c79900b83.png",
+      "width": 538,
+      "height": 1500,
+      "base_sha256": "eb9dc15845905211e21ee171debeff49e3d8138332b74e0610c1cc0eb3b3a97a",
+      "layer_sha256": "4e1b6028998ca4e508132dba68746a9570e2a92043cb3bead3135069fcd20101",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-22-meteor-m2-3-3b4-daae57a550c527f2.jpg",
+      "layer": "assets/skycatcher/coastlines/0c2f9183c1ab6aee861db3f3ed280a80.png",
+      "width": 516,
+      "height": 1500,
+      "base_sha256": "daae57a550c527f2939a0350163b3765553f10ffb7b8749542c4ce1177c86500",
+      "layer_sha256": "a034a7dd828b417b8a9cc91d159d9b1a4213e59d5af29d19f1ffea002fa63824",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-22-meteor-m2-3-3b45-ir-coastlines.jpg",
+      "layer": "assets/skycatcher/coastlines/b8a7795377f49c6a6dcf6d6b0ee5f344.png",
+      "width": 1168,
+      "height": 1500,
+      "base_sha256": "2ac57c390faf3fc00877c965266814f6c47c687bb1caae1f6ef44b2d14aa56bf",
+      "layer_sha256": "f8e084a298a4185a7d7343dad0ce63fe1e8be02bedec79795e3e341e5bf60a1e",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/hrpt/2026-12-22-meteor-m2-4-124-coastlines.jpg",
+      "layer": "assets/skycatcher/coastlines/8a0c1fbd6afa474ebca2b20b02a2f5b4.png",
+      "width": 1500,
+      "height": 838,
+      "base_sha256": "e7fcf4d81e9ad3275c955b149bdfe900bff4baa40fcd9c0f811fdcff5634c048",
+      "layer_sha256": "6a90d9045967a2f12177d172d354f668cd4fd1b548ff1d404795b5c74b09e73c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-04-meteor-m2-3-rx-791a45a96e0c9e6c02d0.png",
+      "layer": "assets/skycatcher/coastlines/cf256dcafaeaa63934e09c92a3664984.png",
+      "width": 1500,
+      "height": 834,
+      "base_sha256": "27a18316073cf20f1011d7e25d439642de11cced1f6b6a724861b250546a7699",
+      "layer_sha256": "327aeb0e46f82a324a471621fc85111bbbe9c1306f1d4117de9db279529ebaee",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-04-meteor-m2-4-rx-a968ce695f705117e7dc.png",
+      "layer": "assets/skycatcher/coastlines/41d5a4f04936c708bf402f745935a819.png",
+      "width": 1500,
+      "height": 268,
+      "base_sha256": "5ca1196720cfc6c7c35db81eb41af7fea2dacb99e560b94b5de5371dd6e89fb2",
+      "layer_sha256": "8479d16637f0df61142d19a335fb951151472fcd11a96da72d75c77468cf784c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-06-meteor-m2-4-rx-4ed7fffbd3279fc557f5.png",
+      "layer": "assets/skycatcher/coastlines/bfa2e69902b4b60e48688bc05ee474e5.png",
+      "width": 1367,
+      "height": 1500,
+      "base_sha256": "07829e820e84ecb6e10bc91b606a941be333b070458a9a2237ec08f7c8dd54b3",
+      "layer_sha256": "ab1301dc344711a75670ff10e85e0554efbcfc9ecbe2b05503c52e4a0b736c1d",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-08-meteor-m2-4-rx-e36bb4ccefeba01bb4dd.png",
+      "layer": "assets/skycatcher/coastlines/e9459716442172698536d87758acd057.png",
+      "width": 1500,
+      "height": 888,
+      "base_sha256": "69a0a7ed209010a48acd0ef9a3b04cadde21c23603a2a1fb183e872bcd41dead",
+      "layer_sha256": "2b211844dcadc2cc047cc33b21718ab1fea03a667a9051afc99cda5b25e5f48f",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-09-meteor-m2-3-rx-c0831b7fde3cfb2e73b4.png",
+      "layer": "assets/skycatcher/coastlines/a49f386b92c620548134fd2097ae5759.png",
+      "width": 1349,
+      "height": 1500,
+      "base_sha256": "3196a974cd70fa53587b1717a42697097a37c14288f8d35ab364859e58e34f6a",
+      "layer_sha256": "9608f3f010f2e590b5d970228c11269e69cb953f49a8910cb50cdea052601c66",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-10-meteor-m2-4-rx-c1e0f5d610e9d4202dc8.png",
+      "layer": "assets/skycatcher/coastlines/aa8ddabf9aedb81f85c8c33cf0dd5bab.png",
+      "width": 987,
+      "height": 1500,
+      "base_sha256": "c3a2492e7bd1a0247f95f56f9733c870362b48bd5a7527e30115ff2a6616039d",
+      "layer_sha256": "9fe2e80e655def013e3331f618b3e682b6efdecc87f083b96b84692717c8b1be",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-10-meteor-m2-4-rx-cb66690336889ed9f37a.png",
+      "layer": "assets/skycatcher/coastlines/64ee5ae53eab3ceb47097d7c414c4a92.png",
+      "width": 1500,
+      "height": 1408,
+      "base_sha256": "56bf3965eb7fe21c0227618dff627bd282734a5475362bd76711dec879cce8d3",
+      "layer_sha256": "2e5c637e45fab5b577f2f30cc9d97822d7d9bf985849391ad61c37efdd504ca8",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-11-meteor-m2-4-rx-000e3dd924f0a6c12e9a.png",
+      "layer": "assets/skycatcher/coastlines/448e4440009ab14de5fc386c7ca0ce7a.png",
+      "width": 1500,
+      "height": 1270,
+      "base_sha256": "3d157377348b5bc64116021b4b8f512a1e883fd95eb3af1441db09733e417d96",
+      "layer_sha256": "19b6163d798be03f87bb33b6bd2e7d09521b2bb2b6d5d4c28c31794dfc2d07dc",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-11-meteor-m2-4-rx-7ba9d6c49364857ddffa.png",
+      "layer": "assets/skycatcher/coastlines/4c7d6c6bdfef5249df19e5f7d2029de6.png",
+      "width": 1500,
+      "height": 283,
+      "base_sha256": "20c565d40f0a5033375e971694b5c289527bf06a8fa03a1678b089b0d21108bf",
+      "layer_sha256": "fc8f9476b5caab9d56e2791431f8d301ad6d04f2cb84832a4e9cb43a35cc8db3",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-12-meteor-m2-3-rx-ba742e5822e13465b0b8.png",
+      "layer": "assets/skycatcher/coastlines/a758ff55b22b870fb416d8756fb6b817.png",
+      "width": 1500,
+      "height": 689,
+      "base_sha256": "5f15c378b20ab84bd53e8302b2bb0fb05f9d0ac1f2a2a5fcc6035b05f82d6687",
+      "layer_sha256": "a004922fbcce22846ec86c2750ce8451c37e1dea983af44ed2ac62c8d0965279",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-13-meteor-m2-3-rx-4df62fb92c6299a0b00e.png",
+      "layer": "assets/skycatcher/coastlines/a4d8462438e5e9ce8b91b54aa875f4c9.png",
+      "width": 1500,
+      "height": 658,
+      "base_sha256": "46bb14bf038e7cca0d783686045fb8a55df0daa0b5f7c2a4295c1c4deee4b077",
+      "layer_sha256": "ec237f23a3e42aa18930cc89050b5ca6a37a96c700f47a75d3c21f98ab1b36a6",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-13-meteor-m2-3-rx-b9cbc5e1c8c7d5d314aa.png",
+      "layer": "assets/skycatcher/coastlines/0e485b031a7fec426acfe332e5868b7d.png",
+      "width": 1500,
+      "height": 1003,
+      "base_sha256": "d6dc84a227d304dae20dfda9ddc47136310cdc637dd692ec725efa29af2f662a",
+      "layer_sha256": "dbb80e0a42f58ca3012e82ed2c6cef99ed9b725f55077d99557567e985bfc6b9",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-13-meteor-m2-4-rx-bf31e61d4be27c1d392f.png",
+      "layer": "assets/skycatcher/coastlines/dae2547ea6a967a7aca4809c88893e3b.png",
+      "width": 1500,
+      "height": 1423,
+      "base_sha256": "0a56284f0203cb5258dcbe50ee1587f9a1b35c2bf55c4d53312ed409ef7bdd4d",
+      "layer_sha256": "059d0ec8a955ef1155340a7c35dc7eb7a00100e82a135fd8ca535ae732d65770",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-13-meteor-m2-4-rx-f9be51a26e28dc4d9da9.png",
+      "layer": "assets/skycatcher/coastlines/39d322a4a9bf03cfaa682ad6aef11fe7.png",
+      "width": 1050,
+      "height": 1500,
+      "base_sha256": "0abd83d65c6748d5908cc130efa65bd14f3b04aae3f47981af63da038fceff81",
+      "layer_sha256": "8c8b924a52719c12934917ee924777a63c6b0ea66c7b8397efceaf4437ed81d0",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-14-meteor-m2-3-rx-58d6beaee05db5314136.png",
+      "layer": "assets/skycatcher/coastlines/f3a6c705aae954b4f49b085b46cab6ca.png",
+      "width": 1500,
+      "height": 1454,
+      "base_sha256": "d8c71aafcb201a53a228de5bcb7de2bfe4578f6d3abcdb52d214607a0c9d52c6",
+      "layer_sha256": "421249fff1e9f54142d73e6ae319f7b7853ee0f022252b8a738f8ae862996f69",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-14-meteor-m2-3-rx-8cd787f7af8fb48f7559.png",
+      "layer": "assets/skycatcher/coastlines/0f9ca30ead89a3ed9d1a95f21b4d0982.png",
+      "width": 1441,
+      "height": 1500,
+      "base_sha256": "9872ca15586d4c4fe24964516a8cc45dcfa6a2753596b787b0fc00ffababd40c",
+      "layer_sha256": "2bc7452c677d44249ad11f5f86275f1b022ccee9229f2c667dc410abe3f232ec",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-14-meteor-m2-4-rx-70b5e0f92ce181cd48d4.png",
+      "layer": "assets/skycatcher/coastlines/dde2178e6784837fd7dc490d61cc486d.png",
+      "width": 1500,
+      "height": 1332,
+      "base_sha256": "00b608653d00f9fc2016372e04e6fda6fbb9dbeac17afee0d886a86e33d13d59",
+      "layer_sha256": "e3c854bf31fdb58d32ff27cdb39502f24fd606e39fa892b5766a8fd269fce565",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-14-meteor-m2-4-rx-ed82922b157c25bf72d9.png",
+      "layer": "assets/skycatcher/coastlines/51b67ff40b7ce47695c6550e41ec672b.png",
+      "width": 1500,
+      "height": 1293,
+      "base_sha256": "6fd960481f54b6ac3032eb0c435eff26c9c1878734c332d1d338e87dd92d3942",
+      "layer_sha256": "5bc529538f54b367cba044f3d3b08bdc44bf1f8202c38179741f3a021b897126",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-16-meteor-m2-3-rx-18dc5ed645c6d329e3d3.png",
+      "layer": "assets/skycatcher/coastlines/e2af9191ba842ba3a758c2cacab78597.png",
+      "width": 1349,
+      "height": 1500,
+      "base_sha256": "d940370c62e6865d5f6148cc16021f2652513ad83a70d140ee159978c3dc79c6",
+      "layer_sha256": "e7bb924fb22d9e6dcba2be23c768df66cecb1597cc42883dc3172775ad277d1f",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-16-meteor-m2-3-rx-a8c04672d47d016bdfd0.png",
+      "layer": "assets/skycatcher/coastlines/6d93bb9b7cf977dbbffa9a8a0ef0de0f.png",
+      "width": 1500,
+      "height": 827,
+      "base_sha256": "7c71fe5165e72fb50b0584f5c5b046fdc41cd71d81a0590c4c12debee1cc3b2b",
+      "layer_sha256": "a7bb58f0ec153a2bafe6229e59fddeeae2a0dc5b012ce3ebdd72dcf572db49cb",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-16-meteor-m2-4-rx-27c64614174a197cd408.png",
+      "layer": "assets/skycatcher/coastlines/944d54614657b5e95607e7010055970c.png",
+      "width": 1215,
+      "height": 1500,
+      "base_sha256": "77af4cdd679b62dd8bdd8e7083ec17362bacb5279dc0a0e74f8e71dc5e2b8a4a",
+      "layer_sha256": "fabac0ddfb8eb52c4da71c23535c72ac8c53928e301b9a4323261330345b2e47",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-16-meteor-m2-4-rx-952503c4ce8635d6535a.png",
+      "layer": "assets/skycatcher/coastlines/9e1846d388b89046cfe55d840f7f3ff1.png",
+      "width": 967,
+      "height": 1500,
+      "base_sha256": "f8160e11748a0682e29f887e12af17913f1a3e070fb2832afa01c1ceb49c098e",
+      "layer_sha256": "ae086e03b060526a40f2cbd90455890f5f39bfffd0d89f6221e4a2aad61b699d",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-17-meteor-m2-3-rx-970b46d8c0fc51199854.png",
+      "layer": "assets/skycatcher/coastlines/1ea57f27eb888884fe65dffd3a8fe797.png",
+      "width": 1500,
+      "height": 1255,
+      "base_sha256": "0be73c1fa9b4f696173da1c28bae163fd6336be2abd0cc468e9fa0f41c9e156d",
+      "layer_sha256": "312bdacf19849a4e293243d90936ac1cdc96266478ade9435ef588449e247e41",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-17-meteor-m2-3-rx-b06586876497ab82053e.png",
+      "layer": "assets/skycatcher/coastlines/7fb2cabb1b9e241454417e5f2a6cb6e9.png",
+      "width": 922,
+      "height": 1500,
+      "base_sha256": "d19bfa8b63746b00f72e6fc52aa9b993f12701752abaa81ecf990dfbf33ec207",
+      "layer_sha256": "039ffdd8b911f9d128a258093aff81d0fb1c18dcfbb5c24f0511cd314f7db52f",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-17-meteor-m2-4-rx-05332c0dc8a882c4d0f1.png",
+      "layer": "assets/skycatcher/coastlines/e2e93b735aac4e6653b4fcc6537f12dd.png",
+      "width": 1361,
+      "height": 1500,
+      "base_sha256": "3731ac2835f1bb85a88fdf77a59362f8b4f680d68860eda800d75dc77b50d792",
+      "layer_sha256": "9155c27f6755ba1a3f71ba05c66e8745cf28c724277a51294e800f0fc4f2e7e0",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-18-meteor-m2-3-rx-54c8ef07bad8ca45f135.png",
+      "layer": "assets/skycatcher/coastlines/001b21e64fefcd4cb2c9419a46a1f9f5.png",
+      "width": 1278,
+      "height": 1500,
+      "base_sha256": "39a91a1c91b5bb27cd7376c79db9c83f8f6362c0913ef95ccfb89e9824819f22",
+      "layer_sha256": "008548636cc116016649a45dbb1c9786d3b0827845a84e762731408423d0c7c0",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-18-meteor-m2-3-rx-b847b1203c5a54cc5ad4.png",
+      "layer": "assets/skycatcher/coastlines/00f2fc08358f9b8a2b2194f184294e56.png",
+      "width": 1500,
+      "height": 1224,
+      "base_sha256": "21101166eaa8894ce840c0c09d94951d5a99a37fdf893c5b3b34907d5eb0243a",
+      "layer_sha256": "efc7c011f7664330e531910663ad3508af60d32c3ab69fbb324c11ffe61dcf4b",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-18-meteor-m2-4-rx-26603fd70b97dded5fe3.png",
+      "layer": "assets/skycatcher/coastlines/c91e8108caa914aeaa8e0e77fb78baba.png",
+      "width": 1500,
+      "height": 1263,
+      "base_sha256": "2cdf0e8fb2ed90b66a3046572b0cf546c770e80f696414d1f81fc4096f41cd74",
+      "layer_sha256": "97506078f1603ce9f6c13bd3f4087b94e51cb8508281e47b4c58bad4cdc2b7dc",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-18-meteor-m2-4-rx-587019a8616998e2c654.png",
+      "layer": "assets/skycatcher/coastlines/a1a90e0d0a9add21a2b7cd05a1927caa.png",
+      "width": 1307,
+      "height": 1500,
+      "base_sha256": "ffd8c00fb570e9de0dc4658c459bcf9af349c5d6d1e6bd3658b29d0eb9e0e017",
+      "layer_sha256": "a09a4af33bdd18520a5b7ab1eaf078d80893bb53342fed88b04beabd60f56619",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-18-meteor-m2-4-rx-7b7c68f855f1d6950d4e.png",
+      "layer": "assets/skycatcher/coastlines/0ef70404d02970f10d1f85d50d2565e8.png",
+      "width": 1500,
+      "height": 1117,
+      "base_sha256": "8c126223c248cd41a0e22f7e15531b2d60a01fdeea398db977136d0e78cae4a7",
+      "layer_sha256": "d49d61503130e8e606b2beb2a80153b8fe4b91b6ef0cfae8807529a9b2b15262",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-19-meteor-m2-4-rx-23c2beb32c631f83e1a7.png",
+      "layer": "assets/skycatcher/coastlines/254a6b318ec9e2c4f1202e9f1bfcac83.png",
+      "width": 1210,
+      "height": 1500,
+      "base_sha256": "ea4477e0d4da72d5ad244b638750c25a5109c1314ef4c15786c2e7879cd3e7e2",
+      "layer_sha256": "0e081bf08360b4d95d2b543e6a166707b63dc93a9b80d75689d614d3612a1cf3",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-19-meteor-m2-4-rx-4f6bc4933922aac5290c.png",
+      "layer": "assets/skycatcher/coastlines/005b25563d373383458e4e75b86b8bc1.png",
+      "width": 1420,
+      "height": 1500,
+      "base_sha256": "eb3d314f9e0e029cd9c8370216f5ef099b91d5f4f305788e352623a64d072131",
+      "layer_sha256": "e18b3d6f38071590ad8292ffe064172d6c15aca29b62f09527ac0c05aadaf962",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-20-meteor-m2-3-rx-46ee1f972102931fa555.png",
+      "layer": "assets/skycatcher/coastlines/100291f9afdbc6373911e5464d94348c.png",
+      "width": 1500,
+      "height": 964,
+      "base_sha256": "78314859b2130c683b752884a656ff2a2efd4c53e7a2b4411ade5ab80b3b82c9",
+      "layer_sha256": "08968a985bc9618df2b0911c1631eb72efa789a46930535bd8c2ba429207c3e4",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-20-meteor-m2-3-rx-a6c4f45fdb4d5278d082.png",
+      "layer": "assets/skycatcher/coastlines/0087c403b9d4c9d3f5a837caef993504.png",
+      "width": 1500,
+      "height": 781,
+      "base_sha256": "005c7835cccc1232259912f5ac15b6edb6d783aea0e3f60934795de3957c31b4",
+      "layer_sha256": "3794b2f75995706a919f386b5fd59248355bb85828ad7a8df655a6eb7bfbb07b",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-20-meteor-m2-4-rx-b06db2db5cce8dc94056.png",
+      "layer": "assets/skycatcher/coastlines/6a98edef2029275a39b315f10f1e78c9.png",
+      "width": 1065,
+      "height": 1500,
+      "base_sha256": "259374370a173282fcf3a4d6254028b4cd425cf5ac6ae22c162dad4c02ca1e27",
+      "layer_sha256": "f01fe3e5b2f8481b36b5dce353b65a0dc82093d5712de1ecba14695baa1bf040",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-20-meteor-m2-4-rx-c405d2a350af91e43027.png",
+      "layer": "assets/skycatcher/coastlines/5df1a590b68e81d6fb174e92e05ab5ba.png",
+      "width": 1157,
+      "height": 1500,
+      "base_sha256": "2bc460629285da41309d5d891569575b14a5b3634071d2af03ab9205c89b9fd2",
+      "layer_sha256": "47d0d3053495e5383f948f973b64f6cdc2793a0f09744cac64203121ab38f674",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-21-meteor-m2-3-rx-035f4ade5358492d2c6e.png",
+      "layer": "assets/skycatcher/coastlines/6885a296f547bd1f16fc0603a3c90f49.png",
+      "width": 1307,
+      "height": 1500,
+      "base_sha256": "8840606da0b7dac7c989d88182f47a8f6babdfb737236fce1feebc800956dcc8",
+      "layer_sha256": "f1a5491374991c3a51a1b3ed44f30333ea4b0286a70a7512df01115b01f3bb0c",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-21-meteor-m2-3-rx-c556b2dcbcedf47675e2.png",
+      "layer": "assets/skycatcher/coastlines/d3063300d000d48d322b334252ed9399.png",
+      "width": 1500,
+      "height": 1332,
+      "base_sha256": "56334e58651925f5588c456eb7bcb14a449dd16c11f87608bf85e9af95f93af8",
+      "layer_sha256": "492158c4a07b211cf06c3c667b075c58e722d45ef218310e3fdb91cef40a9178",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-21-meteor-m2-4-rx-3d75159cfab5bcf5d176.png",
+      "layer": "assets/skycatcher/coastlines/627ea365d6b3b308256136ff214375e2.png",
+      "width": 987,
+      "height": 1500,
+      "base_sha256": "9a2a584a0ae94159bfc084004c13beea12bcea567de57201f7b30f3441665553",
+      "layer_sha256": "cde6312d60763482321b312faf67a471ceff98d814b6fac3e8a32f2d54a780cd",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-21-meteor-m2-4-rx-a3b81a1071850c2c9831.png",
+      "layer": "assets/skycatcher/coastlines/c9a86a68d8f39a5ddf9cc74d901611d4.png",
+      "width": 1081,
+      "height": 1500,
+      "base_sha256": "11fee3ff3e0f5e79a10f9174e150920ad3fa8ed86417b8b53b190b17e5012306",
+      "layer_sha256": "562607a1b74a9b169f8d9e56a74dfd010b5ba6cc3cb060cd209838a26d709729",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-22-meteor-m2-3-rx-5d06ea9088490fe9c446.png",
+      "layer": "assets/skycatcher/coastlines/76f4837175f5945c3c94ad96fe592e78.png",
+      "width": 656,
+      "height": 1500,
+      "base_sha256": "4361381324db5a2e8509aacba741b42d54091a6e9924e63a1568fcb491d88a7b",
+      "layer_sha256": "e23729c96c77f0d221abef3330197d9746d6f3f32bf48dd30cb840f39e7d3567",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-22-meteor-m2-4-rx-1355273ab077cc00baff.png",
+      "layer": "assets/skycatcher/coastlines/35244c7a785cf4da6e0bc046509d6c1d.png",
+      "width": 1069,
+      "height": 1500,
+      "base_sha256": "c58eb27d32fbc2563063d59989fbac81da1ad305aed2d01de63b3d4d92c588c2",
+      "layer_sha256": "295d2d8d66057852eaedbfa4f6979d553a6db2aaab0aec0bbf4b769f0f21b0e1",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-22-meteor-m2-4-rx-a6a8c62d94a1a7153e17.png",
+      "layer": "assets/skycatcher/coastlines/9ce665accc2eff81a5131d3e8116bd2b.png",
+      "width": 1500,
+      "height": 1339,
+      "base_sha256": "0bcc0807ac301704bca1fd56216420be8ec2f82ed6829c637f5139d1d2cd3911",
+      "layer_sha256": "1a97b1c8b6ef108611834e95e88295ed10128eef6c4fdcebe28e300aceeccd7c",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-22-meteor-m2-4-rx-ae655d3e3f8187f406a1.png",
+      "layer": "assets/skycatcher/coastlines/1f43522a52155c913570c2df4de9cb31.png",
+      "width": 1500,
+      "height": 941,
+      "base_sha256": "d0031260effddb0f66fc8b2dee2648a47b6692019eeadfecdd1142b0a5e26ebb",
+      "layer_sha256": "d553e0fa10c7478e04557dabc3b397680df7b363073d798f9a0aec47641fd582",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-3-rx-082b970467a412a08921.png",
+      "layer": "assets/skycatcher/coastlines/ec1317bf50223e229b874a180a4ecde1.png",
+      "width": 1069,
+      "height": 1500,
+      "base_sha256": "0a5ac16d52035c399b2d4e908782b91667c99a6b0f20b0145e24dcd4d0481c3e",
+      "layer_sha256": "82b06f4008e04b4996dc68748a17a012b571723c0dfc93f8516e020668ce6b34",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-3-rx-794b6d65a1d95cee38b0.png",
+      "layer": "assets/skycatcher/coastlines/1509b8e0f9580d0f6a48238332c3573b.png",
+      "width": 930,
+      "height": 1500,
+      "base_sha256": "47514e688a0658bd55eb4c980fbe3b264886924df5a17bf9cc622b303a22d1bc",
+      "layer_sha256": "ff4e9ef7960029567d1f04e062956029cef20b75e4d864274ea0bc179cdf21c6",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-3-rx-de7e5b49cdd02ae782e0.png",
+      "layer": "assets/skycatcher/coastlines/3b46e2f28499a79273db774d69c6f31b.png",
+      "width": 1500,
+      "height": 781,
+      "base_sha256": "eefbf137f7d38e72ddd7ed83ae5b3335b736fa67e2c689631f0b72042d6bd905",
+      "layer_sha256": "df432823540ca1c6e54e42e2dd17df735de68dc00507edf97e00f08aef798533",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-4-rx-86586107d50c50467d7e.png",
+      "layer": "assets/skycatcher/coastlines/953d669e3547e9634873709bc10a2139.png",
+      "width": 1241,
+      "height": 1500,
+      "base_sha256": "5f26e3d77e7ea0df3c37498f61bf33f549b3d138d2781abf04f91987b2a657f8",
+      "layer_sha256": "627ab529640472a65cf073e618b48553ee6cbb4a082831199de4d10459dd17f2",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-4-rx-99404bccff83109bf59d.png",
+      "layer": "assets/skycatcher/coastlines/dcd1c916560f82f890772ab0bff08315.png",
+      "width": 1215,
+      "height": 1500,
+      "base_sha256": "b5f4b3ea0c1364301e7cb9738e26eb3ffd3b9b0df9e5dbf17072000bb30ba9a1",
+      "layer_sha256": "1a9cfef3a164c6f1c348e166372b9cf55f01a2494138f11956e01efebff4d4e9",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-23-meteor-m2-4-rx-ba0517476e7860c3740a.png",
+      "layer": "assets/skycatcher/coastlines/dc0be9d28c84f9c87a490bc79398f0e1.png",
+      "width": 715,
+      "height": 1500,
+      "base_sha256": "a0f2407e79ca8bff89b6cff535fbe1bf6489553b190547d9de13cbcbdb9dad73",
+      "layer_sha256": "bcbbd2ead58a9ccd34d2359f4854b022c240ff07193bf61765685df8b17f4743",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-24-meteor-m2-4-rx-5d59a76d3363e918a6d5.png",
+      "layer": "assets/skycatcher/coastlines/25df7a3c7543fe09d3ced0f07df6b344.png",
+      "width": 1500,
+      "height": 1309,
+      "base_sha256": "f6e39b36aee133e6c3e0b4e60354f5f78c16da525eedc801251e5679711dc42c",
+      "layer_sha256": "7378b10fe390bc95a69d07058617fd9d43d0cc03ac6ad41b157029302b58265d",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-24-meteor-m2-4-rx-6554a57a83e28dee69fc.png",
+      "layer": "assets/skycatcher/coastlines/c4eb8490a625ae8ff69983c9b2dbb8c3.png",
+      "width": 1195,
+      "height": 1500,
+      "base_sha256": "1a33aabf589cb9314c51aa7ed02cbf2a01541a501740c20416378dc48c8849db",
+      "layer_sha256": "e56a9da7c02022074f0862babb34bb9d10d3d1fe75ec28f9bad3a1753adb4e41",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-24-meteor-m2-4-rx-8d4b1d6b7015e5e608ae.png",
+      "layer": "assets/skycatcher/coastlines/4d1b0f64c4c37892f9ed1b3a574ffcce.png",
+      "width": 1032,
+      "height": 1500,
+      "base_sha256": "08f0ff1d277f6ea3e41ed545c49ce05ce2410044b16e977b4a39e4feb80a7878",
+      "layer_sha256": "b148dfb5552ce0204dca7c91e0d9193ec8abb3c4c3ab602884c92e89ee39aaee",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-25-meteor-m2-3-rx-01c24652931be3f9b733.png",
+      "layer": "assets/skycatcher/coastlines/3027d1d6ce4eae47e168b0931f724276.png",
+      "width": 1500,
+      "height": 934,
+      "base_sha256": "ef9e672fb7949fc1e60451dd73ebe1b54a01e38af5aaf9f7b358fed8084140ca",
+      "layer_sha256": "0f76547556096723fd45c6877b1e341fd744bd6c5e266eeb979029c92de087cc",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-25-meteor-m2-4-rx-9625e447dfea7b45848d.png",
+      "layer": "assets/skycatcher/coastlines/c72bea7c672a63d5a2a35663ca4a1cf1.png",
+      "width": 835,
+      "height": 1500,
+      "base_sha256": "30d87524122bf02105bae9b6747bd30838cb3c63367ff88989394774794aa359",
+      "layer_sha256": "f8d8b23e450f68e44cccfb5124d0d76498a20141fd8fd59f2b986b25bc2e7f5a",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-25-meteor-m2-4-rx-abc70c79c721519e1a73.png",
+      "layer": "assets/skycatcher/coastlines/efbd3adab2f4f16cb45a59ac4c509e52.png",
+      "width": 1336,
+      "height": 1500,
+      "base_sha256": "3e0e5eefecf43fc7f2e4113344183935cbf99afc7c4a3cb3d2c7527725410f87",
+      "layer_sha256": "3d6f06cd0c41d649168a7fd8f4b021a2eefc9030b312a7cd94faddfd216b748a",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-26-meteor-m2-3-rx-4bb930734124f7f5a3a8.png",
+      "layer": "assets/skycatcher/coastlines/5c78e523f09a1f63aca0402d9cecf072.png",
+      "width": 1492,
+      "height": 1500,
+      "base_sha256": "77e62c1a1c31fe98e33174f95cc271a09218be381933fc93f99694d20770f36c",
+      "layer_sha256": "b00c9f0c7c0dd36faffd93289a77d99f38bc2863f960f046f4f52579242f7c13",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-26-meteor-m2-3-rx-b3106893dad742b922e0.png",
+      "layer": "assets/skycatcher/coastlines/c4903354456f223c1da8eab508c7e909.png",
+      "width": 990,
+      "height": 1500,
+      "base_sha256": "5ffc45ef18760278c50b1a508e5cef69fa1343186e45ac7a85b6a4c8dce82b3d",
+      "layer_sha256": "afe6cbe777b33f07324976c5fde07f24346bc6b2ccb7e0fe30aa333556ee5f1f",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-26-meteor-m2-4-rx-4da73b57e46885e8e1a8.png",
+      "layer": "assets/skycatcher/coastlines/bad67b16c2a6d275cf38dfb295e4d94b.png",
+      "width": 1500,
+      "height": 742,
+      "base_sha256": "1423cb0c75f00f62ee4a31160a250a535acf1ae0d719d247debb57e8a9eb3a1b",
+      "layer_sha256": "ddb93635f0481dad1c404713b964f0222bbe7fd27146fe8e996b946115764388",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-26-meteor-m2-4-rx-5d78656349645b96d84f.png",
+      "layer": "assets/skycatcher/coastlines/e7442f93580975dd300cc86f1f3f0c8a.png",
+      "width": 1126,
+      "height": 1500,
+      "base_sha256": "906861fe20cd49351ca07cfd675628baf4fb2cbdf2b67043fda02e803c7bfc69",
+      "layer_sha256": "3bc061dcd3c2e476826d08739736346b5b878a93cb8d1db6cac7ef235d208f67",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-27-meteor-m2-3-rx-5cd5a149e3978751ed69.png",
+      "layer": "assets/skycatcher/coastlines/11dc29a43b9ee409983e9c0aa03f2bb5.png",
+      "width": 1007,
+      "height": 1500,
+      "base_sha256": "397c5e85523948348df5e1f1ee33d6170de823df2656cab56074611bb10947cb",
+      "layer_sha256": "2b4064374e898e7826da5e82096e19b72fc4905060f9fd490998ef51554fe3ea",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-27-meteor-m2-3-rx-e4e56a66c1f049560a36.png",
+      "layer": "assets/skycatcher/coastlines/bc178bbd9ad697791aaa42420ea3a847.png",
+      "width": 1500,
+      "height": 1454,
+      "base_sha256": "ba966d532afbfceff04e07d296bd7e1e432725d3470383df39afe7b47966ad7e",
+      "layer_sha256": "28f93d0628b77ea125b454c7b5fe81729529ae66b206097001c597576dcacd4c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-27-meteor-m2-4-rx-a4598e6f851b391f34e5.png",
+      "layer": "assets/skycatcher/coastlines/629f31db41eecf0f4fdaf400aa6321c4.png",
+      "width": 1318,
+      "height": 1500,
+      "base_sha256": "a9eb954890cefc7b0daad000ff702a8b904c93dbd06bd88f8d19a96dd8f1c9bf",
+      "layer_sha256": "27808e38ffe8bf265c8113d0adabe062399194e7142730e9d338934d3b793baa",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-27-meteor-m2-4-rx-a7216144ef2f06c3a18b.png",
+      "layer": "assets/skycatcher/coastlines/14b1ae6676d8d85a447fe1c7d970725e.png",
+      "width": 1273,
+      "height": 1500,
+      "base_sha256": "20069974aaa8472bb453d6b85db71a1bbae0abef96fcf5a4489ef0e420ca90bd",
+      "layer_sha256": "dd773c9b1461db6f09a76cca95c65a267fd434646e117436951d9c3df075d9fb",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-27-meteor-m2-4-rx-f4d1b316261880439fe3.png",
+      "layer": "assets/skycatcher/coastlines/cef1cc538e16e79283d79911715efca7.png",
+      "width": 1077,
+      "height": 1500,
+      "base_sha256": "9bceb4be1ae2ecdabc914505d44ab2637dd1b3b455e8faa1bc877a35e4f778d8",
+      "layer_sha256": "e7b48d66e379945b0eac6fcfb62fb674af1e3391876a7ff1c4824ad0ae5fe840",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-28-meteor-m2-4-rx-0474fa2302fef390b5df.png",
+      "layer": "assets/skycatcher/coastlines/4e64b1f84ce1ea52f6ac4691d932f3f8.png",
+      "width": 1246,
+      "height": 1500,
+      "base_sha256": "922cc78dba5558888e8ba2fa62299c199e9016d6599b4c1b74cb6cf9133baa0d",
+      "layer_sha256": "e9491b32d74a7f8a9cecffe4f4676e167c55ac42a7435136ec41828776f8dfd2",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-28-meteor-m2-4-rx-35ce10c7d47f589ac818.png",
+      "layer": "assets/skycatcher/coastlines/cad1fb3e565f3b05f7af2ae1b861e824.png",
+      "width": 1500,
+      "height": 1431,
+      "base_sha256": "acc3a4bae8be1604b2f23ee6b67fc908c1e42459a9c5d0e47c5f1d6677c1bdc8",
+      "layer_sha256": "5d5b34ddeb970f05568b05f71ce567738f7dd6da3d3ce5db9946d8bf567eb224",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-28-meteor-m2-4-rx-bc316b86bcd8347a483a.png",
+      "layer": "assets/skycatcher/coastlines/d4603d64460373c2a00feadda6a314bd.png",
+      "width": 579,
+      "height": 1500,
+      "base_sha256": "adca1bfdb34e5447f4429998f8e87cea9f3b8f8b24a99769541d3c0485e410eb",
+      "layer_sha256": "85863977f2b4c1061f21e733423fd354cb6d2b87576377ebcf3a339ab92867a4",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-11-29-meteor-m2-3-rx-822ad2a078caab96b783.png",
+      "layer": "assets/skycatcher/coastlines/2ad1dec4d2f61c2440d1dc2043eb4215.png",
+      "width": 1500,
+      "height": 781,
+      "base_sha256": "b7eabe5a13c5ce7f3ce599defe875b061dc41c157a6518d4de30da454ec1b337",
+      "layer_sha256": "8bc2c19421fcd0178335e923c97bc8fdf7b0e775b51a3fff9c847edc1406db3b",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-29-meteor-m2-3-rx-ef37d31b2ee937929c30.png",
+      "layer": "assets/skycatcher/coastlines/670d0f98429c2aae5c5849b4e8f3e19b.png",
+      "width": 1007,
+      "height": 1500,
+      "base_sha256": "526bb97a7574616999aa897240db6db5890ffa3a557732b100d2c362f5756453",
+      "layer_sha256": "82547a24fb09521e7830f133bdf049d78e1459952e23d3c5ac83fa75dc4f5747",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-29-meteor-m2-4-rx-10a7736576d2ea01677e.png",
+      "layer": "assets/skycatcher/coastlines/70aa205b06195caff9bcd6bd70efdbc6.png",
+      "width": 828,
+      "height": 1500,
+      "base_sha256": "bf58d8c8f0d1b1ed516ced15f95371d42bc5537693350113bb8bdbddb22ddab7",
+      "layer_sha256": "885f5281d9428e2a139e6ecfb8615da4623f6fe23530901959aace1d2630336c",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-29-meteor-m2-4-rx-1ba7d67ad2cde901f5de.png",
+      "layer": "assets/skycatcher/coastlines/c2fb3bee45f2a53d755494c8624b9e9e.png",
+      "width": 1500,
+      "height": 796,
+      "base_sha256": "3c0ad588833d316e613e2b8d66ffb337824fbfa744e6714fa16b92f1412c0dbd",
+      "layer_sha256": "64fc56ea220bcb8b3cd14a8a089864244020c254c1d0275d4c55bc6a9ebfefdb",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-29-meteor-m2-4-rx-b0d16e278db44c8873b3.png",
+      "layer": "assets/skycatcher/coastlines/437f9333d5e0f1c8bd4b999f0b4df9d3.png",
+      "width": 483,
+      "height": 1500,
+      "base_sha256": "29502447eb26000be10844e7aefec31621c094e18e49fbcca73b68ea9221ad7e",
+      "layer_sha256": "8798d0a789b28804807f2eb7bc941af8fa2c4215fc03a7a8a469de94987f0531",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-30-meteor-m2-3-rx-5b4f5a4f9ef5bfc3e852.png",
+      "layer": "assets/skycatcher/coastlines/6140741d7f13c82ea79ed76fa9d8c457.png",
+      "width": 748,
+      "height": 1500,
+      "base_sha256": "23f30a11282251c372bed6c4233491cc803ef3ad21379df01d0c5ec1c69fa101",
+      "layer_sha256": "c87c968d20db26c0b2f057a5e2fd744e400858d07b4010bcdb5d822631969f56",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-30-meteor-m2-3-rx-fc3927985a32019a75d0.png",
+      "layer": "assets/skycatcher/coastlines/c18d71aac42082e5d637af1a07a77301.png",
+      "width": 1118,
+      "height": 1500,
+      "base_sha256": "fa351adc3f2ff1f03bfd9b9859c7d61e0c97d8b77db19c405aa3af85e70ab95b",
+      "layer_sha256": "b3f2ab24da76832728fd8bfc70752269bd4297ffbe7fdd58435a7cf6ce93d7eb",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-30-meteor-m2-4-rx-e2c10915be393a267ef4.png",
+      "layer": "assets/skycatcher/coastlines/a89c321109bb476414d78225b63b589f.png",
+      "width": 1500,
+      "height": 1362,
+      "base_sha256": "9a4bfd6f57a2a88a87e68b7b56dda64e3a5805c50305e15c4e294a5624ba066d",
+      "layer_sha256": "bc0e539fde1b970e243a78f54be9bdb98172dc2262ac53e07617610340944ff1",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-11-30-meteor-m2-4-rx-fe12ee3ed64526db43f6.png",
+      "layer": "assets/skycatcher/coastlines/85e904d0cdb252a5a1efedac30353e73.png",
+      "width": 487,
+      "height": 1500,
+      "base_sha256": "db8af7606fc1dd647e89dc785e689effdcde2b306543678a78d96c7beab6fdf0",
+      "layer_sha256": "eacf4be47c50bfbe2f3b5c9fc163e4aa408a82a365901aa7c21f30d9fbe86982",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-01-meteor-m2-3-rx-a490a4500cb957241360.png",
+      "layer": "assets/skycatcher/coastlines/32aec4325f6323f18c4f3094d9e63b08.png",
+      "width": 1361,
+      "height": 1500,
+      "base_sha256": "50808711e67a81de12715f759968ac83820fc2a65acae1a96f355551fbfd97ec",
+      "layer_sha256": "2f898822e0183b400e2276cec677149e0f47c7e41dbb6383c50ce692318e22a8",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-01-meteor-m2-4-rx-d7e1672ad7cb29ab83ef.png",
+      "layer": "assets/skycatcher/coastlines/455ccab9c05f685fd6e084b8076f7873.png",
+      "width": 1097,
+      "height": 1500,
+      "base_sha256": "3ca74f673e859f497acf3aa60b694506a72bd014d5fefb087f900e5fc7c4da14",
+      "layer_sha256": "4cc8085f17ca9880327d85034b7776d7b06eace4b31ec7f5b42ea091832be409",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-02-meteor-m2-4-rx-cc585caede9b1581fd31.png",
+      "layer": "assets/skycatcher/coastlines/8dde10dfc20307041a00bae08e543f3c.png",
+      "width": 1500,
+      "height": 1194,
+      "base_sha256": "abdc80666aaff7d8d0bf85f49c259d4ff37e2365148e1fccac4246d09c7ee0e0",
+      "layer_sha256": "da5eb13bb7286120012aefacff5abb2400ba99e6fb9a31280111a2306c38851e",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-02-meteor-m2-4-rx-d354562605558351349c.png",
+      "layer": "assets/skycatcher/coastlines/7abecddfb74a04b721aa9e164c7f4663.png",
+      "width": 1500,
+      "height": 1324,
+      "base_sha256": "2136178a79ea79dbb6f111a55c6e8da5d3b947acdfe5580dd39e9a4801df8cb4",
+      "layer_sha256": "0583e8b3d9e756e87c219a838dbd72e179b1719746515c01aa8eaa39667e0684",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-02-meteor-m2-4-rx-fe813b57708168a1d447.png",
+      "layer": "assets/skycatcher/coastlines/23d2c4df5046f957e7886a1eca073fdb.png",
+      "width": 1500,
+      "height": 1179,
+      "base_sha256": "ed834640bf29ffe9566b1883d1e0e2900baedd3889ad3d777f6b59ac993cca39",
+      "layer_sha256": "dd821b0c891dffdcf7cb94c1f37495a5a46ea9c786285ce95037c5d1a0ab6095",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-03-meteor-m2-4-rx-88e8d21cae25d22b598f.png",
+      "layer": "assets/skycatcher/coastlines/858258e1d95e1bc36aba9560b3e54ca0.png",
+      "width": 1144,
+      "height": 1500,
+      "base_sha256": "568dfaf30f986f24eedb31ba9d4d6f74eb4756155e7d53d685d936d5061168d6",
+      "layer_sha256": "649a13ac30153be11e7df16a27ecf51b02c698aa1e3ff737f52a2a911eb20deb",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-04-meteor-m2-3-rx-e59b0fe34b79fd574ece.png",
+      "layer": "assets/skycatcher/coastlines/177606f417f920df818708537be9f448.png",
+      "width": 1500,
+      "height": 467,
+      "base_sha256": "d4ef50bc021c23b03eea2c4c6ee5ebdf2caf38670476e520fa738ec4277ad712",
+      "layer_sha256": "796569ff77f0d99a767769721af37d16b1af46aab42f384b4a771ef5b1a54437",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-04-meteor-m2-4-rx-4237584cab0edc7c8300.png",
+      "layer": "assets/skycatcher/coastlines/f03a3f30a844ba418e26092ea026a6c3.png",
+      "width": 1024,
+      "height": 1500,
+      "base_sha256": "e313f545e2e733066c57fa73facd822d1dcb65b2dfb86772bca4dcf28630c18b",
+      "layer_sha256": "5929278cb9a8d88028aaa2f0147a6ebbf8b3e03c0aebec965052b5024441f2f5",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-04-meteor-m2-4-rx-f62a3c069c21a1248435.png",
+      "layer": "assets/skycatcher/coastlines/7affcef82d7a9cd0e23d71e670ba5d2e.png",
+      "width": 1441,
+      "height": 1500,
+      "base_sha256": "a4121b4bbbd0f761442c48997580bb80e0a26b71e5e1a7da306ac79961479422",
+      "layer_sha256": "c55666615aa0e4d46d643e5f4dee2ee00d40ea22c4a1712c41d92dc83c96cb28",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-05-meteor-m2-3-rx-7448cb576bb05a240561.png",
+      "layer": "assets/skycatcher/coastlines/ba98c796c40076110d64a28d251d393b.png",
+      "width": 1500,
+      "height": 1202,
+      "base_sha256": "9d69d2f2e8039929735d7e5c2512ecda9e4b2f600ff3fa718d222d960e9a1b85",
+      "layer_sha256": "2d35468834d27f59baaedd9dca4097fb8ec9fee881968b05bc03b2172ba7d6dd",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-05-meteor-m2-4-rx-5e02ad98268a727c7672.png",
+      "layer": "assets/skycatcher/coastlines/565dff79ce4f012a7df629027d92c753.png",
+      "width": 1500,
+      "height": 444,
+      "base_sha256": "182212acb2e95c15975c052b820f20e2effbf0f7e99521603550cdd9c1464384",
+      "layer_sha256": "46f2f71694ea8aed35866234872891ce640d2fe22b116257466fe9a3bbc7b733",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-05-meteor-m2-4-rx-ae520c5a7aab049fbc2c.png",
+      "layer": "assets/skycatcher/coastlines/b59b81424d99e27736bbdbb0c9de6831.png",
+      "width": 1089,
+      "height": 1500,
+      "base_sha256": "3a4d9a7787a05d137a296ccffaad1fed060a9bd801e3c6475094597fe435914c",
+      "layer_sha256": "7ea3047f2636ca22f63859134c16db9f32fa05dd810ae3ea5e7643fed6c4c8fc",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-06-meteor-m2-3-rx-f84347700a8fd46ff71e.png",
+      "layer": "assets/skycatcher/coastlines/1adbbcd6975b87143c239d8481eb36a3.png",
+      "width": 1500,
+      "height": 1048,
+      "base_sha256": "20e9d8928909a73ed7fea878cdc3b651d0b84626335f5cf94072c17a695404c2",
+      "layer_sha256": "a36c49884337f4193a30c863ed8198715df452cd63aaa925f0c5ee2a5280e321",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-06-meteor-m2-4-rx-5cbb0fa3e2fd2bae85f1.png",
+      "layer": "assets/skycatcher/coastlines/b596e86954fa9e1248fce71005673b72.png",
+      "width": 1148,
+      "height": 1500,
+      "base_sha256": "b7d393002823065670295f1a44ac0058754adca73fb7c8cf8d63e1b57937cc9e",
+      "layer_sha256": "4c9c4ab8534030811ce80bb88ef639c8cd0d217ee4f862d0b5e7f80ea4700ea1",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-06-meteor-m2-4-rx-c910b9dec8240b7b4e58.png",
+      "layer": "assets/skycatcher/coastlines/aab25e4e688683c8b34f6351194f6de6.png",
+      "width": 1500,
+      "height": 360,
+      "base_sha256": "70676caffd5a6ca681cc3d22ae4f25242fcf92aa3e3a3b79e3a0cf465c89bab6",
+      "layer_sha256": "d81f4adaf0b4fbe9530c688dbd015f9b5e747ad6f2f05cae4c6350694fbc96ab",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-07-meteor-m2-4-rx-38f0fcfc9dc756acd5fd.png",
+      "layer": "assets/skycatcher/coastlines/e1391dbfff8233710c23c4e418fb0a71.png",
+      "width": 1500,
+      "height": 1148,
+      "base_sha256": "07e235abf4e8a4ee876d08684dfa69dacc2a54867f7abd37872263a898a3ad7e",
+      "layer_sha256": "afa8a945b203a6d898a94fca390e5004e839181e98bb6e88c991c26e6b8180c9",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-07-meteor-m2-4-rx-a62a523d55155d75a516.png",
+      "layer": "assets/skycatcher/coastlines/e4cf459f480321c905dc8c77103c6fd4.png",
+      "width": 1114,
+      "height": 1500,
+      "base_sha256": "4023eaaddbcc40567c37a9ff2ec9336f73a71bb93a124c1b7a65da185e666e76",
+      "layer_sha256": "37f0112449503b7452e3a8390e1ba3c3b0749b96f5fad56e025912809453b7f9",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-08-meteor-m2-3-rx-55e87342bd4a3cc204de.png",
+      "layer": "assets/skycatcher/coastlines/5e620296f4b236ba93a24db6cb21318c.png",
+      "width": 1077,
+      "height": 1500,
+      "base_sha256": "3d3970c8f16c2a06d2c0a715facecf228f7c0affec4b197a8efa2d3a5e862653",
+      "layer_sha256": "5502eea56753cbe401448d8ab49e478a02c9f66bee2ade23c38ade6bd087ad56",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-08-meteor-m2-3-rx-ac778172ef6a8a05f247.png",
+      "layer": "assets/skycatcher/coastlines/930ea764149ac0159c0ea965ac1f80a1.png",
+      "width": 1400,
+      "height": 1500,
+      "base_sha256": "5508f1e109054a609728e07c222cb696230950b9e2aa091330b3c7c9554184c1",
+      "layer_sha256": "6f6ef86606ec5ad550e1c646411f5960416dddb4e282bb794fff7cd8e8d64c1f",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-08-meteor-m2-4-rx-02c4a746ec7ed634b7ee.png",
+      "layer": "assets/skycatcher/coastlines/c0e17ab0e353323e6fdcee8a78a8a781.png",
+      "width": 1007,
+      "height": 1500,
+      "base_sha256": "08178b0355ae641efee665033265a0f5aeec4d880c1917fd813b5588a0fc9d6e",
+      "layer_sha256": "db2fdf37a65fdc09dbc864556eb4065b759b8b5842e1f0929da1ce7faeb3ad50",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-08-meteor-m2-4-rx-2468100ac1f018a426f2.png",
+      "layer": "assets/skycatcher/coastlines/1fcc247c90d05b5ca05e9641848ed90a.png",
+      "width": 1190,
+      "height": 1500,
+      "base_sha256": "a8e27960c1e31ea46157e564811e9e94ffb420c2e330a8efb9e6668d7575d16d",
+      "layer_sha256": "5fa642e8595eee2969ace73fb9c8d7bfa5b44d421513a2a0d1073f90e2f9cab2",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-09-meteor-m2-3-rx-836ba4d28004d3f861c2.png",
+      "layer": "assets/skycatcher/coastlines/4caebd57bf165227f67e9f547c883f16.png",
+      "width": 997,
+      "height": 1500,
+      "base_sha256": "be26fbecf9ce319761627eb301051e3b114c146129ce7751cf6fc81a5689b1b4",
+      "layer_sha256": "cc9d5bdb455587e1c19c5ce6fa4fbad074916dfaeaac7e0c0d13550b067aa1dc",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-09-meteor-m2-3-rx-cb10e9669cab6e3c684c.png",
+      "layer": "assets/skycatcher/coastlines/ddf76acd2b4f195b5c80647e60a5a658.png",
+      "width": 1081,
+      "height": 1500,
+      "base_sha256": "a54e72e2f86e73c8bacda07508994e8228e29c0b27f7f7d2c0f997d23242dddd",
+      "layer_sha256": "b043287d45578c5398dc568a681147410ab1e8a30d3b36d9de74c21b0d880208",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-09-meteor-m2-4-rx-c86ff71e5d58796ae9fd.png",
+      "layer": "assets/skycatcher/coastlines/dba9e8678e2784994c720e0f9e7d408f.png",
+      "width": 631,
+      "height": 1500,
+      "base_sha256": "36d587bfe82270d1a1bcefb92c8da9326b8dbe58e7dbd959f0ee606c20a9a2f5",
+      "layer_sha256": "3b8da343e4dfedb80c3c717721ed9234542e746b88e8ee7d856c632822bb993d",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-09-meteor-m2-4-rx-d7ece5d20c59118ce1a1.png",
+      "layer": "assets/skycatcher/coastlines/aa31ec58f95fb26a38fa5c6f96b123e0.png",
+      "width": 1215,
+      "height": 1500,
+      "base_sha256": "929a88ddf8e0a0183ac7c1eb496395c1c045015660117040e707622eb1183130",
+      "layer_sha256": "a5ca22bd59fd6b64b6d9e1bdc9f8c493269110b7de41d5a8e36d0e49bd3c215f",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-10-meteor-m2-3-rx-e148b5f636df08377339.png",
+      "layer": "assets/skycatcher/coastlines/117fd924ef1b12ca86a8ef64f0bf67a0.png",
+      "width": 1500,
+      "height": 1232,
+      "base_sha256": "d50dc0a30ad54142a7d5ffe14fc87b6db29abd325cdfbd67e8faba007b40c30e",
+      "layer_sha256": "2089aa34fc95c315b6321ba3a6c31f14fe0f40b23903e92d34025327f8d63de3",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-10-meteor-m2-3-rx-f17e375c451aea97e22a.png",
+      "layer": "assets/skycatcher/coastlines/b4ca67189e3b3d24a74ae491a6820d0c.png",
+      "width": 855,
+      "height": 1500,
+      "base_sha256": "084614107ed8b4935a456dfe2a176b3738b8e900f136ea6c56d21897d62069d4",
+      "layer_sha256": "1bf4562649e1ee0783206dd4bbef86a40335ab10450a573b48f15adbb85473c5",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-10-meteor-m2-4-rx-0abb0b2584a7f7be4aeb.png",
+      "layer": "assets/skycatcher/coastlines/c72a43eb4bee6755f545131a61660e51.png",
+      "width": 1500,
+      "height": 781,
+      "base_sha256": "1fb918156d958a73be5ff3a2c0a3930019421460b1b2f55aefd5f704ba001cdc",
+      "layer_sha256": "bf6cff6b195354f10bbe8310d686b02541a81ceb0cdb227cfd2e2e79bf4feb0e",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-11-meteor-m2-4-rx-5ea050fd2bba664ffce1.png",
+      "layer": "assets/skycatcher/coastlines/6ca026ed730107667e8664a57fce54b2.png",
+      "width": 1500,
+      "height": 628,
+      "base_sha256": "bf23ca8e2b52e551c5a27ef100d401d03b2c143b14cf248908a58edb48af2ba5",
+      "layer_sha256": "a61ffc4d6cb239e108f740f37a543765457e985a85462a11ff1c6982ebb78cca",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-12-meteor-m2-3-rx-2b83c3f8a48e996e24fe.png",
+      "layer": "assets/skycatcher/coastlines/096b9a1c3e0067e2ebb18c8e0d27d1cb.png",
+      "width": 1500,
+      "height": 306,
+      "base_sha256": "714e5cbc3f6a94df450e4e75399785156b31e516d38ae3a98c874162cfa91787",
+      "layer_sha256": "0fdcbf6dfc1a12d50aa2a59cf73fc9651a877c3067192276cbc839aea6696ac8",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-12-meteor-m2-4-rx-cdb2e6b6c93dd4f64570.png",
+      "layer": "assets/skycatcher/coastlines/b075ac8028cb59aeb9239d6d6e066869.png",
+      "width": 1289,
+      "height": 1500,
+      "base_sha256": "88481eafd6f5b4a6473285ff5a9d41629771c9703eb7594227cb7cbd6761e625",
+      "layer_sha256": "bf306a611c41b2dc54a30058b5882c96d53740613d1c05bbd8c7bdf0844b037c",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-12-meteor-m2-4-rx-f5a8fad6b59f8592d9b3.png",
+      "layer": "assets/skycatcher/coastlines/85b0e6f8fa8ef70333b2e47bff975a88.png",
+      "width": 1284,
+      "height": 1500,
+      "base_sha256": "ed4b946198851907ce8600fb16011e7f2a787237c022e7a6df8a45d78a500f7b",
+      "layer_sha256": "8511d247b400002930dcbbde882f4ec8021fc4fa0e88ecab4cafb22c93a586d4",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-13-meteor-m2-3-rx-830d85799526f835ce54.png",
+      "layer": "assets/skycatcher/coastlines/714905a7e41b7ece8b768f26e6ec0e58.png",
+      "width": 1014,
+      "height": 1500,
+      "base_sha256": "451d77a50de466a49fb176e3a1889541ef06c88ee2db784eb2e32ec69f7a22f2",
+      "layer_sha256": "3504c100287bca449e99692a662674b0106b94351faa78909bb4a40264bb6944",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-13-meteor-m2-4-rx-38c640c3bbe19175960a.png",
+      "layer": "assets/skycatcher/coastlines/ac140218bf250f9e751a344d4eab1bba.png",
+      "width": 831,
+      "height": 1500,
+      "base_sha256": "ef9f31f549ac9a3cdb2b7b078d3cdc644b25392c5e8fe9fcdf688d584edf1a05",
+      "layer_sha256": "570be774dafdf018a3cbe57cb58e2dbe1a7d5531d07da58c482a5afe42af3261",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-13-meteor-m2-4-rx-4653efc7d2ba2d72d3ce.png",
+      "layer": "assets/skycatcher/coastlines/e13698660418a7f1c8c6effe7e99af25.png",
+      "width": 1200,
+      "height": 1500,
+      "base_sha256": "d8a51a7ce8c07b6fad91d59fd74549fbeef171acbe55fac8f6b8a9b9cbfef751",
+      "layer_sha256": "08fcd22021967eec0f08e062e142508ff3621a1168fa585544616c0f02ff55bf",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-14-meteor-m2-3-rx-45eba22c43fc54815910.png",
+      "layer": "assets/skycatcher/coastlines/389791dfc8569a9e801f7dc1283dc0e1.png",
+      "width": 1393,
+      "height": 1500,
+      "base_sha256": "308c405cb1eeda1143fe9edb373bdc281f4914beefc6daf0233d9aeba2b5c278",
+      "layer_sha256": "c2691df48ade2e404faea66854ae8134636b82c67df2a1e1af7a7155b964e686",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-14-meteor-m2-3-rx-b9bf60ec577a99959060.png",
+      "layer": "assets/skycatcher/coastlines/bee1b3e75c1b3a4b5a83d2d0dabca101.png",
+      "width": 1109,
+      "height": 1500,
+      "base_sha256": "084f9ddd8e775ff75332d29adae0a86523782a2de3050a5aa030b852faadd9c9",
+      "layer_sha256": "78b18b2d42f33713bfcc55881bc16ce16d0a0a19d294711bfe3efbc4da82d60a",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-14-meteor-m2-4-rx-3730194da455bd023fd0.png",
+      "layer": "assets/skycatcher/coastlines/1e1b11fe6a3171373880090f49acac93.png",
+      "width": 1312,
+      "height": 1500,
+      "base_sha256": "c1efbd0b059f51d70f9dba69552767c6aa366b582d5ecb866f0baf7de5ea368f",
+      "layer_sha256": "66f94e3f1330a17df600144845cdd74086653e3770465c005449b79c5c1ba3b9",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-14-meteor-m2-4-rx-a8e5ea27d0782c542aa3.png",
+      "layer": "assets/skycatcher/coastlines/e1bd95a390f47d63200d484936673648.png",
+      "width": 1157,
+      "height": 1500,
+      "base_sha256": "94ed27742c08f84bf0efdfacc4924a1f64e83de82f251b58023eb2d07e30c02e",
+      "layer_sha256": "e0693b47f695338e3754456ca18ef7df45e30fb1ad084437d9679079e29967d0",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-15-meteor-m2-3-rx-07d4e68c606962467058.png",
+      "layer": "assets/skycatcher/coastlines/5ec4766d9c5cf9e66e79b560d094477a.png",
+      "width": 1312,
+      "height": 1500,
+      "base_sha256": "12c81ebc91368c1650590573da0086ee35696d5362a682d31b8a0d8dc8db0ea7",
+      "layer_sha256": "e65e53f115e8ba2231d06deb5d621f65fe8f36a1092e16633852c976ca68ea51",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-15-meteor-m2-4-rx-3971a7a256e21815c934.png",
+      "layer": "assets/skycatcher/coastlines/5a28979a8d186736dc46bf30b5324845.png",
+      "width": 1289,
+      "height": 1500,
+      "base_sha256": "721a23d88605c31e136bac943d882c065eaeb09b14f73e4ca9cd9791637a5ba7",
+      "layer_sha256": "f5f33af4fed99e65ef0e9facceb2f434b1f417ae01aeae33223d4bddd73ea5f8",
+      "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-17-meteor-m2-4-rx-bbdcf6d9af3fab2f87e8.png",
+      "layer": "assets/skycatcher/coastlines/51dc7665d7a86291d08417602049a3f4.png",
+      "width": 1500,
+      "height": 1309,
+      "base_sha256": "98268e1defcb8077a8dc218ffc30b57a1940b513c58a6b43166a8e4d25a11c8f",
+      "layer_sha256": "d53eb143dd778e87f7bd324e576c117389cc91d17974540c05c16f56a4664e36",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-18-meteor-m2-3-rx-1fd150da6c7a3b44463f.png",
+      "layer": "assets/skycatcher/coastlines/9cea75598a476ef76daf0ef8bc3b3517.png",
+      "width": 1225,
+      "height": 1500,
+      "base_sha256": "ecbc0870be2a2f84e54fcec63274fae81d89385b282bbfd5f6b398da71f66942",
+      "layer_sha256": "e92c9f8a8fe4f1c23656550396c0048d969886d8ba09af945baa3b7de1c367bf",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-19-meteor-m2-3-rx-6844307ddf681c0d796b.png",
+      "layer": "assets/skycatcher/coastlines/0ddeb03434c87bad1630cce9c6625340.png",
+      "width": 1500,
+      "height": 1163,
+      "base_sha256": "9c78370ccc99f05f84538bbc1ed50d132d1e4b3c8fe683c57b597de8f796c4fc",
+      "layer_sha256": "1ef694f3b893318d615240c1e36b5fedaad0880eacebdf9c362fd664d3c19611",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-21-meteor-m2-3-rx-fdc4f19062b09eabf4d1.png",
+      "layer": "assets/skycatcher/coastlines/0fdf0f394ff436030f3a1cf6a7fa0efc.png",
+      "width": 1500,
+      "height": 704,
+      "base_sha256": "896ada71b7204f8d7c2e148c81285ee7940c3dd54e6ce7938b36d182be01a392",
+      "layer_sha256": "c7f8f4fefac1b2dbaa076e84e1b282e662888085bc955c9cf924be6086e7eaae",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png",
+      "layer": "assets/skycatcher/coastlines/b3185bed8c18adf52d7beef440230d60.png",
+      "width": 2800,
+      "height": 1028,
+      "base_sha256": "ff5f8255266cd761edd4f71a1ecb0fd2e3e56f7b7b303c62c454365bed50e201",
+      "layer_sha256": "6eabc99f32ccba385e2922468820d54ffc053f8fac4c750e12382f36fb8a2855",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-22-meteor-m2-3-rx-5a747fa80253b4353f09.png",
+      "layer": "assets/skycatcher/coastlines/a4fd3fe7e60b3a40f9540e3e1595fa55.png",
+      "width": 1500,
+      "height": 1026,
+      "base_sha256": "fb05a33d7a54629e9f013d99cbcd316da5d4c733a10ece33a4afbe9062c10d10",
+      "layer_sha256": "b1024d78277d73a18e7d2843e8548248b5f4a8913340940b2a6875ce8918a726",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-22-meteor-m2-3-rx-67c21deb72e3f601ad63.png",
+      "layer": "assets/skycatcher/coastlines/60bd2b6d54d891b231e8dd20f38440dd.png",
+      "width": 917,
+      "height": 1100,
+      "base_sha256": "67c21deb72e3f601ad63af367b55d4086d6344a797cee5f264147c5196c1d9b7",
+      "layer_sha256": "738528a78bb9557b2196f4618b5fb99d7ffc30b81f7976132dc1592571baa0e6",
+      "quality": "approximate"
+    },
+    {
+      "base": "weather/lrpt/2026-12-22-meteor-m2-4-rx-e1fc287cf7a6933880dc.png",
+      "layer": "assets/skycatcher/coastlines/5966a2340621398b88b46c28e516482a.png",
+      "width": 1081,
+      "height": 1500,
+      "base_sha256": "c4235cac7b344cd2906a90f7b683e82d91bab36026369f54fc5aebddf83b9e75",
+      "layer_sha256": "71c76c5ca13d5e7e492a55131594e11287aae8b67ca4c3973e397b64df79f5b8",
+      "quality": "approximate"
+    }
+  ],
+  "unavailable": [
+    {
+      "base": "collages/images/2026-12-20-meteor-124-full-preview.jpg",
+      "reason": "fixed-original"
+    },
+    {
+      "base": "collages/images/2026-12-20-meteor-124-full.webp",
+      "reason": "fixed-original"
+    },
+    {
+      "base": "collages/images/2026-12-20-meteor-124-us-preview.jpg",
+      "reason": "fixed-original"
+    },
+    {
+      "base": "collages/images/2026-12-20-meteor-124-us.webp",
+      "reason": "fixed-original"
+    },
+    {
+      "base": "weather/hrpt/2026-12-18-meteor-m2-4-baja.jpg",
+      "reason": "unavailable"
+    },
+    {
+      "base": "weather/lrpt/2026-11-22-meteor-m2-3-rx-e6a9d71fd133f96e948d.png",
+      "reason": "unavailable"
+    },
+    {
+      "base": "weather/lrpt/2026-12-01-meteor-m2-3-rx-788f9d43bfe5c28b20d5.png",
+      "reason": "unavailable"
+    },
+    {
+      "base": "weather/lrpt/2026-12-10-meteor-m2-4-rx-17becec9efcf75f5b233.png",
+      "reason": "no-coastline"
+    }
+  ]
+}

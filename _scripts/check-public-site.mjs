@@ -53,7 +53,12 @@ for (const [entry, url] of Object.entries(canonicalPages)) {
   titles.add(html.match(/<title>([^<]+)<\/title>/)?.[1]);
   descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)?.[1]);
   for (const tag of html.matchAll(/<img [^>]*loading="lazy">/g)) {
-    assert.match(tag[0], /alt="[^"]+"/, 'Capture thumbnails need meaningful alt text');
+    if (/class="coastline-layer(?: layer-awaiting)?"/.test(tag[0])) {
+      assert.match(tag[0], /alt="" aria-hidden="true"/, 'Coastline layers are decorative, not separate images');
+      assert.match(tag[0], /src="\/assets\/skycatcher\/coastlines\/[a-f0-9]{32}\.png\?v=[a-f0-9]{12}"/);
+    } else {
+      assert.match(tag[0], /alt="[^"]+"/, 'Capture thumbnails need meaningful alt text');
+    }
   }
 }
 assert.ok(!titles.has(undefined) && titles.size === Object.keys(canonicalPages).length);
