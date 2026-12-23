@@ -672,7 +672,7 @@ def aos_content(root):
     for capture in ['weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png', 'weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg', 'sstv/images/anniversary.png']:
         plain(root, capture)
     return """<h1>AOS</h1><p class="archive-blurb">Acquisition of signal. How Skycatcher receives images from orbit.</p>
-<section class="station" aria-label="Skycatcher signal paths"><h2 class="station-title">Skycatcher ground station <span>RECEIVE ONLY</span></h2>
+<section class="station" aria-label="Skycatcher signal paths"><h2 class="station-title">Skycatcher ground station</h2>
 <div class="column-labels" aria-hidden="true"><span>SPACECRAFT</span><span>ANTENNA</span><span>RECEPTION / DECODE</span><span>RECEIVED IMAGE</span></div><article class="channel" aria-label="LRPT weather downlink">
 <div class="source"><svg viewBox="0 0 80 44" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4" transform="rotate(-12 40 22)"><path d="M33 10h14v24H33zM3 14h27v16H3zM50 14h27v16H50zM30 22h3M47 22h3M40 10V4M40 34v7M12 14v16M21 14v16M3 22h27M59 14v16M68 14v16M50 22h27"/></g></svg><h3>Meteor-M2-3 / M2-4</h3><p>LRPT weather downlink</p></div>
 <div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-137.jpg" alt="Skycatcher-137, actual station antenna"><figcaption><span class="freq">137 MHz</span><h3>Skycatcher-137</h3><p>QFH · 137.1–137.9 MHz</p></figcaption></figure></div>
