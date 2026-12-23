@@ -2,11 +2,28 @@
   "schema": 1,
   "collages": [
     {
+      "id": "2026-12-23-meteor-m2-3-pacific-124-mosaic",
+      "date": "2026-12-23",
+      "title": "Meteor M2-3 over the eastern Pacific",
+      "detail": "Two HRPT segments from one pass, projected in AVHRR 124 false color. Dark gaps mark missing reception or unsupported location data.",
+      "recipe": "AVHRR 124 false color",
+      "views": [
+        {
+          "kind": "full",
+          "label": "Projected mosaic",
+          "alt": "Two false-color swaths over the Pacific and western North America, with gaps and optional coastlines",
+          "width": 1230,
+          "height": 1202
+        }
+      ],
+      "sources": []
+    },
+    {
       "id": "2026-12-22-lrpt-daylight-ir",
       "date": "2026-12-22",
       "title": "Daylight and shortwave IR",
       "detail": "M2-4 shortwave IR shows Baja and the Pacific. M2-3 124 false color extends farther north. Both use the same SatDump grid with optional coastline outlines.",
-      "recipe": "MSU-MR 124 false color + 3.9 µm shortwave IR",
+      "recipe": "MSU-MR 124 false color + 3.9 \u00b5m shortwave IR",
       "views": [
         {
           "kind": "full",
@@ -69,7 +86,7 @@
       "date": "2026-12-05",
       "title": "Shortwave IR and 3a21 false color",
       "detail": "Meteor M2-4 shortwave IR beside M2-3 3a21 false color. Two separate passes on a common projection, with optional coastline outlines for orientation.",
-      "recipe": "AVHRR 3a21 false color + 3.9 µm shortwave IR",
+      "recipe": "AVHRR 3a21 false color + 3.9 \u00b5m shortwave IR",
       "views": [
         {
           "kind": "full",
@@ -87,7 +104,7 @@
     {
       "id": "2026-11-29-lrpt-four-pass-mosaic",
       "date": "2026-11-29",
-      "title": "Western North America, November 25–29",
+      "title": "Western North America, November 25\u201329",
       "detail": "Four Meteor M2-3 and M2-4 passes in 124 false color, with 65% opacity where swaths overlap. The different capture dates show separate weather observations.",
       "recipe": "MSU-MR 124 false color",
       "views": [
@@ -111,7 +128,7 @@
       "date": "2026-11-25",
       "title": "Three Meteor passes in one day",
       "detail": "M2-4 shortwave IR at left. At right, two 124 false-color swaths from M2-3 and M2-4, with the later pass on top. Native SatDump projection with optional coastline outlines.",
-      "recipe": "MSU-MR 124 false color + 3.9 µm shortwave IR",
+      "recipe": "MSU-MR 124 false color + 3.9 \u00b5m shortwave IR",
       "views": [
         {
           "kind": "full",
