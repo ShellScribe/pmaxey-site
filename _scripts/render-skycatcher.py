@@ -350,7 +350,7 @@ def coastline_image(row):
 def coastline_data(row, note=None):
     if not row:
         return f' data-coast-note="{note}"' if note else ''
-    return (f' data-full-coast="{layer_url(row)}" data-coast-quality="{row["quality"]}"')
+    return (f' data-full-coast="{layer_url(row)}" data-coast-quality="{row["quality"]}" data-coast-key="{row["base"]}"')
 
 
 def coastline_label(row, note=None):
@@ -360,8 +360,13 @@ def coastline_label(row, note=None):
     return f'<span class="coastline-note">{label}</span>'
 
 
-def coastline_toggle():
-    return '<button type="button" class="coastline-toggle" aria-label="Coastlines" aria-pressed="true" hidden data-coast-toggle>Coastlines on</button>'
+def coastline_toggle(row=None, *, modal=False, title=''):
+    if not row and not modal:
+        return ''
+    key = f' data-coast-key="{escape(row["base"], quote=True)}"' if row else ''
+    name = escape(f'Coastlines for {title}' if title else 'Coastlines for this image', quote=True)
+    return (f'<button type="button" class="coastline-toggle" aria-label="{name}" aria-pressed="true" '
+            f'hidden data-coast-toggle{key}>Coastlines on</button>')
 
 
 def hrpt_rows(root):
@@ -508,8 +513,9 @@ def card(c, *, home=False):
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy">{coastline_image(layer)}</a>'
             f'<div class="caption">{tag_markup}<strong>{title}</strong>'
             f'<div class="meta">{mode}</div>{coastline_label(layer,note)}'
+            f'<div class="capture-actions">{coastline_toggle(layer, title=c["title"] + ", " + str(c["date"]))}'
             f'<a class="full-resolution" href="{src}" aria-label="{image_link}: {title}, {stamp}, {detail}">'
-            f'{image_link}</a></div></article>')
+            f'{image_link}</a></div></div></article>')
 
 
 def cards(rows, *, home=False):
@@ -576,7 +582,7 @@ def page(name, content, fixture, has_collages=False, *, assets):
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
             '<img class="viewer-coastline coastline-layer" alt="" aria-hidden="true" hidden></div><figcaption></figcaption></figure>'
-            + coastline_toggle() + '<form method="dialog"><button>Close</button></form></dialog></body></html>\n').encode()
+            + '<div class="capture-actions viewer-actions">' + coastline_toggle(modal=True) + '<form method="dialog"><button>Close</button></form></div></dialog></body></html>\n').encode()
 
 
 def collage_content(root, singles, coastlines, used, notes, notes_used):
@@ -627,7 +633,7 @@ def collage_content(root, singles, coastlines, used, notes, notes_used):
             thumb_src = versioned_base('/'+base+'-preview.jpg',thumb_layer)
             images.append(f'<figure class="mosaic-view"><a class="frame" href="{full_src}" aria-label="View {alt}"{coastline_data(full_layer,full_note)}>'
                           f'<img src="{thumb_src}" width="{v["width"]}" height="{v["height"]}" alt="{alt}" loading="lazy">{coastline_image(thumb_layer)}</a>'
-                          f'<figcaption class="caption">{label} · <a href="{full_src}">Full resolution</a>{coastline_label(thumb_layer or full_layer,thumb_note or full_note)}</figcaption></figure>')
+                          f'<figcaption class="caption">{label}{coastline_label(thumb_layer or full_layer,thumb_note or full_note)}<div class="capture-actions">{coastline_toggle(full_layer or thumb_layer, title=v["label"]) if thumb_layer else ""}<a href="{full_src}">Full resolution</a></div></figcaption></figure>')
         require(isinstance(row['sources'], list) and
                 (2 <= len(row['sources']) <= 12 or (kinds == ['full'] and not row['sources'])) and
                 all(isinstance(i,str) and i in singles for i in row['sources']) and
@@ -692,16 +698,12 @@ def render(root, *, fixture=False):
     sstv, overlay = sstv_rows(root)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent_rows = sorted_captures(sstv + weather)[:4]
-    recent += (coastline_toggle() if any(row.get('coastline') for row in recent_rows) else '') + cards(recent_rows, home=True) + '</section>'
+    recent += cards(recent_rows, home=True) + '</section>'
     def archive(title, blurb, rows, empty=''):
         return (f'<section class="archive-page">'
                 f'<h1>{title}</h1><p class="archive-blurb">{blurb}</p>'
-                + (coastline_toggle() if any(row.get('coastline') for row in rows) else '')
                 + (cards(sorted_captures(rows)) if rows else f'<p>{empty}</p>') + '</section>')
-    previous_used = set(used)
     collages = collage_content(root, singles + curated, coastlines, used, notes, notes_used)
-    if collages and used != previous_used:
-        collages = collages.replace('<h1>Collages</h1>', '<h1>Collages</h1>' + coastline_toggle(), 1)
     require(used == set(coastlines), 'Coastline layer references non-gallery base')
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
     pages = {

@@ -1,25 +1,62 @@
 const viewer = document.getElementById('capture-viewer');
-const buttons = [...document.querySelectorAll('[data-coast-toggle]')];
 const modalToggle = viewer?.querySelector('[data-coast-toggle]');
-const STORE = 'skycatcher-coastlines-visible';
-let coastlines = true;
-try { coastlines = localStorage.getItem(STORE) !== 'off'; } catch {}
-function updateCoastlines() {
-  document.body.classList.toggle('coastlines-off', !coastlines);
+const buttons = [...document.querySelectorAll('[data-coast-toggle][data-coast-key]')];
+const frames = [...document.querySelectorAll('.frame')];
+const STORE = 'skycatcher-coastlines-image:';
+const states = new Map();
+const buttonFor = (frame) => frame.closest('.card, .mosaic-view')?.querySelector('[data-coast-toggle]');
+const keyFor = (frame) => frame.dataset.coastKey || buttonFor(frame)?.dataset.coastKey;
+function isOn(key) {
+  if (!key) return false;
+  if (!states.has(key)) {
+    let on = true;
+    try { on = localStorage.getItem(STORE + key) !== 'off'; } catch {}
+    states.set(key, on);
+  }
+  return states.get(key);
+}
+function setButton(button, key) {
+  const on = isOn(key);
+  if (button.dataset.coastUnavailable === 'true') {
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = 'Coastlines unavailable';
+    return;
+  }
+  button.setAttribute('aria-pressed', String(on));
+  button.textContent = on ? 'Coastlines on' : 'Coastlines off';
+}
+let activeKey = null;
+let refreshViewer = () => {};
+function updateImage(key) {
   for (const button of buttons) {
-    button.setAttribute('aria-pressed', String(coastlines));
-    button.textContent = coastlines ? 'Coastlines on' : 'Coastlines off';
+    if (button.dataset.coastKey === key) setButton(button, key);
+  }
+  for (const frame of frames) {
+    if (keyFor(frame) === key) frame.classList.toggle('coastlines-off', !isOn(key));
+  }
+  if (activeKey === key && modalToggle) {
+    setButton(modalToggle, key);
+    refreshViewer();
   }
 }
-for (const button of buttons) {
-  if (button !== modalToggle) button.hidden = false;
-  button.addEventListener('click', () => {
-    coastlines = !coastlines;
-    try { localStorage.setItem(STORE, coastlines ? 'on' : 'off'); } catch {}
-    updateCoastlines();
-  });
+function toggle(key) {
+  if (!key) return;
+  const on = !isOn(key);
+  states.set(key, on);
+  try {
+    if (on) localStorage.removeItem(STORE + key);
+    else localStorage.setItem(STORE + key, 'off');
+  } catch {}
+  updateImage(key);
 }
-updateCoastlines();
+for (const button of buttons) {
+  const key = button.dataset.coastKey;
+  button.hidden = false;
+  button.disabled = true;
+  setButton(button, key);
+  button.addEventListener('click', () => { if (!button.disabled) toggle(key); });
+}
+if (modalToggle) modalToggle.addEventListener('click', () => { if (!modalToggle.hidden) toggle(activeKey); });
 
 if (typeof viewer?.showModal === 'function') {
   let opener = null;
@@ -33,37 +70,28 @@ if (typeof viewer?.showModal === 'function') {
     modalToggle.hidden = true;
   }
   function revealOverlay() {
-    if (baseReady && overlayReady && base.naturalWidth === overlay.naturalWidth &&
+    if (activeKey && baseReady && overlayReady && base.naturalWidth === overlay.naturalWidth &&
         base.naturalHeight === overlay.naturalHeight && overlay.getAttribute('src')) {
-      overlay.hidden = false;
+      overlay.hidden = !isOn(activeKey);
       modalToggle.hidden = false;
+      setButton(modalToggle, activeKey);
     } else {
       hideOverlay();
     }
   }
-  base.addEventListener('load', () => {
-    baseReady = base.naturalWidth > 0;
-    revealOverlay();
-  });
-  base.addEventListener('error', () => {
-    baseReady = false;
-    hideOverlay();
-    caption.textContent = 'Image unavailable';
-  });
-  overlay.addEventListener('load', () => {
-    overlayReady = overlay.naturalWidth > 0;
-    revealOverlay();
-  });
-  overlay.addEventListener('error', () => {
-    overlayReady = false;
-    hideOverlay();
-  });
-  for (const link of document.querySelectorAll('.frame')) {
+  refreshViewer = revealOverlay;
+  base.addEventListener('load', () => { baseReady = base.naturalWidth > 0; revealOverlay(); });
+  base.addEventListener('error', () => { baseReady = false; hideOverlay(); caption.textContent = 'Image unavailable'; });
+  overlay.addEventListener('load', () => { overlayReady = overlay.naturalWidth > 0; revealOverlay(); });
+  overlay.addEventListener('error', () => { overlayReady = false; hideOverlay(); });
+  for (const link of frames) {
     link.addEventListener('click', (event) => {
       if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       if (link.querySelector('.image-unavailable')) return;
       event.preventDefault();
       opener = link;
+      activeKey = link.dataset.fullCoast ? keyFor(link) : null;
+      modalToggle.setAttribute('aria-label', 'Coastlines for ' + link.getAttribute('aria-label').replace(/^View /, ''));
       baseReady = overlayReady = false;
       hideOverlay();
       overlay.removeAttribute('src');
@@ -74,14 +102,13 @@ if (typeof viewer?.showModal === 'function') {
       base.src = link.href;
       if (link.dataset.fullCoast) overlay.src = link.dataset.fullCoast;
       viewer.showModal();
-      // Cached images can load immediately. Verify both dimensions before reveal.
       baseReady = base.complete && base.naturalWidth > 0;
       overlayReady = !!link.dataset.fullCoast && overlay.complete && overlay.naturalWidth > 0;
       revealOverlay();
-      updateCoastlines();
     });
   }
   viewer.addEventListener('close', () => {
+    activeKey = null;
     baseReady = overlayReady = false;
     hideOverlay();
     base.removeAttribute('src');
@@ -91,10 +118,13 @@ if (typeof viewer?.showModal === 'function') {
   });
 }
 
-// The overlay must not hide an otherwise usable capture if its own asset fails.
-for (const frame of document.querySelectorAll('.frame')) {
+// Each thumbnail owns its readiness and toggle state, independent of other images.
+for (const frame of frames) {
   const base = frame.querySelector('img:not(.coastline-layer)');
   const overlay = frame.querySelector('.coastline-layer');
+  const button = buttonFor(frame);
+  const key = keyFor(frame);
+  if (key) frame.classList.toggle('coastlines-off', !isOn(key));
   if (!base) continue;
   const unavailable = () => {
     if (frame.querySelector('.image-unavailable')) return;
@@ -103,6 +133,7 @@ for (const frame of document.querySelectorAll('.frame')) {
     note.textContent = 'Image unavailable';
     base.hidden = true;
     if (overlay) overlay.hidden = true;
+    if (button) { button.disabled = true; button.dataset.coastUnavailable = 'true'; setButton(button, key); }
     frame.append(note);
   };
   base.addEventListener('error', unavailable, { once: true });
@@ -112,8 +143,14 @@ for (const frame of document.querySelectorAll('.frame')) {
       const valid = base.complete && overlay.complete && base.naturalWidth > 0 &&
         base.naturalWidth === overlay.naturalWidth && base.naturalHeight === overlay.naturalHeight;
       overlay.classList.toggle('layer-awaiting', !valid);
+      if (button) {
+        button.disabled = !valid;
+        if (base.complete && overlay.complete && !valid) button.dataset.coastUnavailable = 'true';
+        else if (valid) delete button.dataset.coastUnavailable;
+        setButton(button, key);
+      }
     };
-    overlay.addEventListener('error', () => { overlay.hidden = true; }, { once: true });
+    overlay.addEventListener('error', () => { overlay.hidden = true; if (button) { button.disabled = true; button.dataset.coastUnavailable = 'true'; setButton(button, key); } }, { once: true });
     base.addEventListener('load', check);
     overlay.addEventListener('load', check);
     check();
