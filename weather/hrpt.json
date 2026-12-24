@@ -166,6 +166,14 @@
       "width": 885,
       "height": 1700,
       "product": "AVHRR 124 false color"
+    },
+    {
+      "id": "2026-12-23-meteor-m2-3-evening-3b45-ir",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-23",
+      "width": 580,
+      "height": 1700,
+      "product": "AVHRR 3B45 IR false color"
     }
   ]
 }
