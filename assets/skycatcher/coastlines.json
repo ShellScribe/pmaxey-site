@@ -308,6 +308,15 @@
       "quality": "approximate"
     },
     {
+      "base": "weather/hrpt/2026-12-24-meteor-m2-3-rx-df44dbd1a0899806f0fd.jpg",
+      "layer": "assets/skycatcher/coastlines/947a24e3c3b18de0d053711af3c5d87c.png",
+      "width": 617,
+      "height": 1700,
+      "base_sha256": "df44dbd1a0899806f0fd7ae0d51ca407c980e862923dbf912e2e7d8eb8718ce6",
+      "layer_sha256": "2fc9f85c4dbfbe1c5dc1698246f4347513acc94e88b9dd34a0ba1ef3bb2479df",
+      "quality": "approximate"
+    },
+    {
       "base": "weather/lrpt/2026-11-04-meteor-m2-3-rx-791a45a96e0c9e6c02d0.png",
       "layer": "assets/skycatcher/coastlines/cf256dcafaeaa63934e09c92a3664984.png",
       "width": 1500,
