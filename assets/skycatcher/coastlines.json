@@ -1528,6 +1528,10 @@
     {
       "base": "weather/lrpt/2026-12-10-meteor-m2-4-rx-17becec9efcf75f5b233.png",
       "reason": "no-coastline"
+    },
+    {
+      "base": "weather/lrpt/2026-12-24-meteor-m2-3-rx-cc75778244c5e81c6e97.png",
+      "reason": "no-coastline"
     }
   ]
 }
