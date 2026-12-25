@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-25-meteor-m2-4-rx-6afef1fb1ddda00455dc",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-25",
+      "width": 1568,
+      "height": 840,
+      "product": "3.9 µm shortwave IR"
+    },
+    {
       "id": "2026-12-24-meteor-m2-3-rx-cc75778244c5e81c6e97",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-24",
