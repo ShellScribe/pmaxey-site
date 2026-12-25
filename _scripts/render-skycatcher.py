@@ -371,12 +371,13 @@ def coastline_toggle(row=None, *, modal=False, title=''):
             f'hidden data-coast-toggle{key}>Coastlines on</button>')
 
 
+# Skycatcher M3 received HRPT
 def hrpt_rows(root):
     """Manually approved weather images, separate from the automatic feed."""
-    manifest = strict_json(plain(root, 'weather/hrpt.json'))
+    manifest = strict_json(plain(root, 'weather/hrpt.json'), max_bytes=262144)
     require(type(manifest) is dict and set(manifest) == {'schema', 'captures'} and
             type(manifest['schema']) is int and manifest['schema'] == 1 and
-            type(manifest['captures']) is list and len(manifest['captures']) <= 100,
+            type(manifest['captures']) is list and len(manifest['captures']) <= 500,
             'Invalid HRPT manifest')
     out = {}
     for c in manifest['captures']:
@@ -388,16 +389,18 @@ def hrpt_rows(root):
                 'Invalid or duplicate HRPT ID')
         require(title in ('Meteor M2-3', 'Meteor M2-4'), 'Invalid HRPT label')
         day = capture_date(c['capture_date'])
-        src = 'weather/hrpt/' + identifier + '.jpg'
+        stem = 'weather/hrpt/' + identifier
+        src = stem + ('.png' if (root / (stem + '.png')).exists() else '.jpg')
         image = plain(root, src)
-        dimensions = check_baja(image)
+        dimensions = (png_size(image, max_bytes=8_000_000, received=True)
+                      if src.endswith('.png') else check_baja(image))
         width, height = c['width'], c['height']
         require(type(width) is int and type(height) is int and
                 1 <= width <= 4096 and 1 <= height <= 4096 and
                 width * height <= 8_000_000 and dimensions == (width, height),
                 'HRPT image size mismatch')
         product = c.get('product')
-        require(product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected', 'AVHRR 3B45 IR false color',
+        require(product in RECEIVED_PRODUCTS or product in (None, 'AVHRR 124 false color', 'AVHRR 124 false color · uncorrected', 'AVHRR 3B45 IR false color',
                             'AVHRR 124 false color · approximate coastlines', 'AVHRR 3B45 IR false color · approximate coastlines'),
                 'Invalid HRPT product label')
         if product == 'AVHRR 124 false color · uncorrected':
@@ -407,7 +410,7 @@ def hrpt_rows(root):
     images = root / 'weather/hrpt'
     if images.exists() or images.is_symlink():
         require(not images.is_symlink() and images.is_dir() and
-                {p.name for p in images.iterdir()} == {i + '.jpg' for i in out},
+                {p.name for p in images.iterdir()} == {Path(row['src']).name for row in out.values()},
                 'Unlisted HRPT image')
     return list(out.values())
 
@@ -449,7 +452,7 @@ def curated_lrpt_rows(root):
                     product in RECEIVED_PRODUCTS, 'Invalid received LRPT archive record')
         src = 'weather/lrpt/' + identifier + '.png'
         received = identifier != expected
-        width,height = png_size(plain(root, src), max_side=1500 if received else 4096,
+        width,height = png_size(plain(root, src), max_side=1568 if received else 4096,
                                 max_bytes=8_000_000, received=received)
         require(type(c['width']) is int and type(c['height']) is int and
                 (width,height) == (c['width'],c['height']), 'Curated LRPT dimensions mismatch')

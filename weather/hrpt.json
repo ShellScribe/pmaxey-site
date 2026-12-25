@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-24-meteor-m2-3-rx-7c85c286f5411958cdd4",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-24",
+      "width": 559,
+      "height": 1700,
+      "product": "AVHRR 543B IR false color"
+    },
+    {
       "id": "2026-12-24-meteor-m2-4-rx-e772a2186b331f425e4b",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-24",
