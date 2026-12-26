@@ -1532,6 +1532,15 @@
       "quality": "approximate"
     },
     {
+      "base": "weather/lrpt/2026-12-25-meteor-m2-3-rx-6296439966938c38829e.png",
+      "layer": "assets/skycatcher/coastlines/eaf67e79cf8983407cd8883016bd2a66.png",
+      "width": 1568,
+      "height": 856,
+      "base_sha256": "6296439966938c38829e250ad70b7dd5cc8800e0bb865b87edd977d33f889a87",
+      "layer_sha256": "3dd2d5d20234d6f28cf606f5ee75ea0c7be7f97094b40e5cfcae9b2afdc5773d",
+      "quality": "approximate"
+    },
+    {
       "base": "weather/lrpt/2026-12-25-meteor-m2-4-rx-6afef1fb1ddda00455dc.png",
       "layer": "assets/skycatcher/coastlines/5eacb574c5ef39b1fd25fbe120b91b5e.png",
       "width": 1568,
