@@ -60,7 +60,7 @@ print('remote manifest verified')
   assert.match(execFileSync('python3', ['-B','-c',script,renderer,site], {encoding:'utf8'}), /verified/);
 });
 
-test('generated remote archive has distinct source navigation, canonical and direct image paths; local and home stay separate', () => {
+test('generated remote archive has distinct source navigation, canonical and direct image paths; local archive stays separate and homepage includes remote provenance', () => {
   const script = String.raw`
 import importlib.util, pathlib, re, sys
 spec=importlib.util.spec_from_file_location('renderer',sys.argv[1]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -74,7 +74,29 @@ assert loc.count('<article class="card">')==local_count
 assert rem.count('<article class="card">')==remote_count
 assert home.count('<article class="card">')==4
 assert overlay is not None and f'src="{overlay["src"]}"' in home
-assert '/sstv/remote/images/' not in loc and '/sstv/remote/' not in home
+assert '/sstv/remote/images/' not in loc
+# Homepage includes each available reception type for a common date.
+expected=m.recent_captures(local+m.hrpt_rows(site)+m.weather_rows(site)+m.curated_lrpt_rows(site)+[r for e in remote for r in e['rows']])
+assert len(expected)==4
+for row in expected:
+    assert home.count(f'src="{m.versioned_base(row["src"],m.coastline_catalog(site).get(row["src"].lstrip("/")))}"')>=1
+assert ('· Remote reception' in home) == any(row.get('remote') for row in expected)
+for row in expected:
+    if row.get('remote'):
+        assert f'{m.escape(row["satellite"], quote=True)} · {m.escape(row["mode"], quote=True)} · Remote reception' in home
+# Check remote card provenance independently of whatever dates lead the archive.
+remote_example=remote[0]['rows'][0]
+assert f'{m.escape(remote_example["satellite"] ,quote=True)} · {m.escape(remote_example["mode"] ,quote=True)} · Remote reception' in m.card(remote_example,home=True)
+# Synthetic dates: newer dates are always preferred to older ones, even if
+# older images offer a different reception type. Same-day remote batches
+# cannot push out an available HRPT/LRPT/local SSTV entry.
+from datetime import date
+d=date(2026,12,26); old=date(2026,12,25)
+r=lambda i,g,remote=False,day=d:dict(id=i,group=g,remote=remote,date=day)
+rows=[r('h','HRPT'),r('l','Weather'),r('s','SSTV'),r('a','SSTV',True),r('b','SSTV',True),r('c','SSTV',True),r('old','Weather',day=old)]
+assert set(x['id'] for x in m.recent_captures(rows))=={'h','l','s','a'}
+assert all(x['date']==d for x in m.recent_captures(rows))
+assert [x['id'] for x in m.recent_captures([r('old','HRPT',day=old),r('new','Weather')])]==['new','old']
 assert '/sstv/remote/' not in h('weather/index.html')
 assert '/sstv/images/' not in rem
 assert f'Local captures <small>{local_count}</small>' in loc and f'Local captures <small>{local_count}</small>' in rem

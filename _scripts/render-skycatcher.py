@@ -212,7 +212,7 @@ def sstv_rows(root):
 
 
 def remote_sstv_events(root, local_ids=()):
-    """Remote captures are a separate public projection, never recent local entries."""
+    """Remote captures retain separate provenance and may appear on the homepage."""
     m = strict_json(plain(root, 'sstv/remote/captures.json'))
     require(type(m) is dict and set(m) == {'schema', 'events'} and
             type(m['schema']) is int and m['schema'] == 1 and type(m['events']) is list and
@@ -579,6 +579,23 @@ def sorted_captures(rows):
     return sorted(rows, key=lambda c: (-c['date'].toordinal(), {'HRPT': 0, 'SSTV': 1, 'Weather': 2}[c['group']], c['id']))
 
 
+def recent_captures(rows, limit=4):
+    # Public records expose dates, not precise times. Within each date, show
+    # one image per reception type before filling remaining spaces with the
+    # stable gallery order. A new remote event must not hide all local images.
+    recent = []
+    for _, entries in groupby(sorted_captures(rows), key=lambda row: row['date']):
+        first, rest, seen = [], [], set()
+        for row in entries:
+            group = (row['group'], bool(row.get('remote')))
+            (rest if group in seen else first).append(row)
+            seen.add(group)
+        recent.extend(first + rest)
+        if len(recent) >= limit:
+            break
+    return recent[:limit]
+
+
 def capture_mode(c, *, home=False):
     # Descriptive variants are already present in the approved HRPT file IDs.
     # The public LRPT mode and capture classification remain untouched.
@@ -609,6 +626,8 @@ def card(c, *, home=False, distinct=''):
     mode = escape(capture_mode(c, home=home), quote=True)
     remote = c.get('remote', False)
     if remote:
+        if home:
+            mode = escape(c['satellite'], quote=True) + ' · ' + mode
         mode += ' · Remote reception'
     stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
     tag = {'SSTV': 'Amateur · SSTV', 'HRPT': 'Weather · HRPT', 'Weather': 'Weather · LRPT'}[c['group']]
@@ -624,6 +643,8 @@ def card(c, *, home=False, distinct=''):
     else:
         alt = f'Weather satellite image from {title} received via LRPT'
     detail = escape(capture_mode(c), quote=True)
+    if home and remote:
+        detail = escape(c['satellite'], quote=True) + ' · ' + detail + ' · Remote reception'
     image_link = 'Open image' if c['group'] == 'Weather' and '-rx-' in c['id'] else 'Full resolution'
     accessible_title = title
     if c['group'] == 'SSTV' and not home:
@@ -803,7 +824,7 @@ def collage_content(root, singles, coastlines, used, notes, notes_used):
 
 def aos_content(root):
     """The fixed receive-only station schematic and verified public examples."""
-    for asset in ['assets/skycatcher/aos/skycatcher-137.jpg', 'assets/skycatcher/aos/lrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-l-band-in-use.jpg', 'assets/skycatcher/aos/hrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-mini.jpg', 'assets/skycatcher/aos/sstv-example.jpg']:
+    for asset in ['assets/skycatcher/aos/skycatcher-137.jpg', 'assets/skycatcher/aos/lrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-l-band-flared-in-use.jpg', 'assets/skycatcher/aos/hrpt-example.jpg', 'assets/skycatcher/aos/skycatcher-mini.jpg', 'assets/skycatcher/aos/sstv-example.jpg']:
         require(0 < plain(root, asset).stat().st_size < 300_000, "Invalid AOS thumbnail")
     for capture in ['weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png', 'weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg', 'sstv/images/anniversary.png']:
         plain(root, capture)
@@ -816,7 +837,7 @@ def aos_content(root):
 <div class="product"><a href="/weather/lrpt/2026-12-21-meteor-m2-4-124-cropped.png"><figure><img class="photo" src="/assets/skycatcher/aos/lrpt-example.jpg" alt="Actual received image: Meteor-M2-4"><figcaption><strong>Meteor-M2-4</strong><p>LRPT · 21 Dec 2026</p></figcaption></figure></a></div>
 </article><article class="channel" aria-label="HRPT weather downlink">
 <div class="source"><svg viewBox="0 0 80 44" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.4" transform="rotate(-12 40 22)"><path d="M33 10h14v24H33zM3 14h27v16H3zM50 14h27v16H50zM30 22h3M47 22h3M40 10V4M40 34v7M12 14v16M21 14v16M3 22h27M59 14v16M68 14v16M50 22h27"/></g></svg><h3>Meteor-M2-3 / M2-4</h3><p>HRPT weather downlink</p></div>
-<div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-l-band-in-use.jpg" alt="L-band helix, actual station antenna"><figcaption><span class="freq">1.7 GHz</span><h3>L-band helix</h3><p>Helical antenna · 1700 MHz</p></figcaption></figure></div>
+<div class="antenna"><figure><img class="photo" src="/assets/skycatcher/aos/skycatcher-l-band-flared-in-use.jpg" alt="Rear view of the L-band helix and homemade flared reflector on a tripod during reception"><figcaption><span class="freq">1.7 GHz</span><h3>L-band helix</h3><p>Homemade flared reflector · 1700 MHz</p></figcaption></figure></div>
 <div class="receiver"><strong>Nooelec SAWbird+ GOES</strong><p>L-band LNA / filter</p><strong>Nooelec NESDR SMArt XTR v5</strong><p>SDR receiver</p><strong>SatDump</strong><p>HRPT decoding</p></div>
 <div class="product"><a href="/weather/hrpt/2026-12-20-meteor-m2-4-124-uncorrected.jpg"><figure><img class="photo" src="/assets/skycatcher/aos/hrpt-example.jpg" alt="Actual received image: Meteor-M2-4"><figcaption><strong>Meteor-M2-4</strong><p>HRPT · 20 Dec 2026</p></figcaption></figure></a></div>
 </article><article class="channel" aria-label="SSTV image transmissions">
@@ -863,7 +884,7 @@ def render(root, *, fixture=False):
     sstv, overlay = sstv_rows(root)
     remote = remote_sstv_events(root, (c['id'] for c in sstv))
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
-    recent_rows = sorted_captures(sstv + weather)[:4]
+    recent_rows = recent_captures(sstv + weather + [row for event in remote for row in event['rows']])
     recent += cards(recent_rows, home=True) + '</section>'
     def archive(title, blurb, rows, empty=''):
         return (f'<section class="archive-page">'
