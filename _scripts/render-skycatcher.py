@@ -11,10 +11,16 @@ import struct
 from zlib import crc32, decompressobj, error as zlib_error
 
 SSTV_EMPTY = 'No SSTV captures have been published yet.'
+REMOTE_SSTV_EMPTY = 'No remote SSTV captures have been published yet.'
+SSTV_MODES = ('Robot 36','Robot 72','Martin M1','Martin M2','Scottie S1','Scottie S2',
+              'PD 120','PD 180','PD 240')
+REMOTE_RECEIVERS = {'goonhilly-websdr': ('Goonhilly WebSDR', 'Cornwall, UK', 'https://eshail.batc.org.uk/nb/')}
+REMOTE_SSTV_BLURB = ('Images decoded from recorded radio audio received at remote stations. '
+                     'These are separate from captures made with my own antennas in Tucson.')
 WEATHER_BLURB = ('Meteor satellites send images as they pass overhead. '
                  'HRPT carries higher-resolution imagery than LRPT.')
 SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur radio as audio tones. '
-              'A decoder turns those tones back into an image, one line at a time.')
+              'These images were received with my own antennas in Tucson.')
 PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
 SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 SITE_URL = 'https://pmaxey.com'
@@ -33,6 +39,8 @@ PAGE_METADATA = {
                       'Find recent received-only Meteor LRPT images in the Skycatcher weather archive.'),
     'sstv': ('/sstv/', 'Amateur Radio SSTV Archive | Skycatcher',
              'Browse slow-scan television images received over amateur radio, with capture dates and decoding modes.'),
+    'sstv-remote': ('/sstv/remote/', 'Remote SSTV Archive | Skycatcher',
+                    'Browse amateur radio slow-scan television images decoded from audio received by remote radio stations.'),
 }
 
 
@@ -187,8 +195,7 @@ def sstv_rows(root):
                 and identifier not in seen, 'Invalid or duplicate SSTV ID')
         require(isinstance(title, str) and title == title.strip() and 0 < len(title) <= 90 and
                 all(ch.isprintable() for ch in title), 'Invalid SSTV title')
-        require(mode in ('Robot 36','Robot 72','Martin M1','Martin M2','Scottie S1','Scottie S2',
-                         'PD 120','PD 180','PD 240'), 'Unsupported SSTV mode label')
+        require(mode in SSTV_MODES, 'Unsupported SSTV mode label')
         src = 'sstv/images/' + identifier + '.png'
         width, height = png_size(plain(root, src))
         seen[identifier] = dict(id=identifier, title=title, date=capture_date(c['capture_date']),
@@ -202,6 +209,103 @@ def sstv_rows(root):
     require(overlay is None or isinstance(overlay, str) and overlay in seen, 'Unknown SSTV hero image')
     return list(seen.values()), seen.get(overlay)
 
+
+
+def remote_sstv_events(root, local_ids=()):
+    """Remote captures are a separate public projection, never recent local entries."""
+    m = strict_json(plain(root, 'sstv/remote/captures.json'))
+    require(type(m) is dict and set(m) == {'schema', 'events'} and
+            type(m['schema']) is int and m['schema'] == 1 and type(m['events']) is list and
+            len(m['events']) <= 100, 'Invalid remote SSTV manifest')
+    event_ids, capture_ids, events = set(), set(local_ids), []
+    image_names = set()
+    digests = set()
+
+    def identifier(value, seen):
+        require(isinstance(value, str) and len(value) <= 48 and SAFE_ID.fullmatch(value) and
+                value not in seen, 'Invalid or duplicate remote SSTV ID')
+        seen.add(value)
+        return value
+
+    def text(value, maximum):
+        require(isinstance(value, str) and value == value.strip() and 0 < len(value) <= maximum and
+                all(ch.isprintable() for ch in value), 'Invalid remote SSTV text')
+        return value
+
+    for e in m['events']:
+        require(type(e) is dict and set(e) == {'id', 'capture_date', 'satellite', 'event', 'transmitter',
+                'frequency_hz', 'sideband', 'mode', 'receiver', 'captures'}, 'Unexpected remote SSTV fields')
+        event_id = identifier(e['id'], event_ids)
+        day = capture_date(e['capture_date'])
+        satellite, event = text(e['satellite'], 32), text(e['event'], 90)
+        transmitter = e['transmitter']
+        require(isinstance(transmitter, str) and re.fullmatch(r'[A-Z0-9]{3,12}(?:/[A-Z0-9]{1,6})?', transmitter),
+                'Invalid remote SSTV transmitter')
+        require(type(e['frequency_hz']) is int and 1_000_000 <= e['frequency_hz'] <= 300_000_000_000 and
+                e['frequency_hz'] % 1000 == 0, 'Invalid nominal remote SSTV frequency')
+        require(e['sideband'] in ('USB', 'LSB', 'FM') and e['mode'] in SSTV_MODES,
+                'Unsupported remote SSTV mode')
+        require(isinstance(e['receiver'], str) and e['receiver'] in REMOTE_RECEIVERS,
+                'Unknown remote SSTV receiver')
+        require(type(e['captures']) is list and 1 <= len(e['captures']) <= 100 and
+                len(image_names) + len(e['captures']) <= 1000, 'Invalid remote SSTV captures')
+        rows = []
+        for c in e['captures']:
+            require(type(c) is dict and set(c) == {'id', 'title'}, 'Unexpected remote SSTV capture fields')
+            row_id = identifier(c['id'], capture_ids)
+            title = text(c['title'], 90)
+            src = f'sstv/remote/images/{row_id}.png'
+            path = plain(root, src)
+            width, height = png_size(path)
+            digest = sha256(path.read_bytes()).digest()
+            require(digest not in digests, 'Duplicate remote SSTV image')
+            digests.add(digest)
+            image_names.add(path.name)
+            rows.append(dict(id=row_id, title=title, date=day, mode=e['mode'], group='SSTV',
+                             src='/' + src, width=width, height=height, remote=True, satellite=satellite))
+        events.append(dict(id=event_id, date=day, satellite=satellite, event=event, transmitter=transmitter,
+                           frequency_hz=e['frequency_hz'], sideband=e['sideband'], mode=e['mode'],
+                           receiver=REMOTE_RECEIVERS[e['receiver']], rows=rows))
+    images = root / 'sstv/remote/images'
+    require(not images.is_symlink() and (images.is_dir() or not image_names) and
+            (not images.exists() or {p.name for p in images.iterdir()} == image_names),
+            'Unlisted remote SSTV image')
+    return sorted(events, key=lambda e: (-e['date'].toordinal(), e['id']))
+
+
+def sstv_archive_nav(local_count, remote_count, *, remote=False):
+    links = (('/sstv/', 'Local captures', local_count, not remote),
+             ('/sstv/remote/', 'Remote captures', remote_count, remote))
+    return ('<div class="reception-nav" role="navigation" aria-label="SSTV reception source">' +
+            ''.join(f'<a href="{href}"' + (' aria-current="page"' if active else '') +
+                    f'>{label} <small>{count}</small></a>' for href, label, count, active in links) + '</div>')
+
+
+def remote_sstv_content(events, local_count):
+    nav = sstv_archive_nav(local_count, sum(len(e['rows']) for e in events), remote=True)
+    groups = []
+    for day, day_events in groupby(events, key=lambda e: e['date']):
+        stamp = day.strftime('%b %d, %Y').replace(' 0', ' ')
+        parts = []
+        for e in day_events:
+            name, location, url = (escape(v, quote=True) for v in e['receiver'])
+            label = escape(e['satellite'] + ' · ' + e['event'])
+            metadata = escape(f"{e['transmitter']} · {e['frequency_hz']/1_000_000:,.3f} MHz {e['sideband']} · {e['mode']}")
+            count = len(e['rows'])
+            count_label = 'One complete image' if count == 1 else f'{count} complete images'
+            # Four complete images in this approved event; numbers elsewhere are derived, never inferred.
+            if count == 4:
+                count_label = 'Four complete images'
+            parts.append(f'<section class="remote-event" aria-labelledby="event-{e["id"]}">'
+                         f'<div class="remote-info"><h3 id="event-{e["id"]}">{label}</h3>'
+                         f'<div class="meta">{metadata}</div><p>Remote receiver: '
+                         f'<a href="{url}">{name}</a>, {location}. {count_label} decoded from recorded audio.</p></div>'
+                         '<div class="gallery-grid">\n' +
+                         '\n'.join(card(row) for row in e['rows']) + '\n</div></section>')
+        groups.append(f'<section class="capture-day" aria-labelledby="day-{day}">'
+                      f'<h2 class="date-heading" id="day-{day}"><time datetime="{day}">{stamp}</time></h2>' +
+                      ''.join(parts) + '</section>')
+    return '<section class="archive-page"><h1>SSTV archive</h1>' + nav +            f'<p class="archive-blurb">{REMOTE_SSTV_BLURB}</p>' +            (''.join(groups) or f'<p>{REMOTE_SSTV_EMPTY}</p>') + '</section>'
 
 def weather_rows(root):
     m = strict_json(plain(root, 'daily-capture/passes.json'))
@@ -500,14 +604,19 @@ def capture_mode(c, *, home=False):
     return mode
 
 
-def card(c, *, home=False):
+def card(c, *, home=False, distinct=''):
     title, src = (escape(c[k], quote=True) for k in ('title','src'))
     mode = escape(capture_mode(c, home=home), quote=True)
+    remote = c.get('remote', False)
+    if remote:
+        mode += ' · Remote reception'
     stamp = c['date'].strftime('%b %d, %Y').replace(' 0', ' ')
     tag = {'SSTV': 'Amateur · SSTV', 'HRPT': 'Weather · HRPT', 'Weather': 'Weather · LRPT'}[c['group']]
     tag_markup = f'<span class="capture-tag">{tag}</span>' if home else ''
     if c['group'] == 'SSTV':
         alt = f'{title}, received as a slow-scan television image'
+        if remote:
+            alt = f'{title}, decoded from remote slow-scan television reception'
     elif c['id'] == '2026-12-18-meteor-m2-3-baja':
         alt = 'False-color satellite image of Baja California and the Gulf of California'
     elif c['group'] == 'HRPT':
@@ -516,16 +625,23 @@ def card(c, *, home=False):
         alt = f'Weather satellite image from {title} received via LRPT'
     detail = escape(capture_mode(c), quote=True)
     image_link = 'Open image' if c['group'] == 'Weather' and '-rx-' in c['id'] else 'Full resolution'
+    accessible_title = title
+    if c['group'] == 'SSTV' and not home:
+        image_link = 'Open original'
+        accessible_title += distinct
+        detail += ' · Remote reception' if remote else ' · Local reception'
+        if remote:
+            accessible_title += ', ' + escape(c['satellite'], quote=True)
     # Direct link still opens the image when JS fails or is disabled.
     layer = c.get('coastline')
     note = c.get('coastline_note')
     src = versioned_base(src, layer)
-    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {title}, {stamp} · {detail}"{coastline_data(layer,note)}>'
+    return (f'<article class="card"><a class="frame" href="{src}" aria-label="View {accessible_title}, {stamp} · {detail}"{coastline_data(layer,note)}>'
             f'<img width="{c["width"]}" height="{c["height"]}" src="{src}" alt="{alt}" loading="lazy">{coastline_image(layer)}</a>'
             f'<div class="caption">{tag_markup}<strong>{title}</strong>'
             f'<div class="meta">{mode}</div>{coastline_label(layer,note)}'
             f'<div class="capture-actions">{coastline_toggle(layer, title=c["title"] + ", " + str(c["date"]))}'
-            f'<a class="full-resolution" href="{src}" aria-label="{image_link}: {title}, {stamp}, {detail}">'
+            f'<a class="full-resolution" href="{src}" aria-label="{image_link}: {accessible_title}, {stamp}, {detail}">'
             f'{image_link}</a></div></div></article>')
 
 
@@ -535,11 +651,21 @@ def cards(rows, *, home=False):
     heading = 'h3' if home else 'h2'
     groups = []
     for day, entries in groupby(rows, key=lambda row: row['date']):
+        entries = list(entries)
+        counts = {}
+        for row in entries:
+            key = (row['title'], row['mode'], row.get('partial'))
+            counts[key] = counts.get(key, 0) + 1
+        seq = {}
+        def distinct(row):
+            key = (row['title'], row['mode'], row.get('partial'))
+            seq[key] = seq.get(key, 0) + 1
+            return f' (image {seq[key]})' if counts[key] > 1 else ''
         stamp = day.strftime('%b %d, %Y').replace(' 0', ' ')
         groups.append(f'<section class="capture-day" aria-labelledby="day-{day}">'
                       f'<{heading} class="date-heading" id="day-{day}"><time datetime="{day}">'
                       f'{stamp}</time></{heading}><div class="gallery-grid">\n'
-                      + '\n'.join(card(row, home=home) for row in entries) + '\n</div></section>')
+                      + '\n'.join(card(row, home=home, distinct=distinct(row) if not home and row['group'] == 'SSTV' else '') for row in entries) + '\n</div></section>')
     return '\n'.join(groups)
 
 
@@ -553,7 +679,7 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-def page(name, content, fixture, has_collages=False, *, assets):
+def page(name, content, fixture, has_collages=False, *, assets, remote_social=None):
     route, title, description = PAGE_METADATA[name]
     url = SITE_URL + route
     metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
@@ -562,8 +688,8 @@ def page(name, content, fixture, has_collages=False, *, assets):
         for key, value in (
             ('og:type', 'website'), ('og:site_name', 'Skycatcher'),
             ('og:title', title), ('og:description', description), ('og:url', url),
-            ('og:image', SITE_URL + (COLLAGE_SOCIAL_IMAGE if name == 'collages' else SOCIAL_IMAGE)),
-            ('og:image:alt', 'False-color mosaic from two Meteor passes' if name == 'collages' else 'Weather satellite capture of Baja California'),
+            ('og:image', SITE_URL + (remote_social['src'] if remote_social else COLLAGE_SOCIAL_IMAGE if name == 'collages' else SOCIAL_IMAGE)),
+            ('og:image:alt', remote_social['title'] + ' (remote SSTV reception)' if remote_social else 'False-color mosaic from two Meteor passes' if name == 'collages' else 'Weather satellite capture of Baja California'),
         ):
             metadata += f'<meta property="{key}" content="{escape(value, quote=True)}">'
         metadata += '<meta name="twitter:card" content="summary_large_image">'
@@ -575,12 +701,13 @@ def page(name, content, fixture, has_collages=False, *, assets):
     nav_links = []
     for slug, href, label, short in links:
         accessible = f'aria-label="{label}" ' if short else ''
-        active = ' aria-current="page"' if name == slug else ''
+        active = ' aria-current="page"' if name == slug else ' aria-current="location"' if name == 'sstv-remote' and slug == 'sstv' else ''
         text = (f'<span class="nav-full">{label}</span><span class="nav-short" aria-hidden="true">{short}</span>'
                 if short else label)
         nav_links.append(f'<a {accessible}href="{href}"{active}>{text}</a>')
     nav = ''.join(nav_links)
     robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
+    viewer_status = '<p class="viewer-status" role="status" hidden></p>' if name in ('sstv','sstv-remote') else ''
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="dark">'
@@ -588,12 +715,12 @@ def page(name, content, fixture, has_collages=False, *, assets):
             f'<link rel="stylesheet" href="{assets["gallery.css"]}">' 
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
-            f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {name}">' 
+            f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {'sstv sstv-remote' if name == 'sstv-remote' else name}">'
             '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
             f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
-            '<img class="viewer-coastline coastline-layer" alt="" aria-hidden="true" hidden></div><figcaption></figcaption></figure>'
+            '<img class="viewer-coastline coastline-layer" alt="" aria-hidden="true" hidden></div><figcaption></figcaption></figure>' + viewer_status
             + '<div class="capture-actions viewer-actions">' + coastline_toggle(modal=True) + '<form method="dialog"><button>Close</button></form></div></dialog></body></html>\n').encode()
 
 
@@ -734,6 +861,7 @@ def render(root, *, fixture=False):
     if any(row['mode'].endswith('3.9 µm shortwave IR') for row in curated):
         weather_blurb += ' Shortwave IR images show qualitative contrast.'
     sstv, overlay = sstv_rows(root)
+    remote = remote_sstv_events(root, (c['id'] for c in sstv))
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent_rows = sorted_captures(sstv + weather)[:4]
     recent += cards(recent_rows, home=True) + '</section>'
@@ -748,7 +876,14 @@ def render(root, *, fixture=False):
         'index.html': page('home', recent, fixture, collages is not None, assets=assets),
         'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets),
         'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
-        'sstv/index.html': page('sstv', archive('SSTV archive', SSTV_BLURB, sstv, SSTV_EMPTY), fixture, collages is not None, assets=assets),
+        'sstv/index.html': page('sstv', '<section class="archive-page"><h1>SSTV archive</h1>' +
+                                sstv_archive_nav(len(sstv), sum(len(e['rows']) for e in remote)) +
+                                f'<p class="archive-blurb">{SSTV_BLURB}</p>' +
+                                (cards(sorted_captures(sstv)) if sstv else f'<p>{SSTV_EMPTY}</p>') + '</section>',
+                                fixture, collages is not None, assets=assets),
+        'sstv/remote/index.html': page('sstv-remote', remote_sstv_content(remote, len(sstv)), fixture,
+                                       collages is not None, assets=assets,
+                                       remote_social=remote[0]['rows'][0] if remote else None),
     }
     if not daily:
         require(curated, 'An empty daily feed requires a curated LRPT archive')

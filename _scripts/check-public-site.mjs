@@ -32,6 +32,7 @@ const canonicalPages = {
   'index.html': 'https://pmaxey.com/',
   'weather/index.html': 'https://pmaxey.com/weather/',
   'sstv/index.html': 'https://pmaxey.com/sstv/',
+  'sstv/remote/index.html': 'https://pmaxey.com/sstv/remote/',
   'collages/index.html': 'https://pmaxey.com/collages/',
   'aos/index.html': 'https://pmaxey.com/aos/',
 };
@@ -45,7 +46,10 @@ for (const [entry, url] of Object.entries(canonicalPages)) {
   const html = await readFile(join(root, entry), 'utf8');
   assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m => m[1]), [url]);
   assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
-  const social = entry === 'collages/index.html'
+  const remoteFile = entry === 'sstv/remote/index.html';
+  const remoteManifest = remoteFile ? JSON.parse(await readFile(join(root, 'sstv/remote/captures.json'), 'utf8')) : null;
+  const remoteEvents = remoteManifest?.events.slice().sort((a,b) => b.capture_date.localeCompare(a.capture_date) || a.id.localeCompare(b.id));
+  const social = remoteEvents?.length ? '/sstv/remote/images/' + remoteEvents[0].captures[0].id + '.png' : entry === 'collages/index.html'
     ? '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
     : '/assets/skycatcher/baja.jpg';
   assert.ok(html.includes('<meta property="og:image" content="https://pmaxey.com' + social + '">'));

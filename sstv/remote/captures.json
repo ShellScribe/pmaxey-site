@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "id": "qo100-christmas-2026",
+      "capture_date": "2026-12-26",
+      "satellite": "QO-100",
+      "event": "Christmas SSTV",
+      "transmitter": "OM4ATC",
+      "frequency_hz": 10489615000,
+      "sideband": "USB",
+      "mode": "Martin M1",
+      "receiver": "goonhilly-websdr",
+      "captures": [
+        {
+          "id": "qo100-2026-12-26-01",
+          "title": "Christmas in Lysá pod Makytou"
+        },
+        {
+          "id": "qo100-2026-12-26-02",
+          "title": "Christmas at the ground station"
+        },
+        {
+          "id": "qo100-2026-12-26-03",
+          "title": "Christmas lights and church"
+        },
+        {
+          "id": "qo100-2026-12-26-04",
+          "title": "QO-100 uplink dish"
+        }
+      ]
+    }
+  ]
+}

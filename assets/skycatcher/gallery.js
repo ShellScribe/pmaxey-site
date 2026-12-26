@@ -65,6 +65,12 @@ if (typeof viewer?.showModal === 'function') {
   const base = viewer.querySelector('.viewer-base');
   const overlay = viewer.querySelector('.viewer-coastline');
   const caption = viewer.querySelector('figcaption');
+  const status = viewer.querySelector('.viewer-status');
+  function setViewerStatus(message) {
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message;
+  }
   function hideOverlay() {
     overlay.hidden = true;
     modalToggle.hidden = true;
@@ -80,8 +86,12 @@ if (typeof viewer?.showModal === 'function') {
     }
   }
   refreshViewer = revealOverlay;
-  base.addEventListener('load', () => { baseReady = base.naturalWidth > 0; revealOverlay(); });
-  base.addEventListener('error', () => { baseReady = false; hideOverlay(); caption.textContent = 'Image unavailable'; });
+  base.addEventListener('load', () => { baseReady = base.naturalWidth > 0; setViewerStatus(''); revealOverlay(); });
+  base.addEventListener('error', () => {
+    baseReady = false; hideOverlay();
+    if (status) setViewerStatus('Image unavailable. Close and try opening the original, or reload the page.');
+    else caption.textContent = 'Image unavailable';
+  });
   overlay.addEventListener('load', () => { overlayReady = overlay.naturalWidth > 0; revealOverlay(); });
   overlay.addEventListener('error', () => { overlayReady = false; hideOverlay(); });
   for (const link of frames) {
@@ -99,11 +109,16 @@ if (typeof viewer?.showModal === 'function') {
       const noteLabels = {'unavailable':'Coastline layer unavailable','no-coastline':'No coastline found in mapped swath','fixed-original':'Original image includes fixed outlines'};
       const label = ['approximate', 'approximate-stale'].includes(link.dataset.coastQuality) ? 'Approximate coastlines' : noteLabels[link.dataset.coastNote];
       caption.textContent = base.alt + (label ? ' · ' + label : '');
+      if (status) {
+        viewer.setAttribute('aria-label', 'Image: ' + base.alt);
+        setViewerStatus('Loading image…');
+      }
       base.src = link.href;
       if (link.dataset.fullCoast) overlay.src = link.dataset.fullCoast;
       viewer.showModal();
       baseReady = base.complete && base.naturalWidth > 0;
       overlayReady = !!link.dataset.fullCoast && overlay.complete && overlay.naturalWidth > 0;
+      if (baseReady) setViewerStatus('');
       revealOverlay();
     });
   }
@@ -113,6 +128,8 @@ if (typeof viewer?.showModal === 'function') {
     hideOverlay();
     base.removeAttribute('src');
     overlay.removeAttribute('src');
+    setViewerStatus('');
+    if (status) viewer.setAttribute('aria-label', 'Full capture');
     opener?.focus();
     opener = null;
   });
@@ -130,7 +147,7 @@ for (const frame of frames) {
     if (frame.querySelector('.image-unavailable')) return;
     const note = document.createElement('span');
     note.className = 'image-unavailable';
-    note.textContent = 'Image unavailable';
+    note.textContent = document.body?.classList.contains('sstv') ? 'Image unavailable. Try reloading.' : 'Image unavailable';
     base.hidden = true;
     if (overlay) overlay.hidden = true;
     if (button) { button.disabled = true; button.dataset.coastUnavailable = 'true'; setButton(button, key); }
