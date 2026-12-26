@@ -178,7 +178,10 @@ def sstv_rows(root):
             len(m['captures']) <= 100, 'Invalid SSTV manifest')
     seen = {}
     for c in m['captures']:
-        require(type(c) is dict and set(c) == {'id','title','capture_date','mode'}, 'Unexpected SSTV fields')
+        require(type(c) is dict and set(c) in (
+            {'id','title','capture_date','mode'}, {'id','title','capture_date','mode','partial'}),
+            'Unexpected SSTV fields')
+        require('partial' not in c or c['partial'] is True, 'Invalid SSTV partial-reception flag')
         identifier, title, mode = c['id'], c['title'], c['mode']
         require(isinstance(identifier, str) and len(identifier) <= 48 and SAFE_ID.fullmatch(identifier)
                 and identifier not in seen, 'Invalid or duplicate SSTV ID')
@@ -189,7 +192,8 @@ def sstv_rows(root):
         src = 'sstv/images/' + identifier + '.png'
         width, height = png_size(plain(root, src))
         seen[identifier] = dict(id=identifier, title=title, date=capture_date(c['capture_date']),
-                                mode=mode, group='SSTV', src='/' + src, width=width, height=height)
+                                mode=mode, group='SSTV', src='/' + src, width=width, height=height,
+                                partial=c.get('partial', False))
     images = root / 'sstv/images'
     if images.exists() or images.is_symlink():
         require(not images.is_symlink() and images.is_dir() and
@@ -475,6 +479,8 @@ def capture_mode(c, *, home=False):
     # Descriptive variants are already present in the approved HRPT file IDs.
     # The public LRPT mode and capture classification remain untouched.
     mode = c['mode']
+    if c['group'] == 'SSTV' and c.get('partial'):
+        mode += ' · Partial reception'
     if home and c['group'] == 'HRPT':
         mode = mode.replace(' · HRPT', '', 1)
     if c['group'] == 'HRPT' and not c.get('product'):
