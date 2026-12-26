@@ -27,7 +27,11 @@ with tempfile.TemporaryDirectory() as tmp:
         reject(lambda: m.remote_sstv_events(root))
         write(original)
     events = m.remote_sstv_events(root)
-    assert len(events) == 1 and len(events[0]['rows']) == 4
+    assert len(events) == len(original['events'])
+    expected_ids = {r['id'] for e in original['events'] for r in e['captures']}
+    assert {r['id'] for e in events for r in e['rows']} == expected_ids
+    assert len(expected_ids) == sum(len(e['rows']) for e in events)
+    assert any(r['id'] == 'qo100-2026-12-26-05' and r['title'] == 'Silent Night' for e in events for r in e['rows'])
     for row in events[0]['rows']:
         assert row['src'].startswith('/sstv/remote/images/')
         assert row['remote'] is True and (row['width'], row['height']) == (320, 256)
@@ -54,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
     images[1].unlink(); reject(lambda: m.remote_sstv_events(root))
     images[1].symlink_to(images[0]); reject(lambda: m.remote_sstv_events(root))
     images[1].unlink(); images[1].write_bytes(before)
-    assert len(m.remote_sstv_events(root)[0]['rows']) == 4
+    assert sum(len(e['rows']) for e in m.remote_sstv_events(root)) == len(expected_ids)
 print('remote manifest verified')
 `;
   assert.match(execFileSync('python3', ['-B','-c',script,renderer,site], {encoding:'utf8'}), /verified/);
