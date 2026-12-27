@@ -700,7 +700,32 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-def page(name, content, fixture, has_collages=False, *, assets, remote_social=None):
+def station_ticker(root, assets):
+    config = root / 'assets/skycatcher/station-ticker.json'
+    if not config.exists():
+        return ''
+    data = strict_json(plain(root, 'assets/skycatcher/station-ticker.json'))
+    require(isinstance(data, dict) and set(data) == {'entries'}, 'Invalid station ticker data')
+    entries = data['entries']
+    require(isinstance(entries, list) and 1 <= len(entries) <= 8 and
+            all(isinstance(entry, str) and 1 <= len(entry) <= 80 and entry.isprintable()
+                for entry in entries), 'Invalid station ticker entries')
+    for asset in ('station-ticker.css', 'station-ticker.js'):
+        rel = f'assets/skycatcher/{asset}'
+        digest = sha256(plain(root, rel).read_bytes()).hexdigest()[:12]
+        assets[asset] = f'/{rel}?v={digest}'
+    messages = ' <span class="station-ticker-divider" aria-hidden="true">•</span> '.join(
+        f'<span class="station-ticker-entry">{escape(entry)}</span>' for entry in entries
+    )
+    return ('<aside class="station-ticker" aria-label="Ticker">'
+            '<div class="station-ticker-content" id="station-ticker-content">'
+            f'<p class="station-ticker-message">{messages}</p>'
+            '<div class="station-ticker-belt" aria-hidden="true"><div class="station-ticker-track"></div></div></div>'
+            '<button class="station-ticker-control" type="button" aria-controls="station-ticker-content" '
+            'aria-label="Pause scrolling ticker" aria-pressed="false" hidden></button></aside>')
+
+
+def page(name, content, fixture, has_collages=False, *, assets, remote_social=None, ticker=''):
     route, title, description = PAGE_METADATA[name]
     url = SITE_URL + route
     metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
@@ -729,6 +754,14 @@ def page(name, content, fixture, has_collages=False, *, assets, remote_social=No
     nav = ''.join(nav_links)
     robots = '<meta name="robots" content="noindex,nofollow">' if fixture else ''
     viewer_status = '<p class="viewer-status" role="status" hidden></p>' if name in ('sstv','sstv-remote') else ''
+    body_class = 'sstv sstv-remote' if name == 'sstv-remote' else name
+    masthead = '<strong><a href="/" aria-label="Skycatcher home">Skycatcher</a></strong>'
+    ticker_assets = ''
+    if ticker:
+        body_class += ' home-with-ticker'
+        masthead = ''
+        ticker_assets = (f'<link rel="stylesheet" href="{assets["station-ticker.css"]}">'
+                         f'<script defer src="{assets["station-ticker.js"]}"></script>')
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">{robots}'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<meta name="color-scheme" content="dark">'
@@ -736,8 +769,8 @@ def page(name, content, fixture, has_collages=False, *, assets, remote_social=No
             f'<link rel="stylesheet" href="{assets["gallery.css"]}">' 
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
-            f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {'sstv sstv-remote' if name == 'sstv-remote' else name}">'
-            '<header><div class="wrap"><strong><a href="/" aria-label="Skycatcher home">Skycatcher</a></strong>'
+            f'<script defer src="{assets["gallery.js"]}"></script>{ticker_assets}</head>'
+            f'<body class="site {body_class}">{ticker}<header><div class="wrap">{masthead}'
             f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
@@ -894,7 +927,8 @@ def render(root, *, fixture=False):
     require(used == set(coastlines), 'Coastline layer references non-gallery base')
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
     pages = {
-        'index.html': page('home', recent, fixture, collages is not None, assets=assets),
+        'index.html': page('home', recent, fixture, collages is not None, assets=assets,
+                           ticker=station_ticker(root, assets)),
         'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets),
         'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
         'sstv/index.html': page('sstv', '<section class="archive-page"><h1>SSTV archive</h1>' +
