@@ -1648,6 +1648,10 @@
       "reason": "unavailable"
     },
     {
+      "base": "weather/hrpt/2026-12-27-meteor-m2-4-rx-4ea916d657023cf45300.png",
+      "reason": "no-coastline"
+    },
+    {
       "base": "weather/hrpt/2026-12-27-meteor-m2-4-rx-94e2e6826861681b3c51.png",
       "reason": "no-coastline"
     },
