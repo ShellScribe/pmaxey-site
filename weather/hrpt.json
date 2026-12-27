@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-27-meteor-m2-3-rx-9081834b50c55ee99e74",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-27",
+      "width": 1336,
+      "height": 1700,
+      "product": "AVHRR 124 false color"
+    },
+    {
       "id": "2026-12-27-meteor-m2-3-rx-254757aad550e6c6c9b0",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-27",
