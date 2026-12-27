@@ -700,54 +700,7 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-# Event dates are public announcements, not local observing times. Keep them
-# explicitly dated; the client hides expired notices without a new deploy.
-TICKER_EVENTS = (
-    ('QMR-KWT-2 anniversary SSTV', 'Dec 28–29, 2026 UTC · 436.950 MHz',
-     '2026-12-29T19:30:00Z', 'https://www.listkuwait.com/en/listings/qmr-kwt-2-first-anniversary-sstv-event'),
-    ('ISS holiday SSTV', 'Dec 31, 2026–Jan 7, 2027 · 437.550 MHz · times TBD',
-     '2027-01-08T00:00:00Z', 'https://www.ariss.org/upcoming-sstv-events.html'),
-)
-
-
-def station_ticker(weather, local_sstv):
-    """A date-only feed of published receptions; same-day times aren't public."""
-    items = []
-    for title, detail, expiry, source in TICKER_EVENTS:
-        items.append(f'<li data-expiry="{expiry}"><span class="ticker-tag">EVENT</span> '
-                     f'<a href="{escape(source, quote=True)}">{escape(title)}</a> · {escape(detail)}</li>')
-    for mode, rows in (('HRPT', [r for r in weather if r['group'] == 'HRPT']),
-                       ('LRPT', [r for r in weather if r['group'] == 'Weather'])):
-        if not rows:
-            continue
-        day = max(r['date'] for r in rows)
-        capture_names = ' / '.join(sorted({r['title'] for r in rows if r['date'] == day}))
-        items.append(f'<li><span class="ticker-tag">{mode}</span> '
-                     f'<a href="/weather/#day-{day}">{escape(capture_names)}</a> · '
-                     f'<time datetime="{day}">{day.strftime("%b %d, %Y")}</time> · received imagery</li>')
-    if local_sstv:
-        day = max(r['date'] for r in local_sstv)
-        latest = [r for r in local_sstv if r['date'] == day]
-        complete = [r for r in latest if not r.get('partial')]
-        label = ' / '.join(sorted({r['title'] for r in (complete or latest)}))
-        quality = 'decoded image' if complete else 'partial reception'
-        items.append(f'<li><span class="ticker-tag">SSTV</span> '
-                     f'<a href="/sstv/#day-{day}">{escape(label)}</a> · '
-                     f'<time datetime="{day}">{day.strftime("%b %d, %Y")}</time> · {quality}</li>')
-    # Only the user-approved, date-only aggregate from the private station
-    # dashboard. It is a screened infrared estimate, not a thermometer or
-    # a live feed; no private coordinates, timestamps, or underlying data.
-    items.insert(0, '<li><span class="ticker-tag">QTH</span> approx. 55.5°F · '
-                    'MSU-MR Ch 5 (10.8 µm) brightness temperature · '
-                    '<time datetime="2026-12-25">Dec 25, 2026</time> · not air temperature</li>')
-    return ('<aside class="station-ticker" aria-label="Station log and upcoming events">'
-            '<span class="ticker-label">Station log</span>'
-            '<div class="ticker-window" tabindex="0" aria-label="Scroll station updates">'
-            '<ul class="ticker-items">' + ''.join(items) + '</ul></div>'
-            '<button type="button" class="ticker-pause" hidden>Pause</button></aside>')
-
-
-def page(name, content, fixture, has_collages=False, *, assets, remote_social=None, ticker=''):
+def page(name, content, fixture, has_collages=False, *, assets, remote_social=None):
     route, title, description = PAGE_METADATA[name]
     url = SITE_URL + route
     metadata = f'<meta name="description" content="{escape(description, quote=True)}">'
@@ -785,7 +738,7 @@ def page(name, content, fixture, has_collages=False, *, assets, remote_social=No
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
             f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {'sstv sstv-remote' if name == 'sstv-remote' else name}">'
             '<header><div class="wrap"><strong><a href="/" aria-label="Skycatcher home">Skycatcher</a></strong>'
-            f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{ticker}{content}'
+            f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
             '<img class="viewer-coastline coastline-layer" alt="" aria-hidden="true" hidden></div><figcaption></figcaption></figure>' + viewer_status
@@ -930,7 +883,6 @@ def render(root, *, fixture=False):
         weather_blurb += ' Shortwave IR images show qualitative contrast.'
     sstv, overlay = sstv_rows(root)
     remote = remote_sstv_events(root, (c['id'] for c in sstv))
-    ticker = station_ticker(weather, sstv)
     recent = hero(overlay) + '<section class="latest" aria-labelledby="latest"><h2 id="latest">Recent images</h2>'
     recent_rows = recent_captures(sstv + weather + [row for event in remote for row in event['rows']])
     recent += cards(recent_rows, home=True) + '</section>'
@@ -942,16 +894,16 @@ def render(root, *, fixture=False):
     require(used == set(coastlines), 'Coastline layer references non-gallery base')
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
     pages = {
-        'index.html': page('home', recent, fixture, collages is not None, assets=assets, ticker=ticker),
-        'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets, ticker=ticker),
-        'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets, ticker=ticker),
+        'index.html': page('home', recent, fixture, collages is not None, assets=assets),
+        'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets),
+        'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
         'sstv/index.html': page('sstv', '<section class="archive-page"><h1>SSTV archive</h1>' +
                                 sstv_archive_nav(len(sstv), sum(len(e['rows']) for e in remote)) +
                                 f'<p class="archive-blurb">{SSTV_BLURB}</p>' +
                                 (cards(sorted_captures(sstv)) if sstv else f'<p>{SSTV_EMPTY}</p>') + '</section>',
-                                fixture, collages is not None, assets=assets, ticker=ticker),
+                                fixture, collages is not None, assets=assets),
         'sstv/remote/index.html': page('sstv-remote', remote_sstv_content(remote, len(sstv)), fixture,
-                                       collages is not None, assets=assets, ticker=ticker,
+                                       collages is not None, assets=assets,
                                        remote_social=remote[0]['rows'][0] if remote else None),
     }
     if not daily:
@@ -968,9 +920,9 @@ def render(root, *, fixture=False):
                    'in the <a href="/weather/">Weather archive</a>.</p>'
                    f'<ul>{links}</ul></section>')
         pages['daily-capture/index.html'] = page('daily-capture', content, fixture,
-                                                 collages is not None, assets=assets, ticker=ticker)
+                                                 collages is not None, assets=assets)
     if collages is not None:
-        pages['collages/index.html'] = page('collages', collages, fixture, True, assets=assets, ticker=ticker)
+        pages['collages/index.html'] = page('collages', collages, fixture, True, assets=assets)
     return pages
 
 
