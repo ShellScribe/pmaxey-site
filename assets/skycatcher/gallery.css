@@ -310,3 +310,21 @@ dialog .coastline-toggle { margin: 0; font: inherit; }
   body.sstv {padding-inline:12px;}
   .reception-nav {gap:0 4px;}
 }
+
+/* Station tape: compact date-only reception updates, with a motion control. */
+.station-ticker {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0;background:#10191d;border:1px solid #45606b;color:#e6f0f4;min-width:0;margin:0 0 14px;font:13px/1.4 var(--mono)}
+.ticker-label {padding:0 10px;color:#1ef5ff;font-weight:bold;white-space:nowrap;border-right:1px solid #45606b;align-self:stretch;display:flex;align-items:center}
+.ticker-window {min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain;scrollbar-color:#45606b #10191d;}
+.ticker-window::-webkit-scrollbar {display:none}
+.ticker-window:focus-visible {outline-offset:-3px}
+.ticker-items {display:flex;align-items:center;list-style:none;width:max-content;margin:0;padding:0;min-height:44px;white-space:nowrap}
+.ticker-items li {display:flex;align-items:center;gap:.5ch;padding:0 14px;border-right:1px solid #45606b;min-height:24px}
+.ticker-items li[hidden] {display:none}
+.ticker-items li:last-child {border-right:0}
+.ticker-tag {color:#1ef5ff;font-weight:bold;margin-right:.5ch}
+.ticker-items a {color:#e6f0f4;display:inline-flex;align-items:center;min-height:44px}
+.ticker-items a:focus-visible {outline-offset:-2px}
+.ticker-pause {align-self:stretch;min-width:58px;min-height:44px;padding:0 8px;background:#1e3038;color:#e6f0f4;border:0;border-left:1px solid #45606b;font:inherit;cursor:pointer}
+.ticker-pause:hover {background:#293d47}
+.ticker-pause[hidden]{display:none}
+@media(max-width:400px){.station-ticker{font-size:12px}.ticker-label{padding-inline:7px}.ticker-items li{padding-inline:9px}.ticker-pause{min-width:51px;padding-inline:5px}}

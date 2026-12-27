@@ -94,7 +94,8 @@ for (const pass of manifest.passes) {
 }
 const daily = await readFile(join(root, 'daily-capture/index.html'), 'utf8');
 assert.doesNotMatch(daily, /\b\d{2}:\d{2}(?::\d{2})?\s*(?:UTC|MST)\b|\b(?:rise|set|peak)_utc\b|Calculated pass times and azimuths/i);
-const dailyDates = [...daily.matchAll(/<time[^>]* datetime="([^"]+)"/g)].map(m => m[1]);
+const dailyArchive = daily.replace(/<aside class="station-ticker"[\s\S]*?<\/aside>/, "");
+const dailyDates = [...dailyArchive.matchAll(/<time[^>]* datetime="([^"]+)"/g)].map(m => m[1]);
 if (manifest.passes.length) {
   const recent = manifest.passes.slice(0, 4);
   assert.deepEqual(dailyDates, recent.map(pass => pass.capture_date));

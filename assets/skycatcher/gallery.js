@@ -173,3 +173,49 @@ for (const frame of frames) {
     check();
   }
 }
+
+// A scrollable tape rather than a marquee: all items remain reachable by
+// touch, keyboard, and assistive technology. Pause or reduced-motion is static.
+const ticker = document.querySelector?.('.station-ticker');
+if (ticker) {
+  const lane = ticker.querySelector('.ticker-window');
+  const control = ticker.querySelector('.ticker-pause');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function expireEvents() {
+    for (const event of ticker.querySelectorAll('[data-expiry]')) {
+      event.hidden = Date.now() >= Date.parse(event.dataset.expiry);
+    }
+  }
+  expireEvents();
+  let paused = motion.matches, hovering = false, focused = false;
+  let last = null, position = lane.scrollLeft;
+  function updateControl() { control.textContent = paused ? 'Play' : 'Pause'; }
+  control.hidden = false;
+  updateControl();
+  control.addEventListener('click', () => { paused = !paused; position = lane.scrollLeft; updateControl(); });
+  motion.addEventListener('change', e => { paused = e.matches; updateControl(); });
+  lane.addEventListener('pointerenter', () => { hovering = true; });
+  lane.addEventListener('pointerleave', () => { hovering = false; position = lane.scrollLeft; });
+  lane.addEventListener('focusin', () => { focused = true; });
+  lane.addEventListener('focusout', () => { focused = false; position = lane.scrollLeft; });
+  lane.addEventListener('touchstart', () => { paused = true; updateControl(); }, {passive: true});
+  lane.addEventListener('wheel', () => { paused = true; updateControl(); }, {passive: true});
+  let waitUntil = 0;
+  function tick(now) {
+    if (last === null) waitUntil = now + 1600;
+    const dt = Math.min(now - (last ?? now), 50); last = now;
+    const max = lane.scrollWidth - lane.clientWidth;
+    if (!paused && !hovering && !focused && !document.hidden && max > 0 && now > waitUntil) {
+      position += dt * .035;
+      if (position >= max) {
+        lane.scrollLeft = max;
+        position = -1;
+        waitUntil = now + 1800;
+      } else if (position < 0) { position = 0; lane.scrollLeft = 0; }
+      else lane.scrollLeft = position;
+    } else if (paused || hovering || focused) position = lane.scrollLeft;
+    window.requestAnimationFrame(tick);
+  }
+  window.requestAnimationFrame(tick);
+  window.setInterval(expireEvents, 60000);
+}
