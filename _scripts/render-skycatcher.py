@@ -737,7 +737,7 @@ def page(name, content, fixture, has_collages=False, *, assets, remote_social=No
             '<link rel="icon" type="image/png" sizes="16x16" href="/assets/skycatcher/favicon-16.png">'
             '<link rel="icon" type="image/png" sizes="32x32" href="/assets/skycatcher/favicon-32.png">'
             f'<script defer src="{assets["gallery.js"]}"></script></head><body class="site {'sstv sstv-remote' if name == 'sstv-remote' else name}">'
-            '<header><div class="wrap"><strong><a href="/" aria-label="Paul Maxey, Skycatcher home">Paul Maxey</a></strong>'
+            '<header><div class="wrap"><strong><a href="/" aria-label="Skycatcher home">Skycatcher</a></strong>'
             f'<nav aria-label="Site navigation">{nav}</nav></div></header><main class="wrap">{content}'
             '<footer>Powered by Skycatcher API</footer></main>'
             '<dialog id="capture-viewer" aria-label="Full capture"><figure><div class="viewer-frame"><img class="viewer-base" alt="">'
