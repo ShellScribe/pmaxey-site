@@ -1692,6 +1692,10 @@
       "reason": "no-coastline"
     },
     {
+      "base": "weather/hrpt/2026-12-28-meteor-m2-4-rx-0ac54631eacc749db743.png",
+      "reason": "unavailable"
+    },
+    {
       "base": "weather/lrpt/2026-11-22-meteor-m2-3-rx-e6a9d71fd133f96e948d.png",
       "reason": "unavailable"
     },
