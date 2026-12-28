@@ -758,7 +758,7 @@ def page(name, content, fixture, has_collages=False, *, assets, remote_social=No
     masthead = '<strong><a href="/" aria-label="Skycatcher home">Skycatcher</a></strong>'
     ticker_assets = ''
     if ticker:
-        body_class += ' home-with-ticker'
+        body_class += ' with-station-ticker'
         masthead = ''
         ticker_assets = (f'<link rel="stylesheet" href="{assets["station-ticker.css"]}">'
                          f'<script defer src="{assets["station-ticker.js"]}"></script>')
@@ -926,19 +926,19 @@ def render(root, *, fixture=False):
     collages = collage_content(root, singles + curated, coastlines, used, notes, notes_used)
     require(used == set(coastlines), 'Coastline layer references non-gallery base')
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
+    page_options = dict(assets=assets, ticker=station_ticker(root, assets))
     pages = {
-        'index.html': page('home', recent, fixture, collages is not None, assets=assets,
-                           ticker=station_ticker(root, assets)),
-        'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, assets=assets),
-        'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, assets=assets),
+        'index.html': page('home', recent, fixture, collages is not None, **page_options),
+        'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, **page_options),
+        'weather/index.html': page('weather', archive('Weather archive', weather_blurb, weather), fixture, collages is not None, **page_options),
         'sstv/index.html': page('sstv', '<section class="archive-page"><h1>SSTV archive</h1>' +
                                 sstv_archive_nav(len(sstv), sum(len(e['rows']) for e in remote)) +
                                 f'<p class="archive-blurb">{SSTV_BLURB}</p>' +
                                 (cards(sorted_captures(sstv)) if sstv else f'<p>{SSTV_EMPTY}</p>') + '</section>',
-                                fixture, collages is not None, assets=assets),
+                                fixture, collages is not None, **page_options),
         'sstv/remote/index.html': page('sstv-remote', remote_sstv_content(remote, len(sstv)), fixture,
-                                       collages is not None, assets=assets,
-                                       remote_social=remote[0]['rows'][0] if remote else None),
+                                       collages is not None,
+                                       remote_social=remote[0]['rows'][0] if remote else None, **page_options),
     }
     if not daily:
         require(curated, 'An empty daily feed requires a curated LRPT archive')
@@ -954,9 +954,9 @@ def render(root, *, fixture=False):
                    'in the <a href="/weather/">Weather archive</a>.</p>'
                    f'<ul>{links}</ul></section>')
         pages['daily-capture/index.html'] = page('daily-capture', content, fixture,
-                                                 collages is not None, assets=assets)
+                                                 collages is not None, **page_options)
     if collages is not None:
-        pages['collages/index.html'] = page('collages', collages, fixture, True, assets=assets)
+        pages['collages/index.html'] = page('collages', collages, fixture, True, **page_options)
     return pages
 
 

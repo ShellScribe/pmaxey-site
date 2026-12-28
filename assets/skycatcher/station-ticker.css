@@ -1,8 +1,8 @@
-body.home.home-with-ticker {
+body.with-station-ticker {
   row-gap: 12px;
 }
 
-.home-with-ticker .station-ticker {
+.with-station-ticker .station-ticker {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
@@ -15,7 +15,7 @@ body.home.home-with-ticker {
   font: 12px/1.25 var(--mono);
 }
 
-.home-with-ticker .station-ticker-content {
+.with-station-ticker .station-ticker-content {
   position: relative;
   container-type: inline-size;
   flex: 1;
@@ -25,12 +25,12 @@ body.home.home-with-ticker {
   min-height: 32px;
 }
 
-.home-with-ticker .station-ticker-message {
+.with-station-ticker .station-ticker-message {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
-.home-with-ticker .station-ticker-belt {
+.with-station-ticker .station-ticker-belt {
   position: absolute;
   inset: 0;
   display: grid;
@@ -39,18 +39,18 @@ body.home.home-with-ticker {
   visibility: hidden;
 }
 
-.home-with-ticker .station-ticker-track {
+.with-station-ticker .station-ticker-track {
   display: flex;
   width: max-content;
   animation: station-ticker-scroll var(--ticker-duration, 44s) linear .6s infinite paused;
 }
 
-.home-with-ticker .station-ticker-repeat {
+.with-station-ticker .station-ticker-repeat {
   display: flex;
   white-space: nowrap;
 }
 
-.home-with-ticker .station-ticker-repeat span {
+.with-station-ticker .station-ticker-repeat span {
   padding-inline-end: 7ch;
 }
 
@@ -58,7 +58,7 @@ body.home.home-with-ticker {
   to { transform: translateX(-50%); }
 }
 
-.home-with-ticker .station-ticker-control:not([hidden]) {
+.with-station-ticker .station-ticker-control:not([hidden]) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -70,74 +70,74 @@ body.home.home-with-ticker {
   cursor: pointer;
 }
 
-.home-with-ticker .station-ticker-control:focus-visible {
+.with-station-ticker .station-ticker-control:focus-visible {
   outline: 1px solid var(--muted);
   outline-offset: -2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-with-ticker .station-ticker[data-playing] .station-ticker-message {
+  .with-station-ticker .station-ticker[data-playing] .station-ticker-message {
     opacity: 0;
     user-select: none;
   }
 
-  .home-with-ticker .station-ticker[data-playing] .station-ticker-belt {
+  .with-station-ticker .station-ticker[data-playing] .station-ticker-belt {
     visibility: visible;
   }
 
-  .home-with-ticker .station-ticker[data-playing]:not([data-suspended]) .station-ticker-track {
+  .with-station-ticker .station-ticker[data-playing]:not([data-suspended]) .station-ticker-track {
     animation-play-state: running;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-with-ticker .station-ticker-track {
+  .with-station-ticker .station-ticker-track {
     animation: none;
   }
 
-  .home-with-ticker .station-ticker-control {
+  .with-station-ticker .station-ticker-control {
     display: none;
   }
 }
 
-body.home-with-ticker > header {
+body.with-station-ticker > header {
   min-height: calc(100vh - 69px);
   padding-top: 2px;
 }
 
-body.home-with-ticker > header nav {
+body.with-station-ticker > header nav {
   padding-top: 4px;
 }
 
 @media (max-width: 900px) {
-  .home-with-ticker .station-ticker {
+  .with-station-ticker .station-ticker {
     padding-inline-start: 0;
   }
 
-  body.home-with-ticker > header {
+  body.with-station-ticker > header {
     min-height: auto;
     padding: 3px 0 12px;
   }
 
-  body.home-with-ticker > header nav {
+  body.with-station-ticker > header nav {
     padding-top: 0;
   }
 }
 
 @media (max-width: 580px) {
-  .home-with-ticker .station-ticker-entry {
+  .with-station-ticker .station-ticker-entry {
     display: block;
   }
 
-  .home-with-ticker .station-ticker-divider {
+  .with-station-ticker .station-ticker-divider {
     display: none;
   }
 
-  .home-with-ticker .station-ticker-track {
+  .with-station-ticker .station-ticker-track {
     animation-delay: 1.8s;
   }
 
-  .home-with-ticker .station-ticker-repeat span {
+  .with-station-ticker .station-ticker-repeat span {
     min-width: 100cqw;
     padding-inline-end: 2ch;
   }
