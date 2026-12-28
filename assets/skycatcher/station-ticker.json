@@ -1,6 +1,6 @@
 {
-  "entries": [
-    "DEC 27 · M2-3 HRPT · Avg SNR 4.9 dB",
-    "DEC 26 · UmKA-1 SSTV partial decode"
-  ]
+  "avg_snr_db": {
+    "2026-12-27-meteor-m2-3-rx-9081834b50c55ee99e74": 4.9,
+    "2026-12-27-meteor-m2-3-rx-4843a48eedb1a395b88d": 8.13
+  }
 }

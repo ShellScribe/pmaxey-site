@@ -700,16 +700,42 @@ def hero(overlay):
             '<p>A home-grown satellite receiving station</p></div></div></section>')
 
 
-def station_ticker(root, assets):
+def latest_station_entries(hrpt, lrpt, sstv, measured):
+    captures = []
+    weather = [('HRPT', row) for row in hrpt] + [('LRPT', row) for row in lrpt]
+    if weather:
+        # Publishers prepend new records. Use the gallery's HRPT priority for date ties.
+        captures.append(max(weather, key=lambda capture: capture[1]['date']))
+    if sstv:
+        captures.append(('SSTV', max(sstv, key=lambda row: row['date'])))
+    entries = []
+    for mode, row in sorted(captures, key=lambda capture: capture[1]['date'], reverse=True):
+        day = row['date'].strftime('%b %d').upper()
+        if mode == 'SSTV':
+            copy = row['title'] + (' partial decode' if row.get('partial') else ' received')
+        else:
+            copy = f"{row['title'].removeprefix('Meteor ')} {mode} received"
+        if row['id'] in measured:
+            if mode != 'SSTV':
+                copy = copy.removesuffix(' received')
+            copy += f" · Avg SNR {measured[row['id']]:.1f} dB"
+        entries.append(f'{day} · {copy}')
+    return entries
+
+
+def station_ticker(root, assets, hrpt, lrpt, sstv):
     config = root / 'assets/skycatcher/station-ticker.json'
     if not config.exists():
         return ''
     data = strict_json(plain(root, 'assets/skycatcher/station-ticker.json'))
-    require(isinstance(data, dict) and set(data) == {'entries'}, 'Invalid station ticker data')
-    entries = data['entries']
-    require(isinstance(entries, list) and 1 <= len(entries) <= 8 and
-            all(isinstance(entry, str) and 1 <= len(entry) <= 80 and entry.isprintable()
-                for entry in entries), 'Invalid station ticker entries')
+    require(isinstance(data, dict) and set(data) == {'avg_snr_db'}, 'Invalid station ticker data')
+    measured = data['avg_snr_db']
+    require(isinstance(measured, dict) and
+            all(SAFE_ID.fullmatch(key) and type(value) in (int, float) and -100 <= value <= 100
+                for key, value in measured.items()), 'Invalid station ticker measurements')
+    entries = latest_station_entries(hrpt, lrpt, sstv, measured)
+    if not entries:
+        return ''
     for asset in ('station-ticker.css', 'station-ticker.js'):
         rel = f'assets/skycatcher/{asset}'
         digest = sha256(plain(root, rel).read_bytes()).hexdigest()[:12]
@@ -926,7 +952,7 @@ def render(root, *, fixture=False):
     collages = collage_content(root, singles + curated, coastlines, used, notes, notes_used)
     require(used == set(coastlines), 'Coastline layer references non-gallery base')
     require(notes_used == set(notes), 'Unavailable coastline references non-gallery base')
-    page_options = dict(assets=assets, ticker=station_ticker(root, assets))
+    page_options = dict(assets=assets, ticker=station_ticker(root, assets, singles, curated, sstv))
     pages = {
         'index.html': page('home', recent, fixture, collages is not None, **page_options),
         'aos/index.html': page('aos', aos_content(root), fixture, collages is not None, **page_options),
