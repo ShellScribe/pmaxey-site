@@ -389,6 +389,15 @@
       "quality": "approximate"
     },
     {
+      "base": "weather/hrpt/2026-12-28-meteor-m2-3-rx-4185c0b53a38d79e9f99.jpg",
+      "layer": "assets/skycatcher/coastlines/c4076344ed80797c1e5ae676ee10ddd0.png",
+      "width": 544,
+      "height": 1700,
+      "base_sha256": "4185c0b53a38d79e9f99a4688d724cbf0b3fa88203557f3a33b0d91886cc3fb5",
+      "layer_sha256": "3b2731dd662e4d892271a908e40b86ec59d543324e65399044bfd85cdb930a86",
+      "quality": "approximate"
+    },
+    {
       "base": "weather/lrpt/2026-11-04-meteor-m2-3-rx-791a45a96e0c9e6c02d0.png",
       "layer": "assets/skycatcher/coastlines/cf256dcafaeaa63934e09c92a3664984.png",
       "width": 1500,
@@ -1629,6 +1638,15 @@
       "base_sha256": "dd24d06581accc972b0cf560680baea010f363b95aeef319ce887abbe5606f21",
       "layer_sha256": "fd2cc7af724e4697c462247c7e4eec4c4c16992737a35341ef36302aaef2dfa9",
       "quality": "approximate-stale"
+    },
+    {
+      "base": "weather/lrpt/2026-12-28-meteor-m2-3-rx-e59b0377d23c1413d19f.png",
+      "layer": "assets/skycatcher/coastlines/fe37e1d983f906d960d00958ab816726.png",
+      "width": 1300,
+      "height": 312,
+      "base_sha256": "e59b0377d23c1413d19f96ea49af072f249514ee42a7d352f2981a15c66f5164",
+      "layer_sha256": "5807e15ff97f236eacc6ecd9ff5c88d4d03c38891459288837ebf0f17664d92a",
+      "quality": "approximate"
     },
     {
       "base": "weather/lrpt/2026-12-28-meteor-m2-4-rx-eb5c7dc5a756591d9505.png",

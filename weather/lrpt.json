@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-28-meteor-m2-3-rx-e59b0377d23c1413d19f",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-28",
+      "width": 1300,
+      "height": 312,
+      "product": "MSU-MR 124 false color"
+    },
+    {
       "id": "2026-12-28-meteor-m2-4-rx-eb5c7dc5a756591d9505",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-28",
