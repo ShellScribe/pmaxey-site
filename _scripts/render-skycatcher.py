@@ -23,7 +23,7 @@ SSTV_BLURB = ('Slow-scan television (SSTV) sends still pictures over amateur rad
               'These images were received with my own antennas in Tucson.')
 PNG_TYPES = {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND', b'sRGB', b'gAMA', b'cHRM', b'cICP'}
 SAFE_ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
-SITE_URL = 'https://pmaxey.com'
+SITE_URL = 'https://skycatcher.space'
 SOCIAL_IMAGE = '/assets/skycatcher/baja.jpg'
 COLLAGE_SOCIAL_IMAGE = '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
 PAGE_METADATA = {

@@ -108,9 +108,9 @@ assert f'Remote captures <small>{remote_count}</small>' in loc and f'Remote capt
 assert 'href="/sstv/" aria-current="page">Local captures' in loc
 assert 'href="/sstv/remote/" aria-current="page">Remote captures' in rem
 assert 'href="/sstv/" aria-current="location"' in rem
-assert '<link rel="canonical" href="https://pmaxey.com/sstv/remote/">' in rem
-assert '<meta property="og:url" content="https://pmaxey.com/sstv/remote/">' in rem
-assert '<meta property="og:image" content="https://pmaxey.com/sstv/remote/images/' in rem
+assert '<link rel="canonical" href="https://skycatcher.space/sstv/remote/">' in rem
+assert '<meta property="og:url" content="https://skycatcher.space/sstv/remote/">' in rem
+assert '<meta property="og:image" content="https://skycatcher.space/sstv/remote/images/' in rem
 assert 'OM4ATC · 10,489.615 MHz USB · Martin M1' in rem
 assert 'https://eshail.batc.org.uk/nb/' in rem and 'Cornwall, UK' in rem
 assert 'aria-label="View UmKA-1 SSTV (image 1)' in loc

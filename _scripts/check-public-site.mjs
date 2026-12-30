@@ -14,7 +14,7 @@ async function scan(dir) {
     const text = await readFile(path, 'utf8');
     // The existing terminal prompt is a username@hostname, not a contact address.
     const emails = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
-    assert.deepEqual(emails.filter(e => e !== 'guest@pmaxey.com'), [], 'Contact address in ' + path);
+    assert.deepEqual(emails.filter(e => e !== 'guest@skycatcher.space'), [], 'Contact address in ' + path);
     assert.ok(!/TURNSTILE_SECRET|CONTACT_EMAIL|XXXX\.DUMMY\.TOKEN|1x0000000000000000000000000000000AA|pandastor\.com|\b(?:rise|set|peak)_utc\b/i.test(text), 'Private/test implementation in ' + path);
     checked++;
   }
@@ -29,17 +29,17 @@ for (const page of retired) {
   await assert.rejects(stat(join(root, page + '.html')), { code: 'ENOENT' });
 }
 const canonicalPages = {
-  'index.html': 'https://pmaxey.com/',
-  'weather/index.html': 'https://pmaxey.com/weather/',
-  'sstv/index.html': 'https://pmaxey.com/sstv/',
-  'sstv/remote/index.html': 'https://pmaxey.com/sstv/remote/',
-  'collages/index.html': 'https://pmaxey.com/collages/',
-  'aos/index.html': 'https://pmaxey.com/aos/',
+  'index.html': 'https://skycatcher.space/',
+  'weather/index.html': 'https://skycatcher.space/weather/',
+  'sstv/index.html': 'https://skycatcher.space/sstv/',
+  'sstv/remote/index.html': 'https://skycatcher.space/sstv/remote/',
+  'collages/index.html': 'https://skycatcher.space/collages/',
+  'aos/index.html': 'https://skycatcher.space/aos/',
 };
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), Object.values(canonicalPages));
-assert.match(await readFile(join(root, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/pmaxey\.com\/sitemap\.xml$/m);
+assert.match(await readFile(join(root, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/skycatcher\.space\/sitemap\.xml$/m);
 const titles = new Set();
 const descriptions = new Set();
 for (const [entry, url] of Object.entries(canonicalPages)) {
@@ -52,7 +52,7 @@ for (const [entry, url] of Object.entries(canonicalPages)) {
   const social = remoteEvents?.length ? '/sstv/remote/images/' + remoteEvents[0].captures[0].id + '.png' : entry === 'collages/index.html'
     ? '/collages/images/2026-12-20-meteor-124-full-preview.jpg'
     : '/assets/skycatcher/baja.jpg';
-  assert.ok(html.includes('<meta property="og:image" content="https://pmaxey.com' + social + '">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://skycatcher.space' + social + '">'));
   assert.match(html, /href="\/collages\/"(?: aria-current="page")?>Collages<\/a>/);
   assert.match(html, /href="\/aos\/"(?: aria-current="page")?>AOS<\/a>/);
   assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);

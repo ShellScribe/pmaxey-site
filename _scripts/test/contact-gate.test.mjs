@@ -91,7 +91,7 @@ test('script errors and load timeouts leave a retry and non-sensitive fallback',
 });
 
 test('missing sitekey and testing sitekey on a public hostname leave the static fallback', () => {
-  for (const config of [{ sitekey: '' }, { hostname: 'pmaxey.com' }]) {
+  for (const config of [{ sitekey: '' }, { hostname: 'skycatcher.space' }]) {
     const p = preview(config);
     assert.equal(p.start.hidden, true);
     assert.equal(p.scripts.length, 0);

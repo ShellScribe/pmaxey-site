@@ -10,7 +10,7 @@
   var maximizeButton = document.querySelector("[data-quiet-maximize]");
   var summary = consoleDetails ? consoleDetails.querySelector(".quiet-console__summary") : null;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var promptText = "guest@pmaxey.com:~$ ";
+  var promptText = "guest@skycatcher.space:~$ ";
   var catImage = panel ? panel.getAttribute("data-cat-image") : "";
   var minimizeTimer;
 
@@ -35,7 +35,7 @@
       "daily-capture  cat.jpg"
     ],
     pwd: [
-      "/home/guest/pmaxey.com"
+      "/home/guest/skycatcher.space"
     ],
     whoami: [
       "guest"
