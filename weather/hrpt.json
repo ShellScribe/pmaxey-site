@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-29-meteor-m2-3-rx-ae3b3b729489613a1d7e",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-29",
+      "product": "10.8 µm longwave IR",
+      "width": 673,
+      "height": 1700
+    },
+    {
       "id": "2026-12-29-meteor-m2-3-rx-a3b1808cb16ec824fcb1",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-29",
