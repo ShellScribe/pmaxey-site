@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-30-meteor-m2-4-rx-3bf9672eb74c77369e9f",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-30",
+      "product": "Desert Orbit v2 false color · approximate boundaries",
+      "width": 1053,
+      "height": 1191
+    },
+    {
       "id": "2026-12-30-meteor-m2-3-rx-1cd69334c80f43f923ca",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-30",
