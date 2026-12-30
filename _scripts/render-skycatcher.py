@@ -525,6 +525,7 @@ def hrpt_rows(root):
 
 RECEIVED_PRODUCTS = {
     'Desert Orbit v2 false color',
+    'Desert Orbit LRPT false color',
     'MSU-MR 124 false color', 'AVHRR 124 false color', 'AVHRR 3a21 false color',
     'AVHRR 221 false color', 'MSU-MR visible grayscale', 'AVHRR 3B45 IR false color',
     'AVHRR 543B IR false color', '10.8 µm longwave IR', '12 µm longwave IR', '3.9 µm shortwave IR',

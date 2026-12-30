@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-30-meteor-m2-3-rx-9acdcfce799044b1d1a4",
+      "satellite": "Meteor M2-3",
+      "capture_date": "2026-12-30",
+      "width": 914,
+      "height": 669,
+      "product": "Desert Orbit LRPT false color"
+    },
+    {
       "id": "2026-12-28-meteor-m2-3-rx-e59b0377d23c1413d19f",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-28",
