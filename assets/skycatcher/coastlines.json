@@ -1732,6 +1732,10 @@
     {
       "base": "weather/lrpt/2026-12-26-meteor-m2-4-rx-97c98cd651d711c3150e.png",
       "reason": "unavailable"
+    },
+    {
+      "base": "weather/hrpt/2026-12-30-meteor-m2-3-rx-1cd69334c80f43f923ca.png",
+      "reason": "fixed-original"
     }
   ]
 }
