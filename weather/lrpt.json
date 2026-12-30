@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-30-meteor-m2-4-rx-0e1d52d23268739b8e0a",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-30",
+      "width": 941,
+      "height": 712,
+      "product": "Moonlight LRPT IR · approximate boundaries"
+    },
+    {
       "id": "2026-12-30-meteor-m2-3-rx-9acdcfce799044b1d1a4",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-30",
