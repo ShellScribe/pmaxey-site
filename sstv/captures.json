@@ -3,6 +3,27 @@
   "hero_overlay": "buran",
   "captures": [
     {
+      "id": "2026-12-31-iss-robot36-03",
+      "title": "ISS Holidays 2026 · cadence-recovered 3",
+      "capture_date": "2026-12-31",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
+      "id": "2026-12-31-iss-robot36-02",
+      "title": "ISS Holidays 2026 · cadence-recovered 2",
+      "capture_date": "2026-12-31",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
+      "id": "2026-12-31-iss-robot36-01",
+      "title": "ISS Holidays 2026 · cadence-recovered 1",
+      "capture_date": "2026-12-31",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
       "id": "2026-12-26-umka-1-02",
       "title": "UmKA-1 SSTV",
       "capture_date": "2026-12-26",
