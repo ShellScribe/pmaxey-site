@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2026-12-30-meteor-m2-4-rx-a74ed2dc9234b9309e4e",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2026-12-30",
+      "width": 852,
+      "height": 404,
+      "product": "Desert Orbit LRPT false color · stale orbital data, approximate boundaries"
+    },
+    {
       "id": "2026-12-30-meteor-m2-4-rx-0e1d52d23268739b8e0a",
       "satellite": "Meteor M2-4",
       "capture_date": "2026-12-30",

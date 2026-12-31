@@ -528,6 +528,7 @@ RECEIVED_PRODUCTS = {
     'Moonlight HRPT IR false color',
     'Desert Orbit v2 false color · approximate boundaries',
     'Desert Orbit LRPT false color',
+    'Desert Orbit LRPT false color · stale orbital data, approximate boundaries',
     'Moonlight LRPT IR · approximate boundaries',
     'MSU-MR 124 false color', 'AVHRR 124 false color', 'AVHRR 3a21 false color',
     'AVHRR 221 false color', 'MSU-MR visible grayscale', 'AVHRR 3B45 IR false color',
