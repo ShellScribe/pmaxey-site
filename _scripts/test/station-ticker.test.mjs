@@ -23,6 +23,9 @@ assert entries([newer, older], [lrpt], [sstv], {'earlier': 4.9}) == [
     'DEC 27 · M2-3 HRPT received',
     'DEC 26 · UmKA-1 SSTV partial decode',
 ]
+assert entries([], [], [dict(sstv, title='ISS Holidays 2026 · Partial decode')], {}) == [
+    'DEC 26 · ISS Holidays 2026 · Partial decode',
+]
 assert entries([newer], [dict(lrpt, date=date(2026, 12, 28))], [], {}) == [
     'DEC 28 · M2-4 LRPT received',
 ]

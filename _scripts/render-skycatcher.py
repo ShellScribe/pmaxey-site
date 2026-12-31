@@ -718,7 +718,12 @@ def latest_station_entries(hrpt, lrpt, sstv, measured):
     for mode, row in sorted(captures, key=lambda capture: capture[1]['date'], reverse=True):
         day = row['date'].strftime('%b %d').upper()
         if mode == 'SSTV':
-            copy = row['title'] + (' partial decode' if row.get('partial') else ' received')
+            copy = row['title']
+            if row.get('partial'):
+                if not copy.lower().endswith('partial decode'):
+                    copy += ' partial decode'
+            else:
+                copy += ' received'
         else:
             copy = f"{row['title'].removeprefix('Meteor ')} {mode} received"
         if row['id'] in measured:
