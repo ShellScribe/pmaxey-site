@@ -1748,6 +1748,10 @@
     {
       "base": "weather/hrpt/2026-12-30-meteor-m2-4-rx-3bf9672eb74c77369e9f.png",
       "reason": "fixed-original"
+    },
+    {
+      "base": "weather/hrpt/2026-12-30-meteor-m2-3-rx-a05e745cb37a67e4a6f6.png",
+      "reason": "fixed-original"
     }
   ]
 }
