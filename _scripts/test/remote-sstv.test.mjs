@@ -113,8 +113,16 @@ assert '<meta property="og:url" content="https://skycatcher.space/sstv/remote/">
 assert '<meta property="og:image" content="https://skycatcher.space/sstv/remote/images/' in rem
 assert 'OM4ATC · 10,489.615 MHz USB · Martin M1' in rem
 assert 'https://eshail.batc.org.uk/nb/' in rem and 'Cornwall, UK' in rem
-assert 'aria-label="View UmKA-1 SSTV (image 1)' in loc
-assert 'aria-label="View UmKA-1 SSTV (image 2)' in loc
+# Local titles may be curated as reception quality improves. Verify every
+# local card has a unique accessible label and both distinct image links.
+labels=re.findall(r'<a class="frame"[^>]+aria-label="([^"]+)"',loc)
+assert len(labels)==local_count and len(set(labels))==local_count
+for row in local:
+    assert loc.count(f'href="{row["src"]}"') == 2
+assert 'aria-label="View UmKA-1 · Partial decode,' in loc
+assert 'aria-label="View UmKA-1 · Earth illustration,' in loc
+assert 'aria-label="View ISS Holidays 2026 · Partial decode (image 1)' in loc
+assert 'aria-label="View ISS Holidays 2026 · Partial decode (image 2)' in loc
 for event in remote:
     for row in event['rows']:
         src=row['src']
