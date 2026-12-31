@@ -436,8 +436,7 @@ def unavailable_coastlines(root, layers):
 
 
 COASTLINE_NOTES = {'unavailable':'Coastline layer unavailable',
-                   'no-coastline':'No coastline found in mapped swath',
-                   'fixed-original':'Original image includes fixed outlines'}
+                   'no-coastline':'No coastline found in mapped swath'}
 
 
 def versioned_base(src,row):
@@ -465,7 +464,7 @@ def coastline_data(row, note=None):
 
 def coastline_label(row, note=None):
     if not row:
-        return f'<span class="coastline-note">{COASTLINE_NOTES[note]}</span>' if note else ''
+        return f'<span class="coastline-note">{COASTLINE_NOTES[note]}</span>' if note in COASTLINE_NOTES else ''
     label = {'approximate':'Approximate coastlines','approximate-stale':'Approximate coastlines','direct':'Coastlines'}[row['quality']]
     return f'<span class="coastline-note">{label}</span>'
 

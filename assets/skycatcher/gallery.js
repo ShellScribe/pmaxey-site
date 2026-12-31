@@ -106,7 +106,7 @@ if (typeof viewer?.showModal === 'function') {
       hideOverlay();
       overlay.removeAttribute('src');
       base.alt = link.getAttribute('aria-label').replace(/^View /, '');
-      const noteLabels = {'unavailable':'Coastline layer unavailable','no-coastline':'No coastline found in mapped swath','fixed-original':'Original image includes fixed outlines'};
+      const noteLabels = {'unavailable':'Coastline layer unavailable','no-coastline':'No coastline found in mapped swath'};
       const label = ['approximate', 'approximate-stale'].includes(link.dataset.coastQuality) ? 'Approximate coastlines' : noteLabels[link.dataset.coastNote];
       caption.textContent = base.alt + (label ? ' · ' + label : '');
       if (status) {

@@ -39,5 +39,7 @@ test('per-image toggles, modal sync, independent persistence and errors',()=>{
  modalOverlay.trigger('error');assert.equal(modalOverlay.hidden,true);assert.equal(modalBase.hidden,false);
  viewer.trigger('close');assert.equal(modalOverlay.getAttribute('src'),null);assert.equal(first.frame.focused,true);
  first.coast.trigger('error');assert.equal(first.coast.hidden,true);assert.equal(first.base.hidden,false);assert.equal(first.button.disabled,true);assert.equal(second.button.disabled,false);
+ delete first.frame.dataset.fullCoast;delete first.frame.dataset.coastQuality;first.frame.dataset.coastNote='fixed-original';
+ first.frame.trigger('click',{button:0,preventDefault(){}});assert.equal(caption.textContent,'base-a.png');assert.equal(modalButton.hidden,true);viewer.trigger('close');
  first.base.trigger('error');assert.equal(first.base.hidden,true);assert.equal(first.frame.children[0].textContent,'Image unavailable');
 });

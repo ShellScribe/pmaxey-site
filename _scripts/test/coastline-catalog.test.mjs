@@ -38,6 +38,10 @@ with tempfile.TemporaryDirectory() as tmp:
  assert '?v='+digest(a)[:12] in m.versioned_base('/'+base,data['layers'][0])
  assert 'aria-hidden="true"' in m.coastline_image(data['layers'][0])
  assert 'Approximate coastlines' in m.coastline_label(data['layers'][0])
+ assert m.coastline_label(None, 'fixed-original')==''
+ assert 'Coastline layer unavailable' in m.coastline_label(None, 'unavailable')
+ assert 'No coastline found' in m.coastline_label(None, 'no-coastline')
+ assert 'fixed-original' in m.coastline_data(None, 'fixed-original')
  (root/base).write_bytes(png(4,4,2));reject(lambda:m.coastline_catalog(root));(root/base).write_bytes(a)
  (root/layer).write_bytes(png(3,4));data['layers'][0]['layer_sha256']=digest((root/layer).read_bytes());write();reject(lambda:m.coastline_catalog(root))
  (root/layer).write_bytes(png(4,3,2));data['layers'][0]['layer_sha256']=digest((root/layer).read_bytes());write();reject(lambda:m.coastline_catalog(root))
