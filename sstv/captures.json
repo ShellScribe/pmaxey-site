@@ -3,6 +3,27 @@
   "hero_overlay": "buran",
   "captures": [
     {
+      "id": "2027-01-01-iss-robot36-03",
+      "title": "ISS holiday greetings \u00b7 Slide 6/12",
+      "capture_date": "2027-01-01",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
+      "id": "2027-01-01-iss-robot36-02",
+      "title": "ISS holiday greetings \u00b7 Slide 5/12",
+      "capture_date": "2027-01-01",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
+      "id": "2027-01-01-iss-robot36-01",
+      "title": "ISS holiday greetings \u00b7 Slide 4/12",
+      "capture_date": "2027-01-01",
+      "mode": "Robot 36",
+      "partial": true
+    },
+    {
       "id": "2026-12-31-iss-robot36-07",
       "title": "ISS \u00b7 Last capture of the year",
       "capture_date": "2026-12-31",
