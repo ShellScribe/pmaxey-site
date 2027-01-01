@@ -3,48 +3,54 @@
   "hero_overlay": "buran",
   "captures": [
     {
+      "id": "2026-12-31-iss-robot36-06",
+      "title": "ISS holiday greetings \u00b7 Slide 1/12",
+      "capture_date": "2026-12-31",
+      "mode": "Robot 36"
+    },
+    {
       "id": "2026-12-31-iss-robot36-03",
-      "title": "Merry Christmas! Happy New Year! · Slide 8/12",
+      "title": "Merry Christmas! Happy New Year! \u00b7 Slide 8/12",
       "capture_date": "2026-12-31",
       "mode": "Robot 36"
     },
     {
       "id": "2026-12-31-iss-robot36-02",
-      "title": "ISS Holidays 2026 · Partial decode",
+      "title": "ISS Holidays 2026 \u00b7 Partial decode",
       "capture_date": "2026-12-31",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-12-31-iss-robot36-01",
-      "title": "ISS Holidays 2026 · Partial decode",
+      "title": "ISS Holidays 2026 \u00b7 Partial decode",
       "capture_date": "2026-12-31",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-12-31-iss-robot36-04",
-      "title": "ISS holiday greetings · Slide 7/12",
+      "title": "ISS holiday greetings \u00b7 Slide 7/12",
       "capture_date": "2026-12-31",
       "mode": "Robot 36"
     },
     {
       "id": "2026-12-31-iss-robot36-05",
-      "title": "ISS Holidays 2026 · Partial decode",
+      "title": "ISS Holidays 2026 \u00b7 Partial decode",
       "capture_date": "2026-12-31",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-12-26-umka-1-02",
-      "title": "UmKA-1 · Earth illustration",
+      "title": "UmKA-1 \u00b7 Earth illustration",
       "capture_date": "2026-12-26",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-12-26-umka-1-01",
-      "title": "UmKA-1 · Partial decode",
+      "title": "UmKA-1 \u00b7 Partial decode",
       "capture_date": "2026-12-26",
       "mode": "Robot 36",
       "partial": true
@@ -57,21 +63,21 @@
     },
     {
       "id": "2026-12-19-umka-1",
-      "title": "UmKA-1 · Space illustration",
+      "title": "UmKA-1 \u00b7 Space illustration",
       "capture_date": "2026-12-19",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "anniversary",
-      "title": "SO-50 SaudiSat-1C · 24 years",
+      "title": "SO-50 SaudiSat-1C \u00b7 24 years",
       "capture_date": "2026-12-16",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "alternate",
-      "title": "SO-50 · 24 years since launch",
+      "title": "SO-50 \u00b7 24 years since launch",
       "capture_date": "2026-12-15",
       "mode": "Robot 36",
       "partial": true
@@ -85,20 +91,20 @@
     },
     {
       "id": "animals",
-      "title": "Animals in Space · Slide 7/12",
+      "title": "Animals in Space \u00b7 Slide 7/12",
       "capture_date": "2026-11-11",
       "mode": "Robot 36"
     },
     {
       "id": "buran",
-      "title": "Buran · Partial decode",
+      "title": "Buran \u00b7 Partial decode",
       "capture_date": "2026-11-10",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-10-28-umka-1-card-grid",
-      "title": "UmKA-1 · Radio systems diagram",
+      "title": "UmKA-1 \u00b7 Radio systems diagram",
       "capture_date": "2026-10-28",
       "mode": "Robot 36",
       "partial": true
@@ -111,14 +117,14 @@
     },
     {
       "id": "2026-10-25-ariss-series-34-portrait",
-      "title": "ARISS antenna · Slide 3/12",
+      "title": "ARISS antenna \u00b7 Slide 3/12",
       "capture_date": "2026-10-25",
       "mode": "Robot 36",
       "partial": true
     },
     {
       "id": "2026-10-25-ariss-series-34-antenna-02",
-      "title": "ARISS antenna · Slide 2/12",
+      "title": "ARISS antenna \u00b7 Slide 2/12",
       "capture_date": "2026-10-25",
       "mode": "Robot 36",
       "partial": true
