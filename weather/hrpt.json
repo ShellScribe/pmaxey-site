@@ -2,6 +2,14 @@
   "schema": 1,
   "captures": [
     {
+      "id": "2027-01-01-meteor-m2-4-rx-679d5051a3ed8f3d503d",
+      "satellite": "Meteor M2-4",
+      "capture_date": "2027-01-01",
+      "product": "MSU-MR 124 false color · stale orbital data, approximate boundaries",
+      "width": 1150,
+      "height": 1536
+    },
+    {
       "id": "2026-12-31-meteor-m2-3-rx-1591932ad224ac8df4",
       "satellite": "Meteor M2-3",
       "capture_date": "2026-12-31",
