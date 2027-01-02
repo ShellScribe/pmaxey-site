@@ -1772,6 +1772,10 @@
     {
       "base": "weather/hrpt/2027-01-01-meteor-m2-4-rx-679d5051a3ed8f3d503d.png",
       "reason": "fixed-original"
+    },
+    {
+      "base": "weather/hrpt/2027-01-01-meteor-m2-3-rx-7c084e38586c4e9c08e3.png",
+      "reason": "fixed-original"
     }
   ]
 }
